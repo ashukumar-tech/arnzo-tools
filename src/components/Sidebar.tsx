@@ -95,7 +95,7 @@ export function Sidebar({
   };
 
   const sidebarBody = (
-    <div className="flex h-full flex-col bg-[#0E1116] border-r border-white/[0.08]">
+    <div className="flex h-full flex-col bg-[#090B0E] border-r border-white/[0.08]">
       {/* Brand Lockup */}
       <div className="flex h-14 items-center justify-between px-4 border-b border-white/[0.08] shrink-0">
         <div className="flex items-baseline gap-2 min-w-0">
@@ -108,7 +108,7 @@ export function Sidebar({
                 onCloseMobile();
               }
             }}
-            className="inline-flex items-center gap-2 font-display text-sm font-bold tracking-tight text-[#F8FAFC] hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 font-display text-sm font-bold tracking-tight text-[#F8FAFC] hover:text-[#FF0033] transition-colors whitespace-nowrap shrink-0"
           >
             <ArnzoLogo className="h-7 w-7 shrink-0" />
             <span>{BRAND_INFO.platformName}</span>
@@ -144,7 +144,7 @@ export function Sidebar({
             role="combobox"
             aria-expanded={searchFocused && quickMatches.length > 0}
             aria-controls="sidebar-quick-matches"
-            className="w-full rounded-lg bg-[#14181F] border border-white/[0.09] pl-8 pr-14 py-2 text-xs text-[#F8FAFC] placeholder-[#64748B] focus:border-[#38BDF8] focus:outline-none"
+            className="w-full rounded-lg bg-[#14181F] border border-white/[0.09] pl-8 pr-14 py-2 text-xs text-[#F8FAFC] placeholder-[#64748B] focus:border-[#FF0033] focus:outline-none"
           />
           {searchQuery ? (
             <button
@@ -291,7 +291,7 @@ export function Sidebar({
                   }}
                   className={`w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
                     isCurrent
-                      ? 'bg-[#1A2029] text-[#38BDF8] font-medium'
+                      ? 'bg-[#1A2029] text-[#FF0033] font-medium'
                       : 'text-[#94A3B8] hover:bg-[#14181F] hover:text-[#E6E9EF]'
                   }`}
                 >
@@ -357,7 +357,7 @@ export function Sidebar({
 
   return (
     <>
-      <aside className="hidden lg:block w-[260px] shrink-0 h-screen sticky top-0">
+      <aside className="hidden lg:block w-[244px] shrink-0 h-screen sticky top-0">
         {sidebarBody}
       </aside>
 
