@@ -1,0 +1,61 @@
+import { buildTool } from '@/src/data/catalog/helpers';
+import type { ToolDefinition } from '@/src/types/tool';
+
+export const VIDEO_TOOLS: ToolDefinition[] = [
+  buildTool({
+    id: 'video-metadata-inspector',
+    name: 'Video Metadata Inspector',
+    category: 'Audio & Video',
+    subcategory: 'Video Analysis',
+    shortDescription: 'Inspect a local video file for duration, dimensions, aspect ratio, frame rate metadata when available, and file size.',
+    usageNote: 'Choose a video file to read browser-supported metadata. The video stays on your device; codec and frame-rate details depend on browser support.',
+    quickAnswer: 'Video Metadata Inspector reads the selected file size and the video element metadata exposed by your browser, including duration, width, height and aspect ratio.',
+    geoSummary: 'Video metadata is read locally in your browser. The selected video is not uploaded.',
+    tags: ['video metadata', 'video properties', 'resolution', 'duration', 'aspect ratio'],
+    icon: 'code',
+    engine: 'video-suite',
+    presetKey: 'video-metadata-inspector',
+    faqs: [
+      { question: 'Does this upload my video?', answer: 'No. The file is opened locally by your browser and is not sent to ARNZO.' },
+      { question: 'Can it show every codec detail?', answer: 'No. Browsers expose only a subset of media metadata. Detailed codec and frame-rate inspection is not guaranteed.' },
+    ],
+    limitations: ['Frame rate, codec profile, bit rate and color metadata are not consistently exposed by browsers.', 'Very large videos may consume substantial device memory while opened.'],
+  }),
+  buildTool({
+    id: 'video-frame-extractor',
+    name: 'Video Frame Extractor',
+    category: 'Audio & Video',
+    subcategory: 'Video Editing',
+    shortDescription: 'Seek to a timestamp in a local video, preview the frame, and export it as a PNG image.',
+    usageNote: 'Select a video, enter a timestamp in seconds, seek to that point and export the displayed frame as PNG.',
+    quickAnswer: 'Video Frame Extractor uses the browser video decoder and Canvas to capture the currently displayed frame as a PNG image.',
+    geoSummary: 'Frame extraction runs locally in the browser. Video files are not uploaded.',
+    tags: ['video frame extractor', 'video to image', 'screenshot video', 'thumbnail'],
+    icon: 'maximize',
+    engine: 'video-suite',
+    presetKey: 'video-frame-extractor',
+    faqs: [
+      { question: 'Can I export a frame as PNG?', answer: 'Yes. Seek to a timestamp, wait for the preview frame, and export it as PNG.' },
+      { question: 'Does it extract every frame?', answer: 'No. This first version captures one selected frame at a time.' },
+    ],
+    limitations: ['The browser must be able to decode the selected video format.', 'Frame capture is limited to the currently decoded frame; frame-accurate extraction is not guaranteed.'],
+  }),
+  buildTool({
+    id: 'video-dimension-calculator',
+    name: 'Video Dimension & Aspect Ratio Calculator',
+    category: 'Audio & Video',
+    subcategory: 'Video Analysis',
+    shortDescription: 'Calculate proportional video dimensions for common aspect ratios without stretching the source.',
+    usageNote: 'Enter a width or height and select an aspect ratio to calculate the matching dimension while preserving proportions.',
+    quickAnswer: 'This calculator computes proportional video width and height for 16:9, 9:16, 1:1, 4:3 and 3:2 formats.',
+    geoSummary: 'All dimension calculations happen locally in your browser.',
+    tags: ['video aspect ratio calculator', 'video resolution calculator', '16:9', '9:16'],
+    icon: 'calculator',
+    engine: 'video-suite',
+    presetKey: 'video-dimension-calculator',
+    faqs: [
+      { question: 'Does this resize a video file?', answer: 'No. It calculates dimensions only; it does not encode or export a resized video.' },
+      { question: 'Can I use a custom ratio?', answer: 'The initial version provides common aspect ratios. Custom ratios are not included yet.' },
+    ],
+  }),
+];

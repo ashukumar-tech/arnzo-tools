@@ -1,4 +1,5 @@
 import { lazy } from 'react';
+import { AUDIO_TOOLS } from '@/src/data/catalog/audioTools';
 import { BUSINESS_TOOLS } from '@/src/data/catalog/businessTools';
 import { CALCULATOR_TOOLS } from '@/src/data/catalog/calculatorTools';
 import { COLOR_CSS_TOOLS } from '@/src/data/catalog/colorCssTools';
@@ -7,6 +8,7 @@ import { DEV_DATA_TOOLS } from '@/src/data/catalog/devDataTools';
 import { IMAGE_TOOLS } from '@/src/data/catalog/imageTools';
 import { SECURITY_TOOLS } from '@/src/data/catalog/securityTools';
 import { TEXT_TOOLS } from '@/src/data/catalog/textTools';
+import { VIDEO_TOOLS } from '@/src/data/catalog/videoTools';
 import { categoryToSlug, slugToCategory, TOOL_CATEGORIES } from '@/src/data/categories';
 import type { LazyEngineComponent, ToolDefinition, ToolEngineId } from '@/src/types/tool';
 
@@ -26,6 +28,8 @@ export const ENGINE_COMPONENTS: Record<ToolEngineId, LazyEngineComponent> = {
   'color-css': lazy(() => import('@/src/tools/ColorCssEngine')),
   'business-suite': lazy(() => import('@/src/tools/BusinessSuiteEngine')),
   'utility-suite': lazy(() => import('@/src/tools/UtilitySuiteEngine')),
+  'video-suite': lazy(() => import('@/src/tools/VideoSuiteEngine')),
+  'audio-suite': lazy(() => import('@/src/tools/AudioSuiteEngine')),
 };
 
 const ALL_DECLARED_TOOLS: ToolDefinition[] = [
@@ -37,6 +41,8 @@ const ALL_DECLARED_TOOLS: ToolDefinition[] = [
   ...COLOR_CSS_TOOLS,
   ...CALCULATOR_TOOLS,
   ...CONVERTER_TOOLS,
+  ...VIDEO_TOOLS,
+  ...AUDIO_TOOLS,
 ];
 
 /**
