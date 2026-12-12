@@ -1,0 +1,75 @@
+import { buildTool } from '@/src/data/catalog/helpers';
+import type { ToolDefinition } from '@/src/types/tool';
+
+const TEXT_ITEMS: Array<[string, string, string, string, boolean?]> = [
+  // Case & Formatting (12)
+  ['text-case-counter', 'Text Case & Counter', 'Case & Metrics', 'Transform text between camelCase, snake_case, Title Case, and more with live word metrics.', true],
+  ['uppercase-converter', 'UPPERCASE Text Converter', 'Case & Metrics', 'Convert all alphabetic characters in any text block to uppercase instantly.'],
+  ['lowercase-converter', 'lowercase Text Converter', 'Case & Metrics', 'Convert text cleanly to all lowercase letters locally in your browser.'],
+  ['title-case-converter', 'Title Case Formatter', 'Case & Metrics', 'Capitalize headlines and titles cleanly with minor-word handling.'],
+  ['sentence-case-converter', 'Sentence Case Converter', 'Case & Metrics', 'Format pasted ALL-CAPS or messy text into clean sentence capitalization.'],
+  ['camelcase-converter', 'camelCase Identifier Converter', 'Case & Metrics', 'Convert multi-word phrases into JavaScript/TypeScript camelCase identifiers.'],
+  ['pascalcase-converter', 'PascalCase Class Name Converter', 'Case & Metrics', 'Transform phrases into UpperCamelCase / PascalCase component names.'],
+  ['snake-case-converter', 'snake_case Converter', 'Case & Metrics', 'Convert strings into Python and database-friendly snake_case identifiers.'],
+  ['kebab-case-converter', 'kebab-case Slug Converter', 'Case & Metrics', 'Convert headings and labels into hyphenated kebab-case strings.'],
+  ['constant-case-converter', 'CONSTANT_CASE Env Converter', 'Case & Metrics', 'Format environment variable names and constants in UPPER_SNAKE_CASE.'],
+  ['alternating-case', 'aLtErNaTiNg CaSe Converter', 'Case & Metrics', 'Toggle alternating uppercase and lowercase characters across text.'],
+  ['dot-case-converter', 'dot.case Key Converter', 'Case & Metrics', 'Convert phrases into dot-separated config keys (e.g. app.server.port).'],
+
+  // Counting & Analysis (10)
+  ['word-counter', 'Word & Character Counter', 'Counting & Analysis', 'Count words, characters, spaces, lines, and estimated reading time live.', true],
+  ['character-counter', 'Character & Limit Checker', 'Counting & Analysis', 'Check exact character counts with and without spaces for social and meta limits.'],
+  ['line-counter', 'Line & Paragraph Counter', 'Counting & Analysis', 'Count total lines, non-empty lines, and paragraphs in pasted text.'],
+  ['sentence-counter', 'Sentence Counter', 'Counting & Analysis', 'Count sentences and inspect average words per sentence in prose.'],
+  ['reading-time-estimator', 'Article Reading Time Estimator', 'Counting & Analysis', 'Estimate average reading duration at 200 words per minute.'],
+  ['speaking-time-estimator', 'Speech & Script Duration Estimator', 'Counting & Analysis', 'Estimate voiceover or presentation duration at 135 words per minute.'],
+  ['word-frequency-counter', 'Word Frequency Analyzer', 'Counting & Analysis', 'Rank the most repeated words inside an article or transcript.'],
+  ['keyword-density-checker', 'SEO Keyword Density Checker', 'Counting & Analysis', 'Measure top term percentages and word distribution for on-page SEO.'],
+  ['unique-word-counter', 'Unique Vocabulary Counter', 'Counting & Analysis', 'Count distinct unique words vs total word occurrences.'],
+  ['readability-metrics', 'Text Complexity & Length Stats', 'Counting & Analysis', 'Inspect average word length, sentence count, and character density.'],
+
+  // Line & String Operations (28)
+  ['remove-duplicate-lines', 'Remove Duplicate Lines', 'Line Utilities', 'Deduplicate repeated lines in lists while preserving original order.', true],
+  ['sort-lines-az', 'Sort Lines A–Z', 'Line Utilities', 'Sort text lines alphabetically ascending in one click.'],
+  ['sort-lines-za', 'Sort Lines Z–A', 'Line Utilities', 'Sort text lines alphabetically descending in reverse order.'],
+  ['sort-lines-length', 'Sort Lines by Length', 'Line Utilities', 'Order lines from shortest to longest character count.'],
+  ['reverse-lines-order', 'Reverse Line Order', 'Line Utilities', 'Flip a multi-line list from bottom to top cleanly.'],
+  ['shuffle-lines', 'Randomize / Shuffle Lines', 'Line Utilities', 'Shuffle list items randomly using Fisher-Yates randomization.'],
+  ['remove-empty-lines', 'Remove Blank / Empty Lines', 'Line Utilities', 'Strip blank or whitespace-only lines from pasted text.'],
+  ['trim-whitespace', 'Trim & Collapse Extra Spaces', 'Line Utilities', 'Remove leading/trailing whitespace and collapse repeated spaces.'],
+  ['add-line-numbers', 'Add Line Numbers', 'Line Utilities', 'Prefix every line with sequential 1-based line numbers.'],
+  ['reverse-text', 'Reverse Text Characters', 'String Transforms', 'Reverse an entire string character-by-character.'],
+  ['reverse-words', 'Reverse Word Order', 'String Transforms', 'Reverse the sequence of words while keeping each word spelled forward.'],
+  ['extract-unique-words', 'Extract Unique Word List', 'String Transforms', 'Output a clean sorted list of unique words from any document.'],
+  ['join-lines-comma', 'Join Lines with Commas', 'Line Utilities', 'Collapse multi-line lists into a single comma-separated string.'],
+  ['split-comma-to-lines', 'Split Comma List to Lines', 'Line Utilities', 'Break comma-separated strings into clean one-item-per-line lists.'],
+  ['tabs-to-spaces', 'Convert Tabs to 2 Spaces', 'String Transforms', 'Replace hard tab characters with consistent 2-space indentation.'],
+  ['spaces-to-tabs', 'Convert 2/4 Spaces to Tabs', 'String Transforms', 'Convert leading spaces cleanly into tab indentation.'],
+  ['strip-punctuation', 'Strip Punctuation Marks', 'String Transforms', 'Remove punctuation symbols while keeping letters, numbers, and spaces.'],
+  ['keep-alphanumeric', 'Keep Alphanumeric Only', 'String Transforms', 'Strip all special characters and leave only letters, digits, and spaces.'],
+  ['remove-numbers-text', 'Remove All Digits from Text', 'String Transforms', 'Strip numeric digits (0–9) cleanly from text content.'],
+  ['extract-numbers-text', 'Extract Numbers from Text', 'String Transforms', 'Extract every integer and decimal number found in pasted text.'],
+  ['lorem-ipsum-paragraphs', 'Lorem Ipsum Paragraph Generator', 'Generators', 'Generate clean placeholder prose paragraphs for UI and print layouts.', true],
+  ['lorem-ipsum-sentences', 'Lorem Ipsum Sentence Generator', 'Generators', 'Generate short placeholder sentences for cards, headings, and mockups.'],
+  ['palindrome-checker', 'Palindrome Checker', 'String Transforms', 'Check whether a word or phrase reads identically forward and backward.'],
+  ['anagram-checker', 'Anagram Pair Checker', 'String Transforms', 'Check if two lines or phrases are exact anagrams of each other.'],
+  ['prefix-quote-lines', 'Wrap Lines in Quotes', 'Line Utilities', 'Wrap each line in double quotes for SQL IN clauses or JSON arrays.'],
+  ['bullet-list-formatter', 'Convert Lines to Markdown Bullets', 'Line Utilities', 'Prefix every non-empty line with clean Markdown "- " bullets.'],
+  ['normalize-line-endings', 'Normalize Line Endings (LF)', 'String Transforms', 'Convert CRLF (\\r\\n) Windows line breaks into clean Unix LF (\\n).'],
+  ['wrap-text-80', 'Word Wrap Text at 80 Columns', 'Line Utilities', 'Wrap long prose lines cleanly at 80-character boundaries.'],
+];
+
+export const TEXT_TOOLS: ToolDefinition[] = TEXT_ITEMS.map(([id, name, sub, desc, pop]) =>
+  buildTool({
+    id,
+    name,
+    category: 'Text & Writing',
+    subcategory: sub,
+    shortDescription: desc,
+    popular: Boolean(pop),
+    tags: [sub.toLowerCase(), 'text', 'string', id],
+    icon: 'type',
+    engine: 'text-case',
+    presetKey: id,
+  }),
+);

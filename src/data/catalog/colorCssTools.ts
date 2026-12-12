@@ -1,0 +1,75 @@
+import { buildTool } from '@/src/data/catalog/helpers';
+import type { ToolDefinition } from '@/src/types/tool';
+
+const COLOR_CSS_ITEMS: Array<[string, string, string, string, boolean?]> = [
+  // Color Conversions (15)
+  ['hex-to-rgb', 'HEX to RGB Color Converter', 'Color Converters', 'Convert CSS HEX codes (#38BDF8) into RGB values and CSS rgb() syntax.', true],
+  ['rgb-to-hex', 'RGB to HEX Color Converter', 'Color Converters', 'Convert Red, Green, Blue (0–255) channels into uppercase HEX codes.', true],
+  ['hex-to-hsl', 'HEX to HSL Color Converter', 'Color Converters', 'Convert HEX colors into Hue, Saturation, and Lightness (HSL) values.'],
+  ['hsl-to-hex', 'HSL to HEX Color Converter', 'Color Converters', 'Convert HSL color values directly into HEX and RGB equivalents.'],
+  ['rgb-to-hsl', 'RGB to HSL Color Converter', 'Color Converters', 'Convert RGB channels into human-intuitive HSL values.'],
+  ['hsl-to-rgb', 'HSL to RGB Color Converter', 'Color Converters', 'Convert CSS HSL color definitions into 8-bit RGB channels.'],
+  ['hex-to-hsv', 'HEX to HSV / HSB Converter', 'Color Converters', 'Convert HEX codes into Hue, Saturation, Brightness (HSB/HSV) for design apps.'],
+  ['hsv-to-hex', 'HSV / HSB to HEX Converter', 'Color Converters', 'Convert HSB/HSV values into web-ready HEX and RGB colors.'],
+  ['hex-to-cmyk', 'HEX to CMYK Print Converter', 'Color Converters', 'Convert screen HEX colors into approximate CMYK ink percentages.'],
+  ['cmyk-to-hex', 'CMYK to HEX Converter', 'Color Converters', 'Convert CMYK print ink percentages into RGB and HEX approximations.'],
+  ['rgb-to-cmyk', 'RGB to CMYK Converter', 'Color Converters', 'Convert RGB screen values into CMYK cyan, magenta, yellow, and key percentages.'],
+  ['cmyk-to-rgb', 'CMYK to RGB Converter', 'Color Converters', 'Convert CMYK print channels back into screen RGB values.'],
+  ['css-color-inspector', 'Color Picker & Multi-Space Inspector', 'Color Converters', 'Pick any color and copy HEX, RGB, HSL, HSV, and CMYK formats together.', true],
+  ['random-palette-gen', 'Random Harmonic Color Palette', 'Color Converters', 'Generate curated 5-color harmonies and copy their HEX codes in one click.'],
+  ['css-named-colors', 'CSS Named Color to HEX Lookup', 'Color Converters', 'Convert standard CSS color names (coral, slateblue, teal) to HEX and RGB.'],
+
+  // Accessibility & Palettes (10)
+  ['wcag-contrast-checker', 'WCAG Color Contrast Checker', 'Accessibility & Palettes', 'Check foreground/background contrast ratios for WCAG AA and AAA compliance.', true],
+  ['wcag-aaa-validator', 'WCAG AAA High-Contrast Validator', 'Accessibility & Palettes', 'Verify strict 7:1 normal text and 4.5:1 large text accessibility ratios.'],
+  ['color-tints-generator', 'Color Tints (Lighter) Scale Generator', 'Accessibility & Palettes', 'Generate progressive lighter tint steps from any base brand HEX color.'],
+  ['color-shades-generator', 'Color Shades (Darker) Scale Generator', 'Accessibility & Palettes', 'Generate progressive darker shade steps for hover and active UI states.'],
+  ['complementary-colors', 'Complementary Color Finder', 'Accessibility & Palettes', 'Find the exact 180° opposite complementary hue for any color.'],
+  ['analogous-palette', 'Analogous Color Palette Builder', 'Accessibility & Palettes', 'Generate ±30° analogous color harmonies from a primary brand hue.'],
+  ['triadic-palette', 'Triadic Color Scheme Generator', 'Accessibility & Palettes', 'Calculate 120° balanced triadic accent colors from any HEX value.'],
+  ['split-complementary', 'Split-Complementary Color Finder', 'Accessibility & Palettes', 'Build high-contrast split-complementary palettes (150° / 210°).'],
+  ['monochromatic-scale', '10-Step Monochromatic Tailwind Scale', 'Accessibility & Palettes', 'Generate a 50–950 monochromatic color ramp from a single anchor color.'],
+  ['relative-luminance-calc', 'WCAG Relative Luminance Calculator', 'Accessibility & Palettes', 'Compute exact W3C relative luminance (0 to 1) for any sRGB color.'],
+
+  // CSS Generators & Typography Units (25)
+  ['css-box-shadow', 'CSS Box Shadow Generator', 'CSS Generators', 'Design layered CSS box shadows visually and copy production CSS rules.', true],
+  ['css-text-shadow', 'CSS Text Shadow Generator', 'CSS Generators', 'Configure horizontal, vertical, blur, and color for CSS text-shadow.'],
+  ['css-linear-gradient', 'CSS Linear Gradient Generator', 'CSS Generators', 'Build multi-stop linear gradients with angle control and live preview.', true],
+  ['css-radial-gradient', 'CSS Radial Gradient Generator', 'CSS Generators', 'Create smooth radial glow gradients and copy ready CSS backgrounds.'],
+  ['css-border-radius', 'CSS Border Radius Generator', 'CSS Generators', 'Adjust uniform or per-corner border radii and copy exact CSS rules.'],
+  ['css-glassmorphism', 'CSS Glassmorphism Backdrop Generator', 'CSS Generators', 'Tune backdrop-filter blur, surface opacity, and border alpha cleanly.'],
+  ['css-clamp-calculator', 'CSS clamp() Fluid Typography', 'Typography & Units', 'Calculate responsive CSS clamp(min, preferred, max) rules between viewport widths.', true],
+  ['px-to-rem', 'PX to REM Converter', 'Typography & Units', 'Convert pixel measurements to rem units using customizable root font size (default 16px).', true],
+  ['rem-to-px', 'REM to PX Converter', 'Typography & Units', 'Convert CSS rem units back into exact pixels for any root font size.'],
+  ['px-to-em', 'PX to EM Converter', 'Typography & Units', 'Convert pixels to relative em units from parent element font size.'],
+  ['em-to-px', 'EM to PX Converter', 'Typography & Units', 'Convert CSS em values into computed pixel dimensions.'],
+  ['px-to-pt', 'PX to PT (Print Points) Converter', 'Typography & Units', 'Convert CSS pixels (96 DPI) to typographic points (72 DPI).'],
+  ['pt-to-px', 'PT to PX Converter', 'Typography & Units', 'Convert print typographic points (pt) into CSS pixels (px).'],
+  ['px-to-vw', 'PX to VW Viewport Width Converter', 'Typography & Units', 'Convert fixed pixel widths into responsive viewport-width (vw) percentages.'],
+  ['vw-to-px', 'VW to PX Viewport Converter', 'Typography & Units', 'Calculate exact pixel size of a vw unit at any target viewport width.'],
+  ['css-aspect-ratio-box', 'CSS aspect-ratio & Padding Hack', 'CSS Generators', 'Generate modern CSS aspect-ratio rules and legacy percentage padding ratios.'],
+  ['css-triangle-gen', 'CSS Border Triangle Generator', 'CSS Generators', 'Generate pure CSS border triangles pointing up, down, left, or right.'],
+  ['css-grid-columns', 'CSS Grid Columns Helper', 'CSS Generators', 'Build responsive repeat() or minmax() CSS Grid track definitions.'],
+  ['css-flex-layout', 'CSS Flexbox Alignment Helper', 'CSS Generators', 'Configure flex-direction, justify-content, align-items, and gap CSS.'],
+  ['css-filter-builder', 'CSS Filter Property Builder', 'CSS Generators', 'Combine blur, brightness, contrast, grayscale, and hue-rotate CSS filters.'],
+  ['css-scrollbar-styler', 'CSS Custom Scrollbar Generator', 'CSS Generators', 'Generate webkit and standard scrollbar-color CSS rules for dark themes.'],
+  ['css-keyframe-fade', 'CSS Fade & Slide Keyframe Helper', 'CSS Generators', 'Generate compositor-safe transform/opacity @keyframes CSS snippets.'],
+  ['css-transform-builder', 'CSS 2D Transform Builder', 'CSS Generators', 'Preview translate, scale, rotate, and skew transforms and copy CSS.'],
+  ['dark-surface-delta', 'Dark Mode Surface Contrast Helper', 'Accessibility & Palettes', 'Check brightness delta between background and elevated card hex colors.'],
+  ['tailwind-arbitrary-color', 'Tailwind Hex & Opacity Helper', 'CSS Generators', 'Generate Tailwind v4 color/opacity utility classes from any HEX color.'],
+];
+
+export const COLOR_CSS_TOOLS: ToolDefinition[] = COLOR_CSS_ITEMS.map(([id, name, sub, desc, pop]) =>
+  buildTool({
+    id,
+    name,
+    category: 'Color & CSS',
+    subcategory: sub,
+    shortDescription: desc,
+    popular: Boolean(pop),
+    tags: [sub.toLowerCase(), 'color', 'css', id],
+    icon: 'palette',
+    engine: 'color-css',
+    presetKey: id,
+  }),
+);

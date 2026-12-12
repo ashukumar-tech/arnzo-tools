@@ -1,0 +1,138 @@
+import { lazy, Suspense } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { ErrorBoundary } from '@/src/components/ErrorBoundary';
+import { ToolIcon } from '@/src/components/ToolIcon';
+import { BRAND_INFO, PROCESSING_MODE_LABELS } from '@/src/data/brand';
+import { categoryToSlug, ENGINE_COMPONENTS } from '@/src/data/tools.config';
+import type { ToolCategory, ToolDefinition } from '@/src/types/tool';
+import { getToolUsageNote } from '@/src/utils/toolHead';
+
+const LazyToolSeoSections = lazy(() => import('@/src/components/FaqAeoGeoSection'));
+
+interface ToolWorkspaceProps {
+  tool: ToolDefinition;
+  relatedTools: ToolDefinition[];
+  onSelectTool: (tool: ToolDefinition) => void;
+  onSelectCategory: (category: ToolCategory) => void;
+  onNavigatePrivacy: () => void;
+  onBackToHub: () => void;
+}
+
+function WorkspaceSkeleton() {
+  return (
+    <div className="rounded-xl bg-[#14181F] border border-white/[0.08] p-6 space-y-4">
+      <div className="h-5 w-48 rounded bg-[#1E2530]" />
+      <div className="h-44 w-full rounded-lg bg-[#0E1116]" />
+      <div className="h-10 w-36 rounded-lg bg-[#1E2530]" />
+    </div>
+  );
+}
+
+function BelowFoldSkeleton() {
+  return (
+    <div className="pt-8 border-t border-white/[0.08] space-y-4">
+      <div className="h-4 w-56 rounded bg-[#1E2530]" />
+      <div className="h-24 w-full rounded-xl bg-[#14181F]" />
+    </div>
+  );
+}
+
+export function ToolWorkspace({
+  tool,
+  relatedTools,
+  onSelectTool,
+  onSelectCategory,
+  onNavigatePrivacy,
+  onBackToHub,
+}: ToolWorkspaceProps) {
+  const LazyToolComponent = ENGINE_COMPONENTS[tool.engine];
+  const usageNote = getToolUsageNote(tool);
+
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-col gap-3.5 pb-5 border-b border-white/[0.08]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#8A94A6] truncate">
+            <a
+              href="/"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onBackToHub();
+                }
+              }}
+              className="hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+            >
+              {BRAND_INFO.platformName}
+            </a>
+            <span aria-hidden="true">/</span>
+            <a
+              href={`/category/${categoryToSlug(tool.category)}`}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onSelectCategory(tool.category);
+                }
+              }}
+              className="hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+            >
+              {tool.category}
+            </a>
+            <span aria-hidden="true">/</span>
+            <span className="text-[#CBD5E1] truncate">{tool.name}</span>
+          </nav>
+
+          <a
+            href="/"
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                onBackToHub();
+              }
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            All tools
+          </a>
+        </div>
+
+        <div className="flex items-start gap-3.5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#14181F] border border-white/[0.09] text-[#38BDF8]">
+            <ToolIcon icon={tool.icon} className="h-5 w-5" />
+          </div>
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <h1 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+                {tool.name}
+              </h1>
+              <span className="text-xs text-[#7B8598]">
+                {tool.category} · {tool.subcategory} · {PROCESSING_MODE_LABELS[tool.processingMode]}
+              </span>
+            </div>
+            <p className="text-sm text-[#94A3B8] max-w-2xl leading-relaxed">
+              {usageNote}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Interactive Tool Above the Fold */}
+      <ErrorBoundary onReset={onBackToHub}>
+        <Suspense fallback={<WorkspaceSkeleton />}>
+          <LazyToolComponent tool={tool} />
+        </Suspense>
+      </ErrorBoundary>
+
+      {/* Non-critical Below-the-Fold SEO, AEO, Limitations & FAQs lazy-loaded */}
+      <Suspense fallback={<BelowFoldSkeleton />}>
+        <LazyToolSeoSections
+          tool={tool}
+          relatedTools={relatedTools}
+          onSelectTool={onSelectTool}
+          onNavigatePrivacy={onNavigatePrivacy}
+        />
+      </Suspense>
+    </div>
+  );
+}

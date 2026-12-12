@@ -1,0 +1,6 @@
+{
+  "name": "ARNZO Utilities Hub",
+  "description": "Fast, 100% client-side browser utilities hub for image processing, JSON formatting, text transforms, and secure password generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

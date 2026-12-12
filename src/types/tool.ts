@@ -1,0 +1,143 @@
+import type { ComponentType, LazyExoticComponent } from 'react';
+
+export type ToolCategory =
+  | 'Image'
+  | 'Developer & Code'
+  | 'Converters'
+  | 'Calculators'
+  | 'Text & Writing'
+  | 'Color & CSS'
+  | 'Security'
+  | 'Business & Operations';
+
+export type ToolStatus =
+  | 'PLANNED'
+  | 'IN_DEVELOPMENT'
+  | 'TESTING'
+  | 'READY'
+  | 'PUBLISHED'
+  | 'DEPRECATED';
+
+export type SortFilterMode = 'all' | 'popular' | 'recent' | 'az';
+
+export type ToolIconKey =
+  | 'minimize'
+  | 'maximize'
+  | 'refresh'
+  | 'sliders'
+  | 'braces'
+  | 'type'
+  | 'key'
+  | 'arrowLeftRight'
+  | 'calculator'
+  | 'code'
+  | 'palette'
+  | 'shield'
+  | 'briefcase';
+
+export type ToolEngineId =
+  | 'image-compressor'
+  | 'image-resizer'
+  | 'image-converter'
+  | 'image-effects'
+  | 'json-formatter'
+  | 'text-case'
+  | 'password-generator'
+  | 'unit-converter'
+  | 'dev-codec'
+  | 'calculator'
+  | 'color-css'
+  | 'business-suite';
+
+export type ToolProcessingMode =
+  | 'client-side'
+  | 'client-side-network'
+  | 'server-side'
+  | 'third-party-api'
+  | 'mixed';
+
+export interface ToolSiblingLink {
+  name: string;
+  description: string;
+  url: string;
+}
+
+export interface ToolFAQ {
+  question: string;
+  answer: string;
+}
+
+export interface ToolExampleRow {
+  input: string;
+  output: string;
+  note?: string;
+}
+
+/**
+ * Lightweight core tool definition loaded in the initial client bundle.
+ * Full below-the-fold prose, reference tables, limitations, and FAQs
+ * are hydrated on demand via `hydrateToolDetails()` in `src/utils/toolContent.ts`.
+ */
+export interface ToolDefinition {
+  id: string;
+  slug: string;
+  name: string;
+  category: ToolCategory;
+  subcategory: string;
+  sector?: string;
+  shortDescription: string;
+  popular: boolean;
+  featured: boolean;
+  tags: string[];
+  icon: ToolIconKey;
+  engine: ToolEngineId;
+  presetKey?: string;
+  processingMode: ToolProcessingMode;
+  status: ToolStatus;
+  usageNote?: string;
+  quickAnswer?: string;
+  geoSummary?: string;
+  formulaNote?: string;
+  limitations?: string[];
+  examples?: ToolExampleRow[];
+  faqs?: ToolFAQ[];
+}
+
+export interface HydratedToolDetails {
+  title: string;
+  metaDescription: string;
+  h1: string;
+  usageNote: string;
+  quickAnswer: string;
+  aeoQuickAnswer: string;
+  geoSummary: string;
+  howToSteps: string[];
+  technicalDetails: string;
+  examples: ToolExampleRow[];
+  relatedKeywords: string[];
+  limitations: string[];
+  processingSummary: string;
+  siblingProduct?: ToolSiblingLink;
+  faqs: ToolFAQ[];
+}
+
+export interface PlannedToolRecord {
+  id: string;
+  slug: string;
+  name: string;
+  category: ToolCategory;
+  subcategory: string;
+  sector: string;
+  shortDescription: string;
+  status: Exclude<ToolStatus, 'READY' | 'PUBLISHED'>;
+  targetEngine: ToolEngineId;
+  intendedUser: string;
+  dependencies: string[];
+  privacyModel: ToolProcessingMode;
+}
+
+export interface ToolEngineProps {
+  tool: ToolDefinition;
+}
+
+export type LazyEngineComponent = LazyExoticComponent<ComponentType<ToolEngineProps>>;
