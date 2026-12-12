@@ -4,6 +4,7 @@ import { HubFaqSection } from '@/src/components/HubFaqSection';
 import { ToolCard } from '@/src/components/ToolCard';
 import { ToolIcon } from '@/src/components/ToolIcon';
 import { CATEGORY_DIRECTORY, CATEGORY_MAP, categoryToSlug } from '@/src/data/categories';
+import { PdfToolsDirectory } from '@/src/components/PdfToolsDirectory';
 import type { SortFilterMode, ToolCategory, ToolDefinition } from '@/src/types/tool';
 
 interface HubViewProps {
@@ -172,6 +173,8 @@ export function HubView({
               ))}
             </div>
           </section>
+
+          <PdfToolsDirectory />
 
           {/* Popular Quick Tools */}
           <section aria-labelledby="popular-heading" className="space-y-3">
