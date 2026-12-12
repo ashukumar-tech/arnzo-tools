@@ -21,6 +21,7 @@ const MATTE_SWATCHES = [
 
 function resolvePresetFormat(presetKey?: string): ImageOutputFormat {
   if (!presetKey) return 'image/webp';
+  if (presetKey.includes('avif')) return 'image/avif';
   if (presetKey.endsWith('-to-png')) return 'image/png';
   if (presetKey.endsWith('-to-jpeg')) return 'image/jpeg';
   return 'image/webp';
@@ -137,8 +138,8 @@ export default function ImageFormatConverterTool({ tool }: Partial<ToolEnginePro
               <label className="block text-xs font-medium text-[#94A3B8] mb-2">
                 Convert to format
               </label>
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[#0E1116] border border-white/[0.06]">
-                {(['image/png', 'image/jpeg', 'image/webp'] as ImageOutputFormat[]).map((fmt) => (
+              <div className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-[#0E1116] border border-white/[0.06]">
+                {(['image/png', 'image/jpeg', 'image/webp', 'image/avif'] as ImageOutputFormat[]).map((fmt) => (
                   <button
                     key={fmt}
                     type="button"

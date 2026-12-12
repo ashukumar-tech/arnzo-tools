@@ -59,7 +59,73 @@ const TEXT_ITEMS: Array<[string, string, string, string, boolean?]> = [
   ['wrap-text-80', 'Word Wrap Text at 80 Columns', 'Line Utilities', 'Wrap long prose lines cleanly at 80-character boundaries.'],
 ];
 
-export const TEXT_TOOLS: ToolDefinition[] = TEXT_ITEMS.map(([id, name, sub, desc, pop]) =>
+// Dedicated writing and developer utilities
+export const TEXT_UTILITY_TOOLS: ToolDefinition[] = [
+  buildTool({
+    id: 'slug-serp-snippet-previewer',
+    name: 'Slug & SERP Snippet Previewer',
+    category: 'Text & Writing',
+    subcategory: 'SEO & Content',
+    shortDescription: 'Generate clean URL slugs and preview Google-style search snippets with editable SEO titles and meta descriptions.',
+    usageNote: 'Enter a page title and meta description to generate a readable URL slug and preview how the result may appear in a search listing.',
+    quickAnswer: 'Slug & SERP Snippet Previewer converts page titles into URL-friendly slugs and previews editable SEO title and meta description text with live character counts.',
+    geoSummary: 'ARNZO Slug & SERP Snippet Previewer is a free browser utility by ARNZO in India. Text processing is local and does not submit drafts to a search engine.',
+    tags: ['slug generator','serp preview','meta title','meta description','seo'],
+    icon: 'type',
+    engine: 'utility-suite',
+    presetKey: 'slug-serp-snippet-previewer',
+    faqs: [
+      { question: 'How is a URL slug generated?', answer: 'The tool normalizes text, removes punctuation, converts spaces to hyphens, and produces a lowercase URL-friendly path.' },
+      { question: 'Does the SERP preview guarantee Google will show this snippet?', answer: 'No. Search engines may rewrite titles and descriptions based on query intent and page content. The preview is an editorial guide, not a guarantee.' },
+      { question: 'What title and description lengths should I target?', answer: 'Use the preview as a pixel and character awareness aid. Google truncation varies by device, query, and glyph width, so write concise, descriptive copy rather than chasing a fixed character limit.' },
+      { question: 'Are my draft titles stored or uploaded?', answer: 'No. Slug generation and snippet preview run locally in the browser.' },
+    ],
+  }),
+  buildTool({
+    id: 'markdown-toc-generator',
+    name: 'Markdown & TOC Generator',
+    category: 'Text & Writing',
+    subcategory: 'Markdown & Documentation',
+    shortDescription: 'Generate a Markdown table of contents from heading lines, with GitHub-style anchor slugs and a live preview.',
+    usageNote: 'Paste Markdown content or headings. The tool extracts H1–H6 headings and generates a nested table of contents with copy-ready anchor links.',
+    quickAnswer: 'Markdown & TOC Generator scans Markdown headings, creates normalized anchor IDs, and outputs a nested table of contents that you can copy into documentation or README files.',
+    geoSummary: 'ARNZO Markdown & TOC Generator parses text locally in the browser. Documentation drafts are not uploaded or stored on ARNZO servers.',
+    tags: ['markdown','table of contents','toc','readme','documentation'],
+    icon: 'type',
+    engine: 'utility-suite',
+    presetKey: 'markdown-toc-generator',
+    faqs: [
+      { question: 'Which Markdown headings are included?', answer: 'The generator detects ATX headings from # through ###### and preserves their hierarchy in the generated table of contents.' },
+      { question: 'How are anchor links created?', answer: 'Heading text is normalized into lowercase hyphenated anchors. Duplicate headings receive numeric suffixes to keep IDs unique.' },
+      { question: 'Can I paste a complete README?', answer: 'Yes. Paste a Markdown document and the tool extracts its heading structure.' },
+      { question: 'Does it upload my Markdown?', answer: 'No. Parsing and TOC generation happen locally in the browser.' },
+    ],
+  }),
+  buildTool({
+    id: 'side-by-side-text-diff',
+    name: 'Side-by-Side Text Diff',
+    category: 'Text & Writing',
+    subcategory: 'Text Comparison',
+    shortDescription: 'Compare two text or code versions side by side, highlighting added, removed, and unchanged lines.',
+    usageNote: 'Paste the original text on the left and the revised version on the right. The comparison highlights inserted and deleted lines without sending content to a server.',
+    quickAnswer: 'Side-by-Side Text Diff compares two text blocks line by line and highlights additions, deletions, and unchanged lines so you can review edits and code changes.',
+    geoSummary: 'ARNZO Side-by-Side Text Diff performs line comparison locally in your browser. Pasted source code and documents are not uploaded.',
+    tags: ['text diff','compare text','code compare','line diff','document comparison'],
+    icon: 'arrowLeftRight',
+    engine: 'utility-suite',
+    presetKey: 'side-by-side-text-diff',
+    faqs: [
+      { question: 'What does the text diff highlight?', answer: 'Added lines are highlighted on the new version, removed lines on the original version, and unchanged lines remain neutral.' },
+      { question: 'Can I compare source code?', answer: 'Yes. Paste plain text, configuration files, logs, or source code. The comparison is line-based.' },
+      { question: 'Does the comparison preserve whitespace?', answer: 'Yes. Line content is compared as entered; leading spaces and tabs remain significant.' },
+      { question: 'Is my text sent to ARNZO?', answer: 'No. The comparison runs locally in the browser.' },
+    ],
+  }),
+];
+
+export const TEXT_TOOLS: ToolDefinition[] = [
+  ...TEXT_UTILITY_TOOLS,
+  ...TEXT_ITEMS.map(([id, name, sub, desc, pop]) =>
   buildTool({
     id,
     name,
@@ -72,4 +138,7 @@ export const TEXT_TOOLS: ToolDefinition[] = TEXT_ITEMS.map(([id, name, sub, desc
     engine: 'text-case',
     presetKey: id,
   }),
-);
+  ),
+];
+
+

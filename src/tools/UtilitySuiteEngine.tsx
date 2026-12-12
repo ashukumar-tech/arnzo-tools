@@ -1,0 +1,192 @@
+import { useMemo, useState } from 'react';
+import type { ToolEngineProps } from '@/src/types/tool';
+
+type DiffLine = { kind: 'same' | 'added' | 'removed'; text: string };
+const panel = 'rounded-xl bg-[#14181F] border border-white/[0.08] p-4 sm:p-5 space-y-3';
+const field = 'w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3 py-2 text-sm text-[#E6E9EF] placeholder-[#64748B] focus:border-[#38BDF8] focus:outline-none';
+const action = 'rounded-lg bg-[#38BDF8] px-3.5 py-2 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] disabled:opacity-40';
+const secondary = 'rounded-lg border border-white/[0.1] bg-[#1A2029] px-3 py-2 text-xs font-medium text-[#CBD5E1] hover:border-white/25';
+const label = 'block text-xs font-medium text-[#94A3B8] mb-1.5';
+
+function saveBlob(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function slugify(value: string) {
+  return value.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+function hexRgb(hex: string): [number, number, number] {
+  const raw = hex.replace('#', '');
+  const full = raw.length === 3 ? raw.split('').map((c) => c + c).join('') : raw;
+  const n = Number.parseInt(full, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function luminance(hex: string) {
+  return hexRgb(hex).map((v) => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; })
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+}
+function contrast(a: string, b: string) {
+  const x = luminance(a), y = luminance(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+function markdownSlug(text: string) {
+  return text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+}
+function makeDiff(left: string, right: string): { left: DiffLine[]; right: DiffLine[] } {
+  const a = left.split('\n'), b = right.split('\n');
+  if ((a.length + 1) * (b.length + 1) > 1_000_000) {
+    const max = Math.max(a.length, b.length);
+    return { left: Array.from({ length: max }, (_, i) => ({ kind: a[i] === b[i] ? 'same' : 'removed', text: a[i] ?? '' })), right: Array.from({ length: max }, (_, i) => ({ kind: a[i] === b[i] ? 'same' : 'added', text: b[i] ?? '' })) };
+  }
+  const dp = Array.from({ length: a.length + 1 }, () => new Uint32Array(b.length + 1));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const l: DiffLine[] = [], r: DiffLine[] = [];
+  let i = 0, j = 0;
+  while (i < a.length || j < b.length) {
+    if (i < a.length && j < b.length && a[i] === b[j]) { l.push({ kind: 'same', text: a[i] }); r.push({ kind: 'same', text: b[j] }); i++; j++; }
+    else if (j < b.length && (i === a.length || dp[i][j + 1] >= dp[i + 1][j])) { r.push({ kind: 'added', text: b[j++] }); }
+    else { l.push({ kind: 'removed', text: a[i++] }); }
+  }
+  return { left: l, right: r };
+}
+
+export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
+  const key = tool.presetKey ?? tool.id;
+  const [files, setFiles] = useState<File[]>([]);
+  const [ratio, setRatio] = useState('16:9');
+  const [fit, setFit] = useState<'contain' | 'cover'>('contain');
+  const [width, setWidth] = useState(1280);
+  const [quality, setQuality] = useState(0.9);
+  const [notice, setNotice] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+  const [palette, setPalette] = useState<string[]>([]);
+  const [fg, setFg] = useState('#111827');
+  const [bg, setBg] = useState('#FFFFFF');
+  const [title, setTitle] = useState('Your page title goes here');
+  const [description, setDescription] = useState('Write a clear, useful description that accurately summarizes this page for people searching online.');
+  const [path, setPath] = useState('');
+  const [markdown, setMarkdown] = useState('# Introduction\n\n## Getting Started\n\n### Requirements\n\n## Examples\n');
+  const [leftText, setLeftText] = useState('Line one\nOld line\nKeep this line');
+  const [rightText, setRightText] = useState('Line one\nNew line\nKeep this line');
+  const ratioParts = ratio === 'custom' ? [16, 9] : ratio.split(':').map(Number);
+  const aspect = ratioParts[0] / ratioParts[1];
+  const diff = useMemo(() => makeDiff(leftText, rightText), [leftText, rightText]);
+  const headings = useMemo(() => {
+    const used = new Map<string, number>();
+    return markdown.split('\n').flatMap((line) => {
+      const match = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
+      if (!match) return [];
+      const text = match[2].trim();
+      const base = markdownSlug(text);
+      const count = used.get(base) ?? 0;
+      used.set(base, count + 1);
+      return [{ level: match[1].length, text, slug: count ? `${base}-${count}` : base }];
+    });
+  }, [markdown]);
+  const snippetSlug = slugify(path || title);
+
+  const processBatch = async () => {
+    setNotice('');
+    if (!files.length) { setNotice('Choose one or more image files first.'); return; }
+    try {
+      for (const file of files) {
+        const sourceUrl = URL.createObjectURL(file);
+        try {
+          const img = new Image();
+          img.src = sourceUrl;
+          await new Promise<void>((resolve, reject) => { img.onload = () => resolve(); img.onerror = () => reject(new Error(`Could not read ${file.name}`)); });
+          const targetW = Math.max(1, Math.round(width));
+          const targetH = Math.max(1, Math.round(targetW / aspect));
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW; canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('Canvas is unavailable in this browser.');
+          ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, targetW, targetH);
+          const scale = fit === 'cover' ? Math.max(targetW / img.naturalWidth, targetH / img.naturalHeight) : Math.min(targetW / img.naturalWidth, targetH / img.naturalHeight);
+          const drawW = img.naturalWidth * scale, drawH = img.naturalHeight * scale;
+          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, (targetW - drawW) / 2, (targetH - drawH) / 2, drawW, drawH);
+          const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((v) => v ? resolve(v) : reject(new Error('Image export failed.')), 'image/jpeg', quality));
+          saveBlob(blob, `${file.name.replace(/\.[^.]+$/, '')}-${ratioParts[0]}x${ratioParts[1]}.jpg`);
+        } finally { URL.revokeObjectURL(sourceUrl); }
+      }
+      setNotice(`Processed ${files.length} image(s). Downloads have started individually.`);
+    } catch (error) { setNotice(error instanceof Error ? error.message : 'Could not process the selected images.'); }
+  };
+
+  const inspectImage = async (file?: File) => {
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    setImageUrl((old) => { if (old) URL.revokeObjectURL(old); return url; });
+    const img = new Image(); img.src = url;
+    await new Promise<void>((resolve, reject) => { img.onload = () => resolve(); img.onerror = () => reject(new Error('Image could not be decoded.')); });
+    const canvas = document.createElement('canvas'); canvas.width = 120; canvas.height = Math.max(1, Math.round(120 * img.naturalHeight / img.naturalWidth));
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    const counts = new Map<string, number>();
+    for (let i = 0; i < data.length; i += 16) {
+      if (data[i + 3] < 128) continue;
+      const hex = '#' + [data[i], data[i + 1], data[i + 2]].map((v) => Math.round(v / 32) * 32).map((v) => Math.min(255, v).toString(16).padStart(2, '0')).join('');
+      counts.set(hex, (counts.get(hex) ?? 0) + 1);
+    }
+    setPalette([...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([hex]) => hex));
+  };
+
+  const copy = async (value: string) => {
+    try { await navigator.clipboard.writeText(value); setNotice('Copied to clipboard.'); }
+    catch { setNotice('Clipboard access is unavailable. Select and copy the output manually.'); }
+  };
+
+  if (key === 'batch-aspect-ratio-resizer') return (
+    <div className={panel}>
+      <div><h2 className="text-sm font-semibold text-white">Batch image resizing</h2><p className="text-xs text-[#8A94A6] mt-1">Apply one consistent frame to multiple images. Exports are JPEG files.</p></div>
+      <div><label className={label}>Choose images</label><input className={field} type="file" accept="image/*" multiple onChange={(e) => setFiles(Array.from(e.target.files ?? []))} /><p className="text-[11px] text-[#7B8598] mt-1">{files.length} file(s) selected</p></div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div><label className={label}>Aspect ratio</label><select className={field} value={ratio} onChange={(e) => setRatio(e.target.value)}><option>16:9</option><option>1:1</option><option>4:5</option><option>9:16</option><option>4:3</option><option>3:2</option></select></div>
+        <div><label className={label}>Output width (px)</label><input className={field} type="number" min="100" max="8000" value={width} onChange={(e) => setWidth(Math.max(100, Math.min(8000, Number(e.target.value) || 100)))} /></div>
+        <div><label className={label}>Frame fit</label><select className={field} value={fit} onChange={(e) => setFit(e.target.value as 'contain' | 'cover')}><option value="contain">Contain — show full image</option><option value="cover">Cover — crop overflow</option></select></div>
+      </div>
+      <div><label className={label}>JPEG quality · {Math.round(quality * 100)}%</label><input className="w-full accent-[#38BDF8]" type="range" min="0.5" max="1" step="0.05" value={quality} onChange={(e) => setQuality(Number(e.target.value))} /></div>
+      <button className={action} disabled={!files.length} onClick={processBatch}>Process & download batch</button>
+      {notice && <p role="status" className="text-xs text-[#CBD5E1]">{notice}</p>}
+      <p className="text-[11px] text-[#7B8598]">Contain uses a white canvas background. Cover fills the target ratio and crops edges. Large batches depend on device memory.</p>
+    </div>
+  );
+
+  if (key === 'image-palette-contrast-inspector') {
+    const ratioValue = contrast(fg, bg);
+    return <div className="space-y-4">
+      <div className={panel}><label className={label}>Upload image to extract palette</label><input className={field} type="file" accept="image/*" onChange={(e) => inspectImage(e.target.files?.[0]).catch((err) => setNotice(err.message))} />
+        {imageUrl && <img src={imageUrl} alt="Uploaded image palette source" className="max-h-48 max-w-full object-contain rounded-lg mt-2" />}
+        {palette.length > 0 && <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">{palette.map((color) => <button key={color} onClick={() => copy(color)} className="overflow-hidden rounded-lg border border-white/10 text-left"><span className="block h-12" style={{ backgroundColor: color }} /><span className="block bg-[#0E1116] px-2 py-1.5 font-mono text-xs text-white">{color}</span></button>)}</div>}
+      </div>
+      <div className={panel}><h2 className="text-sm font-semibold text-white">WCAG contrast checker</h2><div className="grid grid-cols-2 gap-3"><div><label className={label}>Text color</label><input className="w-full h-10 bg-transparent" type="color" value={fg} onChange={(e) => setFg(e.target.value)} /><span className="font-mono text-xs text-[#CBD5E1]">{fg}</span></div><div><label className={label}>Background color</label><input className="w-full h-10 bg-transparent" type="color" value={bg} onChange={(e) => setBg(e.target.value)} /><span className="font-mono text-xs text-[#CBD5E1]">{bg}</span></div></div><div className="rounded-lg p-5 text-center" style={{ color: fg, backgroundColor: bg }}><p className="text-xl font-semibold">Sample text preview</p><p className="text-xs mt-1">The quick brown fox jumps over the lazy dog.</p></div><div className="flex items-center justify-between"><span className="text-sm text-[#CBD5E1]">Contrast ratio</span><strong className="font-mono text-xl text-white">{ratioValue.toFixed(2)}:1</strong></div><div className="flex flex-wrap gap-2 text-xs"><span className={ratioValue >= 4.5 ? 'text-emerald-400' : 'text-rose-400'}>AA normal: {ratioValue >= 4.5 ? 'Pass' : 'Fail'}</span><span className={ratioValue >= 3 ? 'text-emerald-400' : 'text-rose-400'}>AA large: {ratioValue >= 3 ? 'Pass' : 'Fail'}</span><span className={ratioValue >= 7 ? 'text-emerald-400' : 'text-rose-400'}>AAA normal: {ratioValue >= 7 ? 'Pass' : 'Fail'}</span></div></div>
+      {notice && <p role="status" className="text-xs text-[#CBD5E1]">{notice}</p>}
+    </div>;
+  }
+
+  if (key === 'slug-serp-snippet-previewer') return (
+    <div className="space-y-4">
+      <div className={panel}><div><label className={label}>Page title</label><input className={field} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} /></div><div><label className={label}>URL path or keyword (optional)</label><input className={field} value={path} onChange={(e) => setPath(e.target.value)} placeholder="Leave blank to use page title" /></div><div className="flex justify-between items-center"><span className="text-xs text-[#94A3B8]">Generated slug</span><button className={secondary} onClick={() => copy(snippetSlug)}>Copy slug</button></div><code className="block break-all rounded-lg bg-[#0E1116] p-3 text-sm text-[#38BDF8]">/{snippetSlug || 'your-page-slug'}/</code><div><label className={label}>Meta description</label><textarea className={field} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={320} /><div className="text-right text-[11px] text-[#7B8598]">{description.length} characters</div></div></div>
+      <div className={panel}><h2 className="text-xs font-semibold text-[#94A3B8]">Search result preview · illustrative</h2><div className="rounded-lg bg-white p-4 text-[#202124]"><div className="text-xs text-[#5F6368]">arnzo.com › {snippetSlug || 'your-page-slug'}</div><div className="mt-1 text-xl text-[#1A0DAB]">{title || 'Page title'}</div><p className="mt-1 text-sm text-[#4D5156]">{description || 'Add a concise description for this page.'}</p></div><p className="text-[11px] text-[#7B8598]">Search engines can rewrite titles and snippets. This is a visual drafting preview, not a live Google result.</p></div>
+    </div>
+  );
+
+  if (key === 'markdown-toc-generator') {
+    const toc = headings.map((h) => `${'  '.repeat(h.level - 1)}- [${h.text}](#${h.slug})`).join('\n');
+    return <div className="grid grid-cols-1 lg:grid-cols-2 gap-4"><div className={panel}><label className={label}>Markdown document</label><textarea className={field + ' min-h-[300px] font-mono'} value={markdown} onChange={(e) => setMarkdown(e.target.value)} /><p className="text-[11px] text-[#7B8598]">{headings.length} headings detected</p></div><div className={panel}><div className="flex items-center justify-between"><h2 className="text-sm font-semibold text-white">Generated table of contents</h2><button className={secondary} onClick={() => copy(toc)}>Copy TOC</button></div><pre className="whitespace-pre-wrap break-words rounded-lg bg-[#0E1116] p-3 text-xs leading-6 text-[#CBD5E1] min-h-48">{toc || 'No Markdown headings found yet.'}</pre><div className="border-t border-white/[0.08] pt-3"><h3 className="text-xs font-semibold text-[#94A3B8] mb-2">Heading outline</h3>{headings.map((h, i) => <div key={i} style={{ paddingLeft: (h.level - 1) * 12 }} className="text-xs text-[#CBD5E1] py-1">H{h.level} · {h.text}</div>)}</div></div></div>;
+  }
+
+  if (key === 'side-by-side-text-diff') {
+    const lineClass = (kind: DiffLine['kind']) => kind === 'added' ? 'bg-emerald-500/15 text-emerald-200' : kind === 'removed' ? 'bg-rose-500/15 text-rose-200' : 'text-[#CBD5E1]';
+    return <div className="space-y-4"><div className="grid grid-cols-1 lg:grid-cols-2 gap-4">{[{ name: 'Original text', value: leftText, setter: setLeftText }, { name: 'Revised text', value: rightText, setter: setRightText }].map((item) => <div key={item.name} className={panel}><label className={label}>{item.name}</label><textarea className={field + ' min-h-[220px] font-mono'} value={item.value} onChange={(e) => item.setter(e.target.value)} /></div>)}</div><div className={panel}><div className="flex flex-wrap gap-4 text-xs"><span className="text-emerald-300">+ Added lines</span><span className="text-rose-300">− Removed lines</span><span className="text-[#94A3B8]">Unchanged lines</span></div><div className="grid grid-cols-1 lg:grid-cols-2 gap-3"><div><h3 className="text-xs text-[#94A3B8] mb-2">Original</h3><pre className="overflow-auto rounded-lg bg-[#0E1116] p-2 text-xs leading-6">{diff.left.map((line, i) => <div key={i} className={lineClass(line.kind)}><span className="inline-block w-6 text-right mr-3 opacity-50">{i + 1}</span>{line.kind === 'removed' ? '− ' : '  '}{line.text || ' '}</div>)}</pre></div><div><h3 className="text-xs text-[#94A3B8] mb-2">Revised</h3><pre className="overflow-auto rounded-lg bg-[#0E1116] p-2 text-xs leading-6">{diff.right.map((line, i) => <div key={i} className={lineClass(line.kind)}><span className="inline-block w-6 text-right mr-3 opacity-50">{i + 1}</span>{line.kind === 'added' ? '+ ' : '  '}{line.text || ' '}</div>)}</pre></div></div></div></div>;
+  }
+
+  return <div className={panel}><p className="text-sm text-[#CBD5E1]">This utility is not configured.</p></div>;
+}

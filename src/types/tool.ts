@@ -47,7 +47,8 @@ export type ToolEngineId =
   | 'dev-codec'
   | 'calculator'
   | 'color-css'
-  | 'business-suite';
+  | 'business-suite'
+  | 'utility-suite';
 
 export type ToolProcessingMode =
   | 'client-side'

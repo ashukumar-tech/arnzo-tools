@@ -25,6 +25,7 @@ export const ENGINE_COMPONENTS: Record<ToolEngineId, LazyEngineComponent> = {
   calculator: lazy(() => import('@/src/tools/CalculatorEngine')),
   'color-css': lazy(() => import('@/src/tools/ColorCssEngine')),
   'business-suite': lazy(() => import('@/src/tools/BusinessSuiteEngine')),
+  'utility-suite': lazy(() => import('@/src/tools/UtilitySuiteEngine')),
 };
 
 const ALL_DECLARED_TOOLS: ToolDefinition[] = [
