@@ -29,12 +29,12 @@ export function Header({
   const navLinkClass = (isActive: boolean) =>
     `text-xs font-medium py-1 transition-colors whitespace-nowrap shrink-0 border-b ${
       isActive
-        ? 'text-[#F8FAFC] border-[#38BDF8]'
+        ? 'text-[#F8FAFC] border-[#FF0033]'
         : 'text-[#94A3B8] border-transparent hover:text-[#F8FAFC] hover:border-white/25'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 h-14 bg-[#0B0D10]/95 backdrop-blur-md border-b border-white/[0.08] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8">
+    <header className="sticky top-0 z-30 h-16 bg-[#090B0E]/95 backdrop-blur-md border-b border-white/[0.08] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8">
       {/* Zone 1: Brand Lockup (ARNZO Logo + ARNZO Tools + subtle by ARNZO parent attribution) */}
       <div className="flex items-center gap-3 min-w-0 shrink-0">
         <button
@@ -55,7 +55,7 @@ export function Header({
                 onNavigateHome();
               }
             }}
-            className="inline-flex items-center gap-2.5 text-sm font-display font-semibold tracking-tight text-[#F8FAFC] hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 text-sm font-display font-semibold tracking-tight text-[#F8FAFC] hover:text-[#FF0033] transition-colors whitespace-nowrap shrink-0"
           >
             <ArnzoLogo className="h-7 w-7 shrink-0" />
             <span>{BRAND_INFO.platformName}</span>
@@ -64,7 +64,7 @@ export function Header({
             href={BRAND_INFO.parentUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline text-xs text-[#7B8598] hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline text-xs text-[#7B8598] hover:text-[#FF0033] transition-colors whitespace-nowrap shrink-0"
           >
             {BRAND_INFO.attributionLabel}
           </a>
@@ -72,7 +72,7 @@ export function Header({
       </div>
 
       {/* Zone 2: Clean Single-Line Navigation Links */}
-      <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
+      <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
         <a
           href="/"
           onClick={(e) => {
