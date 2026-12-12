@@ -122,6 +122,50 @@ export const IMAGE_UTILITY_TOOLS: ToolDefinition[] = [
 ];
 
 export const IMAGE_TOOLS: ToolDefinition[] = [
+
+  buildTool({
+    id: 'image-exif-metadata-viewer',
+    name: 'Image EXIF & Metadata Viewer',
+    category: 'Image',
+    subcategory: 'Metadata & Privacy',
+    shortDescription: 'Inspect common JPEG EXIF fields such as camera make, model, capture date, orientation, and GPS metadata presence locally.',
+    usageNote: 'Choose a JPEG image to inspect supported EXIF tags. The tool reports whether GPS metadata exists but does not expose exact coordinates.',
+    quickAnswer: 'The Image EXIF & Metadata Viewer reads common EXIF fields from JPEG files in your browser, including camera details, capture time, orientation, and whether location metadata is present.',
+    geoSummary: 'EXIF parsing happens locally in the browser. The selected image is not uploaded to ARNZO.',
+    tags: ['exif viewer','image metadata','photo metadata','camera information','gps metadata'],
+    icon: 'scan-search',
+    engine: 'utility-suite',
+    presetKey: 'image-exif-metadata-viewer',
+    limitations: ['This lightweight viewer supports common EXIF tags in JPEG files; it is not a complete parser for every vendor-specific MakerNote.', 'GPS coordinates are not displayed. Only the presence of a GPS metadata block is reported.'],
+    faqs: [
+      { question: 'Which image metadata can this tool read?', answer: 'It reads common JPEG EXIF fields including camera make, camera model, original capture date, orientation, and GPS metadata presence when those tags exist.' },
+      { question: 'Does it show my exact GPS location?', answer: 'No. For privacy, the tool only reports whether GPS metadata is present and does not display coordinates.' },
+      { question: 'Are my photos uploaded?', answer: 'No. The JPEG file is inspected locally in your browser.' },
+      { question: 'Why are some fields missing?', answer: 'Many images have metadata removed by messaging apps or editors, and some cameras store information in vendor-specific tags that this viewer does not decode.' },
+    ],
+  }),
+  buildTool({
+    id: 'image-exif-metadata-remover',
+    name: 'Image EXIF Metadata Remover',
+    category: 'Image',
+    subcategory: 'Metadata & Privacy',
+    shortDescription: 'Re-export an image in your browser to strip embedded EXIF and other source metadata before sharing.',
+    usageNote: 'Select an image and export a fresh JPEG or PNG copy. Canvas re-encoding removes the original file container metadata; inspect the output before sharing.',
+    quickAnswer: 'Image EXIF Metadata Remover decodes a selected image and re-exports its pixels to a new JPEG or PNG file in the browser, removing the original embedded metadata from the output.',
+    geoSummary: 'Metadata removal and image export run locally in the browser. Files are not sent to ARNZO servers.',
+    tags: ['remove exif','strip image metadata','photo privacy','remove gps metadata'],
+    icon: 'shield-check',
+    engine: 'utility-suite',
+    presetKey: 'image-exif-metadata-remover',
+    limitations: ['Re-exporting can change image quality, file size, color profiles, animation, and transparency depending on the chosen output format.', 'The tool removes metadata from the exported copy; it does not modify the original file.'],
+    faqs: [
+      { question: 'Does this remove GPS location from a photo?', answer: 'The exported copy is newly encoded from decoded pixels, so original EXIF GPS metadata is not carried into the output.' },
+      { question: 'Will the original photo be changed?', answer: 'No. The tool creates a separate cleaned copy and leaves your original file untouched.' },
+      { question: 'Can I keep transparency?', answer: 'Choose PNG to preserve transparency where the browser decoder and Canvas pipeline support it. JPEG output uses a white background.' },
+      { question: 'Are images uploaded to a server?', answer: 'No. Decoding and export happen locally in your browser.' },
+    ],
+  }),
+
   ...IMAGE_UTILITY_TOOLS,
   // Compression suite (13)
   buildTool({
