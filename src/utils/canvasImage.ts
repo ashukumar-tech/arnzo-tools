@@ -1,4 +1,4 @@
-export type ImageOutputFormat = 'image/webp' | 'image/jpeg' | 'image/png';
+export type ImageOutputFormat = 'image/webp' | 'image/avif' | 'image/jpeg' | 'image/png';
 
 export interface LoadedImage {
   file: File;
@@ -13,6 +13,7 @@ export const FORMAT_META: Record<
   { label: string; ext: string; supportsQuality: boolean; supportsAlpha: boolean }
 > = {
   'image/webp': { label: 'WebP', ext: 'webp', supportsQuality: true, supportsAlpha: true },
+  'image/avif': { label: 'AVIF', ext: 'avif', supportsQuality: true, supportsAlpha: true },
   'image/jpeg': { label: 'JPEG', ext: 'jpg', supportsQuality: true, supportsAlpha: false },
   'image/png': { label: 'PNG', ext: 'png', supportsQuality: false, supportsAlpha: true },
 };
@@ -99,6 +100,10 @@ export function renderImageToBlob(options: RenderCanvasOptions): Promise<Blob> {
       (blob) => {
         if (!blob) {
           reject(new Error('Canvas export failed for the selected format.'));
+          return;
+        }
+        if (blob.type !== format) {
+          reject(new Error(`${FORMAT_META[format].label} encoding is not supported by this browser. Try a current version of Chrome, Edge, or Firefox, or choose WebP.`));
           return;
         }
         resolve(blob);
