@@ -147,7 +147,7 @@ export const IMAGE_TOOLS: ToolDefinition[] = [
 
   buildTool({
     id: 'image-dimensions-inspector', name: 'Image Dimensions & File Inspector', category: 'Image', subcategory: 'Image Analysis',
-    shortDescription: 'Inspect an image's natural pixel dimensions, aspect ratio, file size, and browser-decoded format locally.', usageNote: 'Select an image to read its dimensions, aspect ratio, file size, and MIME type. No upload is performed.', quickAnswer: 'The inspector reads browser image dimensions and file metadata locally. It does not alter the source file.',
+    shortDescription: 'Inspect an image\'s natural pixel dimensions, aspect ratio, file size, and browser-decoded format locally.', usageNote: 'Select an image to read its dimensions, aspect ratio, file size, and MIME type. No upload is performed.', quickAnswer: 'The inspector reads browser image dimensions and file metadata locally. It does not alter the source file.',
     geoSummary: 'ARNZO Image Dimensions & File Inspector runs in the browser using local image processing. Files are not uploaded to ARNZO servers.',
     tags: ['image dimensions checker', 'image utility', 'browser tool', 'client-side'], icon: 'type', engine: 'utility-suite', presetKey: 'image-dimensions-inspector',
     limitations: ['Large images may require substantial browser memory.', 'Exported image files are newly encoded; original files are left unchanged.'],
