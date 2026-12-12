@@ -10,7 +10,7 @@
   html {
     font-family: var(--font-sans);
     color-scheme: dark;
-    background-color: #0b0d10;
+    background-color: #090b0e;
     color: #e6e9ef;
   }
 
@@ -36,7 +36,7 @@
 
   /* Accessible focus ring across all interactive elements */
   :focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid #ff0033;
     outline-offset: 2px;
   }
 }
@@ -48,16 +48,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0d10;
+  background: #090b0e;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232934;
+  background: #292929;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #333b4a;
+  background: #454545;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -69,4 +69,19 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* ARNZO crimson enterprise surfaces */
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body { background: #090b0e; }
+::selection { background: rgba(255, 0, 51, .28); color: #fff; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 767px) {
+  body { overflow-x: hidden; }
+  main { min-width: 0; }
+}
+@media (display-mode: standalone) {
+  body { padding-bottom: env(safe-area-inset-bottom); }
 }
