@@ -94,6 +94,27 @@ const CALC_ITEMS: Array<[string, string, string, string, boolean?]> = [
 ];
 
 export const CALCULATOR_TOOLS: ToolDefinition[] = [
+  buildTool({
+    id: 'browser-audio-recorder',
+    name: 'Browser Audio Recorder',
+    category: 'Audio & Video',
+    subcategory: 'Audio Recording',
+    shortDescription: 'Record microphone audio in your browser, monitor recording time, replay the result, and download a supported audio file.',
+    usageNote: 'Allow microphone access, start recording, stop when finished, preview the recording, and download it. Recording stays in browser memory until you leave or reset the page.',
+    quickAnswer: 'ARNZO Browser Audio Recorder captures microphone input with the browser MediaRecorder API. You can stop, preview, and download the recording without uploading it to ARNZO.',
+    geoSummary: 'Audio is captured and encoded locally by the browser. The recording is not uploaded to ARNZO servers.',
+    tags: ['audio recorder', 'voice recorder online', 'microphone recorder', 'record audio', 'webm recorder'],
+    icon: 'type',
+    engine: 'utility-suite',
+    presetKey: 'browser-audio-recorder',
+    limitations: ['Microphone access requires a secure HTTPS context and explicit browser permission.', 'The output format depends on MediaRecorder codecs supported by the current browser; this tool does not convert audio formats.', 'Keep the page open while recording; the recording is held in browser memory.'],
+    faqs: [
+      { question: 'How do I record audio in the browser?', answer: 'Allow microphone access, select Start Recording, speak into your microphone, then select Stop Recording to preview and download the audio.' },
+      { question: 'Which audio format is downloaded?', answer: 'The recorder selects the first supported format reported by the browser, commonly WebM with Opus audio. Codec support varies by browser.' },
+      { question: 'Is my microphone audio uploaded?', answer: 'No. The MediaRecorder output is kept in local browser memory and downloaded directly to your device.' },
+      { question: 'Why is microphone permission unavailable?', answer: 'Microphone access generally requires HTTPS (or localhost), a working input device, and permission in your browser or operating system settings.' },
+    ],
+  }),
   ...CALC_ITEMS.map(([id, name, sub, desc, pop]) =>
   buildTool({
     id,
