@@ -1,4 +1,5 @@
 import { lazy } from 'react';
+import { AUDIO_TOOLS } from '@/src/data/catalog/audioTools';
 import { BUSINESS_TOOLS } from '@/src/data/catalog/businessTools';
 import { CALCULATOR_TOOLS } from '@/src/data/catalog/calculatorTools';
 import { COLOR_CSS_TOOLS } from '@/src/data/catalog/colorCssTools';
@@ -28,6 +29,7 @@ export const ENGINE_COMPONENTS: Record<ToolEngineId, LazyEngineComponent> = {
   'business-suite': lazy(() => import('@/src/tools/BusinessSuiteEngine')),
   'utility-suite': lazy(() => import('@/src/tools/UtilitySuiteEngine')),
   'video-suite': lazy(() => import('@/src/tools/VideoSuiteEngine')),
+  'audio-suite': lazy(() => import('@/src/tools/AudioSuiteEngine')),
 };
 
 const ALL_DECLARED_TOOLS: ToolDefinition[] = [
@@ -40,6 +42,7 @@ const ALL_DECLARED_TOOLS: ToolDefinition[] = [
   ...CALCULATOR_TOOLS,
   ...CONVERTER_TOOLS,
   ...VIDEO_TOOLS,
+  ...AUDIO_TOOLS,
 ];
 
 /**
