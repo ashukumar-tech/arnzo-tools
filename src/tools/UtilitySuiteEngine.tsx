@@ -300,6 +300,55 @@ function ImageMetadataTools({ remover }: { remover: boolean }) {
   </div>;
 }
 
+
+function BrowserAudioRecorder() {
+  const [recording,setRecording]=useState(false);
+  const [url,setUrl]=useState('');
+  const [mime,setMime]=useState('');
+  const [elapsed,setElapsed]=useState(0);
+  const [message,setMessage]=useState('Allow microphone access to begin.');
+  const [busy,setBusy]=useState(false);
+  const recorderRef=useMemo(()=>({current:null as MediaRecorder|null}),[]);
+  const streamRef=useMemo(()=>({current:null as MediaStream|null}),[]);
+  const chunksRef=useMemo(()=>({current:[] as Blob[]}),[]);
+  const startAt=useMemo(()=>({current:0}),[]);
+  const tickRef=useMemo(()=>({current:0 as number}),[]);
+  const stopTracks=()=>{streamRef.current?.getTracks().forEach(t=>t.stop());streamRef.current=null;};
+  const stop=()=>{if(recorderRef.current?.state==='recording')recorderRef.current.stop();};
+  const start=async()=>{
+    setBusy(true);setMessage('Requesting microphone permission…');
+    try{
+      if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined') throw new Error('This browser does not support microphone recording.');
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      streamRef.current=stream;chunksRef.current=[];
+      const types=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/mp4'];
+      const chosen=types.find(t=>MediaRecorder.isTypeSupported(t));
+      const rec=new MediaRecorder(stream,chosen?{mimeType:chosen}:undefined);
+      recorderRef.current=rec;setMime(rec.mimeType||'browser-default');
+      rec.ondataavailable=e=>{if(e.data.size>0)chunksRef.current.push(e.data);};
+      rec.onstop=()=>{
+        const blob=new Blob(chunksRef.current,{type:rec.mimeType||'audio/webm'});
+        if(url)URL.revokeObjectURL(url);
+        setUrl(URL.createObjectURL(blob));setRecording(false);setMessage('Recording ready. Preview it before downloading.');
+        stopTracks();window.clearInterval(tickRef.current);
+      };
+      rec.start(250);startAt.current=Date.now();setElapsed(0);setRecording(true);setMessage('Recording…');
+      tickRef.current=window.setInterval(()=>setElapsed(Math.floor((Date.now()-startAt.current)/1000)),250);
+    }catch(e){stopTracks();setMessage(e instanceof Error?e.message:'Could not start recording.');}
+    finally{setBusy(false);}
+  };
+  useEffect(()=>()=>{window.clearInterval(tickRef.current);stopTracks();if(url)URL.revokeObjectURL(url);},[]);
+  const time=(n:number)=>String(n).padStart(2,'0');
+  const filename='arnzo-audio-recording.'+(mime.includes('ogg')?'ogg':mime.includes('mp4')?'mp4':'webm');
+  return <div className={panel}>
+    <div><h2 className="text-sm font-semibold text-white">Browser audio recorder</h2><p className="text-xs text-[#8A94A6] mt-1">Record from your microphone and download the browser-supported audio format.</p></div>
+    <div className="rounded-xl bg-[#0E1116] py-7 text-center"><div className="font-mono text-5xl font-semibold tabular-nums text-white">{time(Math.floor(elapsed/60))}:{time(elapsed%60)}</div><p role="status" className="mt-3 text-xs text-[#94A3B8]">{message}</p></div>
+    <div className="flex flex-wrap gap-2"><button className={action} disabled={recording||busy} onClick={()=>void start()}>{busy?'Requesting…':'Start recording'}</button><button className={secondary} disabled={!recording} onClick={stop}>Stop recording</button><button className={secondary} disabled={!url||recording} onClick={()=>{if(url)URL.revokeObjectURL(url);setUrl('');setElapsed(0);setMessage('Ready for a new recording.');}}>Discard</button></div>
+    {url&&<div className="space-y-2 rounded-lg border border-white/10 p-3"><audio controls src={url} className="w-full"/><a className={action+' inline-block'} href={url} download={filename}>Download recording</a><p className="text-[11px] text-[#7B8598]">Detected MIME type: {mime||'browser default'}</p></div>}
+    <p className="text-[11px] text-[#7B8598]">Use HTTPS, allow microphone permission, and keep this page open. Audio is not uploaded; it remains in this tab until discarded or closed.</p>
+  </div>;
+}
+
 export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
   const key = tool.presetKey ?? tool.id;
   const [files, setFiles] = useState<File[]>([]);
@@ -390,6 +439,7 @@ export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
   };
 
   if (key === 'sound-countdown-timer') return <SoundCountdownTimer />;
+  if (key === 'browser-audio-recorder') return <BrowserAudioRecorder />;
   if (key === 'image-exif-metadata-viewer') return <ImageMetadataTools remover={false} />;
   if (key === 'image-exif-metadata-remover') return <ImageMetadataTools remover={true} />;
 
