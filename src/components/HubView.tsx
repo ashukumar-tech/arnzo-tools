@@ -227,7 +227,7 @@ export function HubView({
         )}
 
         {activeCategoryMeta && (
-          <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#7B8598]">
+          <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#A3A3A3]">
             <span>Related categories:</span>
             {activeCategoryMeta.relatedCategories.map((relCat) => (
               <a
@@ -239,7 +239,7 @@ export function HubView({
                     onSelectCategory(relCat);
                   }
                 }}
-                className="text-[#CBD5E1] hover:text-[#38BDF8] transition-colors"
+                className="text-[#F5F5F5] hover:text-[#FF0033] transition-colors"
               >
                 {relCat}
               </a>
@@ -252,7 +252,7 @@ export function HubView({
         <>
           {/* Featured Tools */}
           <section aria-labelledby="featured-heading" className="space-y-3.5">
-            <h2 id="featured-heading" className="font-display text-sm font-semibold text-[#CBD5E1]">
+            <h2 id="featured-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">
               Featured utilities
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -270,10 +270,10 @@ export function HubView({
           {/* Category Directory */}
           <section id="categories" aria-labelledby="category-dir-heading" className="space-y-3.5">
             <div className="flex items-baseline justify-between gap-2">
-              <h2 id="category-dir-heading" className="font-display text-sm font-semibold text-[#CBD5E1]">
+              <h2 id="category-dir-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">
                 Browse by category
               </h2>
-              <span className="font-mono text-xs tabular-nums text-[#7B8598]">
+              <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
                 {CATEGORY_DIRECTORY.length} categories
               </span>
             </div>
@@ -288,18 +288,18 @@ export function HubView({
                       onSelectCategory(cat.id);
                     }
                   }}
-                  className="rounded-xl bg-[#14181F] border border-white/[0.08] p-4 hover:border-[#38BDF8]/40 hover:bg-[#171C24] transition-colors flex flex-col justify-between gap-2"
+                  className="rounded-xl bg-[#141414] border border-[#292929] p-4 hover:border-[#FF0033]/40 hover:bg-[#171C24] transition-colors flex flex-col justify-between gap-2"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold text-[#F8FAFC] truncate">
+                      <span className="text-sm font-semibold text-[#F5F5F5] truncate">
                         {cat.name}
                       </span>
-                      <span className="font-mono text-xs tabular-nums text-[#38BDF8]">
+                      <span className="font-mono text-xs tabular-nums text-[#FF0033]">
                         {categoryCounts[cat.id] ?? 0}
                       </span>
                     </div>
-                    <p className="text-xs text-[#94A3B8] line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-[#A3A3A3] line-clamp-2 leading-relaxed">
                       {cat.headline}
                     </p>
                   </div>
@@ -315,7 +315,7 @@ export function HubView({
 
           {/* Popular Quick Tools */}
           <section aria-labelledby="popular-heading" className="space-y-3">
-            <h2 id="popular-heading" className="font-display text-sm font-semibold text-[#CBD5E1]">
+            <h2 id="popular-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">
               Popular quick tools
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -329,14 +329,14 @@ export function HubView({
                       onSelectTool(tool);
                     }
                   }}
-                  className="group inline-flex items-center gap-2 rounded-lg bg-[#14181F] border border-white/[0.08] px-3 py-2 text-xs font-medium text-[#E6E9EF] hover:border-[#38BDF8]/50 hover:bg-[#181E28] transition-colors whitespace-nowrap shrink-0"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-[#141414] border border-[#292929] px-3 py-2 text-xs font-medium text-[#E6E9EF] hover:border-[#FF0033]/50 hover:bg-[#181E28] transition-colors whitespace-nowrap shrink-0"
                 >
                   <ToolIcon
                     icon={tool.icon}
-                    className="h-3.5 w-3.5 text-[#8A94A6] group-hover:text-[#38BDF8] transition-colors"
+                    className="h-3.5 w-3.5 text-[#A3A3A3] group-hover:text-[#FF0033] transition-colors"
                   />
                   <span>{tool.name}</span>
-                  <ArrowRight className="h-3 w-3 text-[#64748B] group-hover:text-[#CBD5E1] group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="h-3 w-3 text-[#64748B] group-hover:text-[#F5F5F5] group-hover:translate-x-0.5 transition-transform" />
                 </a>
               ))}
             </div>
@@ -352,8 +352,8 @@ export function HubView({
             onClick={() => onSelectSubcategory('All')}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
               selectedSubcategory === 'All'
-                ? 'border-[#38BDF8]/50 bg-[#38BDF8]/10 text-[#F8FAFC]'
-                : 'border-white/[0.08] bg-[#14181F] text-[#94A3B8] hover:text-white'
+                ? 'border-[#FF0033]/50 bg-[#FF0033]/10 text-[#F5F5F5]'
+                : 'border-[#292929] bg-[#141414] text-[#A3A3A3] hover:text-white'
             }`}
           >
             All {selectedCategory}
@@ -365,8 +365,8 @@ export function HubView({
               onClick={() => onSelectSubcategory(sub)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
                 selectedSubcategory === sub
-                  ? 'border-[#38BDF8]/50 bg-[#38BDF8]/10 text-[#F8FAFC]'
-                  : 'border-white/[0.08] bg-[#14181F] text-[#94A3B8] hover:text-white'
+                  ? 'border-[#FF0033]/50 bg-[#FF0033]/10 text-[#F5F5F5]'
+                  : 'border-[#292929] bg-[#141414] text-[#A3A3A3] hover:text-white'
               }`}
             >
               {sub}
@@ -377,9 +377,9 @@ export function HubView({
 
       {/* Filterable & Sortable Directory Grid */}
       <section aria-labelledby="directory-heading" className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#292929]">
           <div className="flex items-baseline gap-2.5">
-            <h2 id="directory-heading" className="font-display text-base font-semibold text-[#F8FAFC]">
+            <h2 id="directory-heading" className="font-display text-base font-semibold text-[#F5F5F5]">
               {searchQuery.trim()
                 ? `Search results for "${searchQuery.trim()}"`
                 : selectedCategory === 'All'
@@ -388,7 +388,7 @@ export function HubView({
                 ? selectedCategory
                 : selectedSubcategory}
             </h2>
-            <span className="font-mono text-xs tabular-nums text-[#7B8598]">
+            <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
               {filteredTools.length} {filteredTools.length === 1 ? 'tool' : 'tools'}
             </span>
           </div>
@@ -396,7 +396,7 @@ export function HubView({
           <div
             role="tablist"
             aria-label="Filter and sort tools"
-            className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#14181F] border border-white/[0.08] self-start sm:self-auto"
+            className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#141414] border border-[#292929] self-start sm:self-auto"
           >
             {SORT_TABS.map((tab) => {
               const active = sortMode === tab.id;
@@ -408,7 +408,7 @@ export function HubView({
                   type="button"
                   onClick={() => onSortModeChange(tab.id)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                    active ? 'bg-[#222936] text-[#F8FAFC]' : 'text-[#8A94A6] hover:text-[#E6E9EF]'
+                    active ? 'bg-[#222936] text-[#F5F5F5]' : 'text-[#A3A3A3] hover:text-[#E6E9EF]'
                   }`}
                 >
                   {tab.label}
@@ -427,8 +427,8 @@ export function HubView({
             </div>
 
             {totalPages > 1 && (
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
-                <span className="font-mono text-xs tabular-nums text-[#8A94A6]">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#292929]">
+                <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
                   Showing {(safePage - 1) * PAGE_SIZE + 1}–{Math.min(safePage * PAGE_SIZE, filteredTools.length)} of {filteredTools.length}
                 </span>
                 <div className="flex items-center gap-2">
@@ -439,12 +439,12 @@ export function HubView({
                       setPage((p) => Math.max(1, p - 1));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#14181F] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#292929] bg-[#141414] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:text-white disabled:opacity-40"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Previous
                   </button>
-                  <span className="font-mono text-xs tabular-nums text-[#94A3B8] px-2">
+                  <span className="font-mono text-xs tabular-nums text-[#A3A3A3] px-2">
                     Page {safePage} / {totalPages}
                   </span>
                   <button
@@ -454,7 +454,7 @@ export function HubView({
                       setPage((p) => Math.min(totalPages, p + 1));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#14181F] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#292929] bg-[#141414] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:text-white disabled:opacity-40"
                   >
                     Next
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -464,13 +464,13 @@ export function HubView({
             )}
           </>
         ) : (
-          <div className="rounded-xl bg-[#14181F] border border-white/[0.08] px-6 py-12 text-center space-y-3">
+          <div className="rounded-xl bg-[#141414] border border-[#292929] px-6 py-12 text-center space-y-3">
             <p className="text-sm font-medium text-[#E6E9EF]">
               {sortMode === 'recent'
                 ? 'No recently used tools yet.'
                 : 'No utilities matched your current filter.'}
             </p>
-            <p className="text-xs text-[#8A94A6]">
+            <p className="text-xs text-[#A3A3A3]">
               {sortMode === 'recent'
                 ? 'Open any utility and it will appear here for quick access.'
                 : 'Try clearing your search query or switching back to All tools.'}
@@ -478,7 +478,7 @@ export function HubView({
             <button
               type="button"
               onClick={onResetFilters}
-              className="mt-1 inline-flex items-center justify-center rounded-lg bg-[#1A2029] border border-white/[0.1] px-4 py-2 text-xs font-medium text-[#E6E9EF] hover:border-white/25 transition-colors"
+              className="mt-1 inline-flex items-center justify-center rounded-lg bg-[#1B1B20] border border-[#292929] px-4 py-2 text-xs font-medium text-[#E6E9EF] hover:border-white/25 transition-colors"
             >
               Show all utilities
             </button>

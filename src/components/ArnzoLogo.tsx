@@ -7,7 +7,7 @@ interface ArnzoLogoProps {
 export function ArnzoLogo({ className = 'h-7 w-7' }: ArnzoLogoProps) {
   return (
     <span
-      className={`relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-[#0B0D10] ring-1 ring-[#38BDF8]/35 shadow-[0_0_14px_rgba(56,189,248,0.16)] shrink-0 ${className}`}
+      className={`relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-[#090B0E] ring-1 ring-[#FF0033]/35 shadow-[0_0_14px_rgba(56,189,248,0.16)] shrink-0 ${className}`}
     >
       <img
         src={arnzoBrandLogoImg}

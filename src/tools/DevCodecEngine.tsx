@@ -194,9 +194,9 @@ export function getSampleForPreset(preset: string): string {
     case 'ipv4-extractor':
       return 'Allowed hosts: 10.0.0.1, 172.16.4.22, and 192.168.10.5';
     case 'css-minifier':
-      return '.card {\n  background: #14181F;\n  /* comment */\n  padding: 16px;\n}';
+      return '.card {\n  background: #141414;\n  /* comment */\n  padding: 16px;\n}';
     case 'css-beautifier':
-      return '.card{background:#14181F;padding:16px;border:1px solid #222}';
+      return '.card{background:#141414;padding:16px;border:1px solid #222}';
     case 'sql-formatter':
       return 'select id, name, category from tools where popular = 1 order by name asc';
     case 'xml-formatter':
@@ -235,7 +235,7 @@ export function getSampleForPreset(preset: string): string {
     case 'sri-hash-generator':
       return 'console.log("ARNZO static script integrity sample");';
     case 'svg-data-uri':
-      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#38BDF8"/></svg>';
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF0033"/></svg>';
     case 'git-commit-builder':
       return 'type=feat\nscope=seo\nmessage=align canonical URLs across pre-rendered routes';
     case 'mock-json-users':
@@ -1025,13 +1025,13 @@ export default function DevCodecEngine({ tool }: ToolEngineProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#14181F] border border-white/[0.08] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#141414] border border-[#292929] px-4 py-3">
         <div className="flex items-center gap-2">
           {isGeneratorOnly ? (
             <button
               type="button"
               onClick={() => setNonceSeed((n) => n + 1)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8] px-3.5 py-2 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF0033] px-3.5 py-2 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Generate new
@@ -1040,7 +1040,7 @@ export default function DevCodecEngine({ tool }: ToolEngineProps) {
             <button
               type="button"
               onClick={() => setInput(getSampleForPreset(preset))}
-              className="rounded-lg border border-white/[0.08] bg-[#0E1116] px-3 py-2 text-xs font-medium text-[#CBD5E1] hover:text-white"
+              className="rounded-lg border border-[#292929] bg-[#0E1116] px-3 py-2 text-xs font-medium text-[#F5F5F5] hover:text-white"
             >
               Load sample
             </button>
@@ -1049,7 +1049,7 @@ export default function DevCodecEngine({ tool }: ToolEngineProps) {
             <button
               type="button"
               onClick={() => setInput('')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0E1116] px-3 py-2 text-xs font-medium text-[#CBD5E1] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#292929] bg-[#0E1116] px-3 py-2 text-xs font-medium text-[#F5F5F5] hover:text-white"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Clear
@@ -1062,7 +1062,7 @@ export default function DevCodecEngine({ tool }: ToolEngineProps) {
             type="button"
             onClick={handleCopy}
             disabled={!finalOutput}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8] px-3.5 py-2 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF0033] px-3.5 py-2 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] disabled:opacity-40"
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             {copied ? 'Copied' : 'Copy output'}
@@ -1071,7 +1071,7 @@ export default function DevCodecEngine({ tool }: ToolEngineProps) {
             type="button"
             onClick={() => downloadTextFile(finalOutput, `${tool.slug}.txt`)}
             disabled={!finalOutput}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#1A2029] px-3 py-2 text-xs font-medium text-[#CBD5E1] hover:text-white disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#292929] bg-[#1B1B20] px-3 py-2 text-xs font-medium text-[#F5F5F5] hover:text-white disabled:opacity-40"
           >
             <Download className="h-3.5 w-3.5" />
             Download
@@ -1080,8 +1080,8 @@ export default function DevCodecEngine({ tool }: ToolEngineProps) {
       </div>
 
       {(preset === 'hmac-sha256-demo' || preset === 'basic-auth-header') && (
-        <div className="rounded-xl bg-[#14181F] border border-white/[0.08] px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3">
-          <label htmlFor="codec-secondary" className="text-xs font-medium text-[#94A3B8] shrink-0">
+        <div className="rounded-xl bg-[#141414] border border-[#292929] px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3">
+          <label htmlFor="codec-secondary" className="text-xs font-medium text-[#A3A3A3] shrink-0">
             {preset === 'hmac-sha256-demo' ? 'Secret key:' : 'Password:'}
           </label>
           <input
@@ -1089,33 +1089,33 @@ export default function DevCodecEngine({ tool }: ToolEngineProps) {
             type="text"
             value={secondary}
             onChange={(e) => setSecondary(e.target.value)}
-            className="flex-1 rounded-lg bg-[#0E1116] border border-white/[0.1] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+            className="flex-1 rounded-lg bg-[#0E1116] border border-[#292929] px-3 py-2 font-mono text-xs text-[#F5F5F5] focus:border-[#FF0033] focus:outline-none"
           />
         </div>
       )}
 
       {preset === 'regex-tester' && (
-        <div className="rounded-xl bg-[#14181F] border border-white/[0.08] px-4 py-3 space-y-2">
-          <label htmlFor="regex-target" className="block text-xs font-medium text-[#94A3B8]">
+        <div className="rounded-xl bg-[#141414] border border-[#292929] px-4 py-3 space-y-2">
+          <label htmlFor="regex-target" className="block text-xs font-medium text-[#A3A3A3]">
             Test string
           </label>
           <textarea
             id="regex-target"
             value={regexTarget}
             onChange={(e) => setRegexTarget(e.target.value)}
-            className="w-full h-24 rounded-lg bg-[#0E1116] border border-white/[0.1] p-3 font-mono text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+            className="w-full h-24 rounded-lg bg-[#0E1116] border border-[#292929] p-3 font-mono text-xs text-[#F5F5F5] focus:border-[#FF0033] focus:outline-none"
           />
         </div>
       )}
 
       <div className={`grid grid-cols-1 ${isGeneratorOnly ? '' : 'lg:grid-cols-2'} gap-4`}>
         {!isGeneratorOnly && (
-          <div className="rounded-xl bg-[#14181F] border border-white/[0.08] overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.06]">
-              <label htmlFor="codec-input" className="text-xs font-medium text-[#94A3B8]">
+          <div className="rounded-xl bg-[#141414] border border-[#292929] overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#292929]">
+              <label htmlFor="codec-input" className="text-xs font-medium text-[#A3A3A3]">
                 {preset === 'regex-tester' ? 'Regular expression pattern' : 'Input'}
               </label>
-              <span className="font-mono text-xs tabular-nums text-[#8A94A6]">
+              <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
                 {input.length} chars
               </span>
             </div>
@@ -1129,12 +1129,12 @@ export default function DevCodecEngine({ tool }: ToolEngineProps) {
           </div>
         )}
 
-        <div className="rounded-xl bg-[#14181F] border border-white/[0.08] overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.06]">
-            <label htmlFor="codec-output" className="text-xs font-medium text-[#94A3B8]">
+        <div className="rounded-xl bg-[#141414] border border-[#292929] overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#292929]">
+            <label htmlFor="codec-output" className="text-xs font-medium text-[#A3A3A3]">
               Output
             </label>
-            <span className="font-mono text-xs tabular-nums text-[#8A94A6]">
+            <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
               {finalOutput.length} chars
             </span>
           </div>
@@ -1143,7 +1143,7 @@ export default function DevCodecEngine({ tool }: ToolEngineProps) {
             readOnly
             value={finalOutput}
             spellCheck={false}
-            className="w-full h-[300px] resize-y bg-[#0B0D10] p-4 font-mono text-[13px] leading-relaxed text-[#E6E9EF] focus:outline-none"
+            className="w-full h-[300px] resize-y bg-[#090B0E] p-4 font-mono text-[13px] leading-relaxed text-[#E6E9EF] focus:outline-none"
           />
         </div>
       </div>

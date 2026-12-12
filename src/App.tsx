@@ -384,7 +384,7 @@ export default function App() {
       : 'hub';
 
   return (
-    <div className="min-h-screen bg-[#0B0D10] text-[#E6E9EF] flex">
+    <div className="min-h-screen bg-[#090B0E] text-[#E6E9EF] flex">
       <Sidebar
         categories={TOOL_CATEGORIES}
         categoryCounts={categoryCounts}
@@ -421,7 +421,7 @@ export default function App() {
           {activeEditorialPage !== 'hub' ? (
             <Suspense
               fallback={
-                <div className="h-48 rounded-xl bg-[#14181F] border border-white/[0.08]" />
+                <div className="h-48 rounded-xl bg-[#141414] border border-[#292929]" />
               }
             >
               {activeEditorialPage === 'about' ? (

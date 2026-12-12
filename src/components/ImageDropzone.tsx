@@ -48,8 +48,8 @@ export function ImageDropzone({
           compact ? 'px-4 py-3.5' : 'px-6 py-12'
         } ${
           isDragging
-            ? 'border-[#38BDF8] bg-[#38BDF8]/[0.06]'
-            : 'border-white/[0.14] bg-[#14181F] hover:border-white/30 hover:bg-[#171C24]'
+            ? 'border-[#FF0033] bg-[#FF0033]/[0.06]'
+            : 'border-white/[0.14] bg-[#141414] hover:border-white/30 hover:bg-[#171C24]'
         }`}
       >
         <input
@@ -66,31 +66,31 @@ export function ImageDropzone({
         {compact ? (
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1A2029] border border-white/[0.08] text-[#94A3B8] group-hover:text-[#38BDF8] transition-colors">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1B1B20] border border-[#292929] text-[#A3A3A3] group-hover:text-[#FF0033] transition-colors">
                 <Upload className="h-4 w-4" />
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-medium text-[#E6E9EF] truncate">
                   {currentFileName || 'Choose another image'}
                 </p>
-                <p className="text-xs text-[#8A94A6]">
+                <p className="text-xs text-[#A3A3A3]">
                   Drop file here or click to replace
                 </p>
               </div>
             </div>
-            <span className="text-xs font-medium text-[#38BDF8] whitespace-nowrap shrink-0">
+            <span className="text-xs font-medium text-[#FF0033] whitespace-nowrap shrink-0">
               Replace file
             </span>
           </div>
         ) : (
           <div className="flex flex-col items-center text-center">
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#1A2029] border border-white/[0.08] text-[#94A3B8] group-hover:text-[#38BDF8] transition-colors">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#1B1B20] border border-[#292929] text-[#A3A3A3] group-hover:text-[#FF0033] transition-colors">
               <ImagePlus className="h-5 w-5" />
             </div>
             <p className="text-sm font-medium text-[#E6E9EF]">
               Drop an image here, or click to browse
             </p>
-            <p className="mt-1 text-xs text-[#8A94A6]">
+            <p className="mt-1 text-xs text-[#A3A3A3]">
               Supports PNG, JPEG, WebP, GIF, and SVG · Processed locally in memory
             </p>
           </div>

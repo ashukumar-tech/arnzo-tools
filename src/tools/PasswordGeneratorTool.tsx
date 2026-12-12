@@ -209,7 +209,7 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
     if (entropyBits < 45) return { label: 'Weak', barClass: 'bg-rose-500', width: '25%', textClass: 'text-rose-400' };
     if (entropyBits < 70) return { label: 'Fair', barClass: 'bg-amber-400', width: '50%', textClass: 'text-amber-300' };
     if (entropyBits < 100) return { label: 'Strong', barClass: 'bg-emerald-400', width: '78%', textClass: 'text-emerald-400' };
-    return { label: 'Very strong', barClass: 'bg-[#38BDF8]', width: '100%', textClass: 'text-[#38BDF8]' };
+    return { label: 'Very strong', barClass: 'bg-[#FF0033]', width: '100%', textClass: 'text-[#FF0033]' };
   }, [entropyBits]);
 
   const handleToggleCharset = (current: boolean, setter: (val: boolean) => void) => {
@@ -228,19 +228,19 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div className="lg:col-span-7 space-y-4">
-        <div className="rounded-xl bg-[#14181F] border border-white/[0.08] p-5 space-y-4">
+        <div className="rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
-              <ShieldCheck className="h-4 w-4 text-[#38BDF8]" />
+            <div className="flex items-center gap-2 text-xs text-[#A3A3A3]">
+              <ShieldCheck className="h-4 w-4 text-[#FF0033]" />
               <span>Generated via Web Crypto API</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="inline-flex items-center p-0.5 rounded-lg bg-[#0E1116] border border-white/[0.06]">
+              <div className="inline-flex items-center p-0.5 rounded-lg bg-[#0E1116] border border-[#292929]">
                 <button
                   type="button"
                   onClick={() => setBatchCount(1)}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                    batchCount === 1 ? 'bg-[#1E2530] text-[#F8FAFC]' : 'text-[#8A94A6] hover:text-[#E6E9EF]'
+                    batchCount === 1 ? 'bg-[#1E2530] text-[#F5F5F5]' : 'text-[#A3A3A3] hover:text-[#E6E9EF]'
                   }`}
                 >
                   Single
@@ -249,7 +249,7 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
                   type="button"
                   onClick={() => setBatchCount(5)}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                    batchCount === 5 ? 'bg-[#1E2530] text-[#F8FAFC]' : 'text-[#8A94A6] hover:text-[#E6E9EF]'
+                    batchCount === 5 ? 'bg-[#1E2530] text-[#F5F5F5]' : 'text-[#A3A3A3] hover:text-[#E6E9EF]'
                   }`}
                 >
                   Batch (5)
@@ -258,7 +258,7 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
               <button
                 type="button"
                 onClick={regenerate}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8] px-3.5 py-2 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF0033] px-3.5 py-2 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Regenerate
@@ -270,15 +270,15 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
             {passwords.map((pwd, idx) => (
               <div
                 key={`${idx}-${pwd.slice(0, 6)}`}
-                className="flex items-center justify-between gap-3 rounded-lg bg-[#0B0D10] border border-white/[0.08] px-4 py-3.5"
+                className="flex items-center justify-between gap-3 rounded-lg bg-[#090B0E] border border-[#292929] px-4 py-3.5"
               >
-                <code className="font-mono text-sm sm:text-base text-[#F8FAFC] break-all select-all">
+                <code className="font-mono text-sm sm:text-base text-[#F5F5F5] break-all select-all">
                   {pwd}
                 </code>
                 <button
                   type="button"
                   onClick={() => handleCopy(pwd, idx)}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.1] bg-[#1A2029] px-3 py-1.5 text-xs font-medium text-[#E6E9EF] hover:border-white/25 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#292929] bg-[#1B1B20] px-3 py-1.5 text-xs font-medium text-[#E6E9EF] hover:border-white/25 transition-colors whitespace-nowrap shrink-0"
                 >
                   {copiedIndex === idx ? (
                     <>
@@ -298,12 +298,12 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
 
           <div className="pt-2 space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[#8A94A6]">Estimated strength</span>
+              <span className="text-[#A3A3A3]">Estimated strength</span>
               <span className={`font-medium tabular-nums ${strength.textClass}`}>
                 {strength.label} · {entropyBits} bits of entropy
               </span>
             </div>
-            <div className="h-1.5 w-full rounded-full bg-[#0B0D10] overflow-hidden">
+            <div className="h-1.5 w-full rounded-full bg-[#090B0E] overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all duration-200 ${strength.barClass}`}
                 style={{ width: strength.width }}
@@ -313,17 +313,17 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
         </div>
       </div>
 
-      <div className="lg:col-span-5 rounded-xl bg-[#14181F] border border-white/[0.08] p-5 space-y-5">
+      <div className="lg:col-span-5 rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-5">
         <div>
-          <span className="block text-xs font-medium text-[#94A3B8] mb-2">Generator mode</span>
-          <div className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-[#0E1116] border border-white/[0.06]">
+          <span className="block text-xs font-medium text-[#A3A3A3] mb-2">Generator mode</span>
+          <div className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-[#0E1116] border border-[#292929]">
             {(['standard', 'passphrase', 'hex', 'base64'] as const).map((mode) => (
               <button
                 key={mode}
                 type="button"
                 onClick={() => setGenMode(mode)}
                 className={`py-1.5 text-xs font-medium rounded-md capitalize ${
-                  genMode === mode ? 'bg-[#1E2530] text-[#F8FAFC]' : 'text-[#8A94A6]'
+                  genMode === mode ? 'bg-[#1E2530] text-[#F5F5F5]' : 'text-[#A3A3A3]'
                 }`}
               >
                 {mode}
@@ -335,10 +335,10 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
         {genMode !== 'base64' && (
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label htmlFor="pwd-length" className="text-xs font-medium text-[#94A3B8]">
+              <label htmlFor="pwd-length" className="text-xs font-medium text-[#A3A3A3]">
                 {genMode === 'passphrase' ? 'Word count target' : 'Length'}
               </label>
-              <span className="font-mono text-sm font-semibold tabular-nums text-[#F8FAFC]">
+              <span className="font-mono text-sm font-semibold tabular-nums text-[#F5F5F5]">
                 {genMode === 'passphrase'
                   ? `${Math.max(3, Math.min(10, Math.round(length / 4)))} words`
                   : `${length} chars`}
@@ -352,7 +352,7 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
               step={1}
               value={length}
               onChange={(e) => setLength(parseInt(e.target.value, 10))}
-              className="w-full accent-[#38BDF8] cursor-pointer"
+              className="w-full accent-[#FF0033] cursor-pointer"
             />
           </div>
         )}
@@ -360,7 +360,7 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
         {genMode === 'standard' && (
           <>
             <div className="space-y-2">
-              <span className="block text-xs font-medium text-[#94A3B8]">Character sets</span>
+              <span className="block text-xs font-medium text-[#A3A3A3]">Character sets</span>
               {[
                 { label: 'Uppercase (A–Z)', checked: uppercase, onChange: () => handleToggleCharset(uppercase, setUppercase) },
                 { label: 'Lowercase (a–z)', checked: lowercase, onChange: () => handleToggleCharset(lowercase, setLowercase) },
@@ -369,26 +369,26 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
               ].map((item) => (
                 <label
                   key={item.label}
-                  className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#0E1116] px-3.5 py-2.5 cursor-pointer hover:border-white/20 transition-colors"
+                  className="flex items-center justify-between rounded-lg border border-[#292929] bg-[#0E1116] px-3.5 py-2.5 cursor-pointer hover:border-white/20 transition-colors"
                 >
                   <span className="text-xs font-medium text-[#E6E9EF]">{item.label}</span>
                   <input
                     type="checkbox"
                     checked={item.checked}
                     onChange={item.onChange}
-                    className="h-4 w-4 accent-[#38BDF8] rounded cursor-pointer"
+                    className="h-4 w-4 accent-[#FF0033] rounded cursor-pointer"
                   />
                 </label>
               ))}
             </div>
 
-            <div className="pt-2 border-t border-white/[0.08]">
-              <label className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#0E1116] px-3.5 py-2.5 cursor-pointer hover:border-white/20 transition-colors">
+            <div className="pt-2 border-t border-[#292929]">
+              <label className="flex items-center justify-between rounded-lg border border-[#292929] bg-[#0E1116] px-3.5 py-2.5 cursor-pointer hover:border-white/20 transition-colors">
                 <div>
                   <span className="block text-xs font-medium text-[#E6E9EF]">
                     Exclude ambiguous characters
                   </span>
-                  <span className="block text-[11px] text-[#8A94A6]">
+                  <span className="block text-[11px] text-[#A3A3A3]">
                     Omits 0, O, 1, l, and I
                   </span>
                 </div>
@@ -396,7 +396,7 @@ export default function PasswordGeneratorTool({ tool }: Partial<ToolEngineProps>
                   type="checkbox"
                   checked={excludeAmbiguous}
                   onChange={(e) => setExcludeAmbiguous(e.target.checked)}
-                  className="h-4 w-4 accent-[#38BDF8] rounded cursor-pointer"
+                  className="h-4 w-4 accent-[#FF0033] rounded cursor-pointer"
                 />
               </label>
             </div>

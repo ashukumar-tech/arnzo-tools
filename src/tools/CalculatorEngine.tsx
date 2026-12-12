@@ -873,11 +873,11 @@ export default function CalculatorEngine({ tool }: ToolEngineProps) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div className="lg:col-span-5 rounded-xl bg-[#14181F] border border-white/[0.08] p-5 space-y-4">
-        <div className="text-xs font-medium text-[#94A3B8]">Inputs</div>
+      <div className="lg:col-span-5 rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-4">
+        <div className="text-xs font-medium text-[#A3A3A3]">Inputs</div>
         {fields.map((field) => (
           <div key={field.key}>
-            <label htmlFor={`calc-${field.key}`} className="block text-xs text-[#8A94A6] mb-1.5">
+            <label htmlFor={`calc-${field.key}`} className="block text-xs text-[#A3A3A3] mb-1.5">
               {field.label}
             </label>
             <input
@@ -886,7 +886,7 @@ export default function CalculatorEngine({ tool }: ToolEngineProps) {
               step="any"
               value={values[field.key] ?? ''}
               onChange={(e) => setValues((prev) => ({ ...prev, [field.key]: e.target.value }))}
-              className="w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+              className="w-full rounded-lg bg-[#0E1116] border border-[#292929] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#F5F5F5] focus:border-[#FF0033] focus:outline-none"
             />
           </div>
         ))}
@@ -894,23 +894,23 @@ export default function CalculatorEngine({ tool }: ToolEngineProps) {
           <button
             type="button"
             onClick={() => setRandSeed((s) => s + 1)}
-            className="w-full rounded-lg bg-[#38BDF8] px-4 py-2.5 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC]"
+            className="w-full rounded-lg bg-[#FF0033] px-4 py-2.5 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC]"
           >
             Generate new number
           </button>
         )}
       </div>
 
-      <div className="lg:col-span-7 rounded-xl bg-[#14181F] border border-white/[0.08] p-5 space-y-3">
-        <div className="text-xs font-medium text-[#94A3B8]">Calculated results</div>
-        <div className="divide-y divide-white/[0.06] rounded-lg bg-[#0B0D10] border border-white/[0.08]">
+      <div className="lg:col-span-7 rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-3">
+        <div className="text-xs font-medium text-[#A3A3A3]">Calculated results</div>
+        <div className="divide-y divide-white/[0.06] rounded-lg bg-[#090B0E] border border-[#292929]">
           {results.map((row, idx) => (
             <div key={row.label} className="flex items-center justify-between gap-4 px-4 py-3.5">
-              <span className="text-xs text-[#94A3B8]">{row.label}</span>
+              <span className="text-xs text-[#A3A3A3]">{row.label}</span>
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
                   className={`font-mono tabular-nums break-all text-right ${
-                    row.highlight ? 'text-base font-semibold text-[#38BDF8]' : 'text-sm text-[#E6E9EF]'
+                    row.highlight ? 'text-base font-semibold text-[#FF0033]' : 'text-sm text-[#E6E9EF]'
                   }`}
                 >
                   {row.value}

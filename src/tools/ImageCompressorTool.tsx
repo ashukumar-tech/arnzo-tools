@@ -140,9 +140,9 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
   return (
     <div className="space-y-6">
       {preset && tool?.presetKey && tool.presetKey !== 'image-compressor' && !source && (
-        <div className="rounded-lg bg-[#14181F] border border-white/[0.08] px-4 py-3 text-xs text-[#CBD5E1] flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-lg bg-[#141414] border border-[#292929] px-4 py-3 text-xs text-[#F5F5F5] flex flex-wrap items-center justify-between gap-2">
           <span>Target preset: {tool.name}</span>
-          <span className="font-mono tabular-nums text-[#38BDF8]">
+          <span className="font-mono tabular-nums text-[#FF0033]">
             {FORMAT_META[preset.format].label} · {Math.round(preset.quality * 100)}% quality ·{' '}
             {preset.maxWidth > 0 ? `max ${preset.maxWidth}px wide` : 'original dimensions'}
           </span>
@@ -158,12 +158,12 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
 
       {source && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-5 rounded-xl bg-[#14181F] border border-white/[0.08] p-5 space-y-5">
+          <div className="lg:col-span-5 rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-5">
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-2">
+              <label className="block text-xs font-medium text-[#A3A3A3] mb-2">
                 Output format
               </label>
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[#0E1116] border border-white/[0.06]">
+              <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[#0E1116] border border-[#292929]">
                 {(['image/webp', 'image/jpeg', 'image/png'] as ImageOutputFormat[]).map((fmt) => (
                   <button
                     key={fmt}
@@ -171,8 +171,8 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
                     onClick={() => setFormat(fmt)}
                     className={`px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                       format === fmt
-                        ? 'bg-[#1E2530] text-[#F8FAFC]'
-                        : 'text-[#8A94A6] hover:text-[#E6E9EF]'
+                        ? 'bg-[#1E2530] text-[#F5F5F5]'
+                        : 'text-[#A3A3A3] hover:text-[#E6E9EF]'
                     }`}
                   >
                     {FORMAT_META[fmt].label}
@@ -183,7 +183,7 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label htmlFor="compressor-quality" className="text-xs font-medium text-[#94A3B8]">
+                <label htmlFor="compressor-quality" className="text-xs font-medium text-[#A3A3A3]">
                   Compression quality
                 </label>
                 <span className="font-mono text-xs tabular-nums text-[#E6E9EF]">
@@ -199,12 +199,12 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
                 value={quality}
                 disabled={!FORMAT_META[format].supportsQuality}
                 onChange={(e) => setQuality(parseFloat(e.target.value))}
-                className="w-full accent-[#38BDF8] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full accent-[#FF0033] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-2">
+              <label className="block text-xs font-medium text-[#A3A3A3] mb-2">
                 Maximum width constraint
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -215,8 +215,8 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
                     onClick={() => setMaxWidth(opt.value)}
                     className={`px-2.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                       maxWidth === opt.value
-                        ? 'border-[#38BDF8]/60 bg-[#38BDF8]/10 text-[#F8FAFC]'
-                        : 'border-white/[0.08] bg-[#0E1116] text-[#8A94A6] hover:text-[#E6E9EF]'
+                        ? 'border-[#FF0033]/60 bg-[#FF0033]/10 text-[#F5F5F5]'
+                        : 'border-[#292929] bg-[#0E1116] text-[#A3A3A3] hover:text-[#E6E9EF]'
                     }`}
                   >
                     {opt.label}
@@ -225,15 +225,15 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
               </div>
             </div>
 
-            <div className="pt-4 border-t border-white/[0.08] space-y-2.5 text-xs">
+            <div className="pt-4 border-t border-[#292929] space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#8A94A6]">Original size</span>
+                <span className="text-[#A3A3A3]">Original size</span>
                 <span className="font-mono tabular-nums text-[#E6E9EF]">
                   {formatBytes(source.file.size)} · {source.width} × {source.height}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#8A94A6]">Compressed output</span>
+                <span className="text-[#A3A3A3]">Compressed output</span>
                 <span className="font-mono tabular-nums text-[#E6E9EF]">
                   {isProcessing
                     ? 'Calculating…'
@@ -243,10 +243,10 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#8A94A6]">Size change</span>
+                <span className="text-[#A3A3A3]">Size change</span>
                 <span
                   className={`font-mono tabular-nums font-medium ${
-                    savingsPct > 0 ? 'text-[#34D399]' : savingsPct < 0 ? 'text-[#FBBF24]' : 'text-[#8A94A6]'
+                    savingsPct > 0 ? 'text-[#34D399]' : savingsPct < 0 ? 'text-[#FBBF24]' : 'text-[#A3A3A3]'
                   }`}
                 >
                   {outputBlob
@@ -269,7 +269,7 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
                 type="button"
                 onClick={handleDownload}
                 disabled={!outputBlob || isProcessing}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#38BDF8] px-4 py-2.5 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF0033] px-4 py-2.5 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
               >
                 <Download className="h-4 w-4" />
                 Download {FORMAT_META[format].label}
@@ -277,7 +277,7 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
               <button
                 type="button"
                 onClick={handleClear}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#1A2029] px-3.5 py-2.5 text-xs font-medium text-[#CBD5E1] hover:text-white hover:border-white/20 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#292929] bg-[#1B1B20] px-3.5 py-2.5 text-xs font-medium text-[#F5F5F5] hover:text-white hover:border-white/20 transition-colors whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset
@@ -285,14 +285,14 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-xl bg-[#14181F] border border-white/[0.08] p-5">
+          <div className="lg:col-span-7 rounded-xl bg-[#141414] border border-[#292929] p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-medium text-[#94A3B8]">Compressed preview</h3>
-              <span className="font-mono text-xs tabular-nums text-[#8A94A6]">
+              <h3 className="text-xs font-medium text-[#A3A3A3]">Compressed preview</h3>
+              <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
                 {outputDims ? `${outputDims.width} × ${outputDims.height} px` : ''}
               </span>
             </div>
-            <div className="flex items-center justify-center min-h-[300px] max-h-[480px] overflow-hidden rounded-lg bg-[#0B0D10] border border-white/[0.06] p-4">
+            <div className="flex items-center justify-center min-h-[300px] max-h-[480px] overflow-hidden rounded-lg bg-[#090B0E] border border-[#292929] p-4">
               {previewUrl ? (
                 <img
                   src={previewUrl}
@@ -301,7 +301,7 @@ export default function ImageCompressorTool({ tool }: Partial<ToolEngineProps>) 
                   className="max-h-[440px] max-w-full object-contain rounded"
                 />
               ) : (
-                <span className="text-xs text-[#8A94A6]">Rendering preview…</span>
+                <span className="text-xs text-[#A3A3A3]">Rendering preview…</span>
               )}
             </div>
           </div>

@@ -64,7 +64,7 @@ export function Header({
             href={BRAND_INFO.parentUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline text-xs text-[#7B8598] hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline text-xs text-[#A3A3A3] hover:text-[#FF0033] transition-colors whitespace-nowrap shrink-0"
           >
             {BRAND_INFO.attributionLabel}
           </a>

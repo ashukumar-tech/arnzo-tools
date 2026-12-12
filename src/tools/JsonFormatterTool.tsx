@@ -110,14 +110,14 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#14181F] border border-white/[0.08] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#141414] border border-[#292929] px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center p-1 rounded-lg bg-[#0E1116] border border-white/[0.06]">
+          <div className="inline-flex items-center p-1 rounded-lg bg-[#0E1116] border border-[#292929]">
             <button
               type="button"
               onClick={() => setMode('pretty')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                mode === 'pretty' ? 'bg-[#1E2530] text-[#F8FAFC]' : 'text-[#8A94A6] hover:text-[#E6E9EF]'
+                mode === 'pretty' ? 'bg-[#1E2530] text-[#F5F5F5]' : 'text-[#A3A3A3] hover:text-[#E6E9EF]'
               }`}
             >
               Pretty Print
@@ -126,7 +126,7 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
               type="button"
               onClick={() => setMode('minify')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                mode === 'minify' ? 'bg-[#1E2530] text-[#F8FAFC]' : 'text-[#8A94A6] hover:text-[#E6E9EF]'
+                mode === 'minify' ? 'bg-[#1E2530] text-[#F5F5F5]' : 'text-[#A3A3A3] hover:text-[#E6E9EF]'
               }`}
             >
               Minify
@@ -134,14 +134,14 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
           </div>
 
           {mode === 'pretty' && (
-            <div className="inline-flex items-center p-1 rounded-lg bg-[#0E1116] border border-white/[0.06]">
+            <div className="inline-flex items-center p-1 rounded-lg bg-[#0E1116] border border-[#292929]">
               {([2, 4, 'tab'] as IndentOption[]).map((opt) => (
                 <button
                   key={String(opt)}
                   type="button"
                   onClick={() => setIndent(opt)}
                   className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                    indent === opt ? 'bg-[#1E2530] text-[#F8FAFC]' : 'text-[#8A94A6] hover:text-[#E6E9EF]'
+                    indent === opt ? 'bg-[#1E2530] text-[#F5F5F5]' : 'text-[#A3A3A3] hover:text-[#E6E9EF]'
                   }`}
                 >
                   {opt === 'tab' ? 'Tab' : `${opt} spaces`}
@@ -155,8 +155,8 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
             onClick={() => setSortKeys((prev) => !prev)}
             className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
               sortKeys
-                ? 'border-[#38BDF8]/50 bg-[#38BDF8]/10 text-[#38BDF8]'
-                : 'border-white/[0.08] bg-[#0E1116] text-[#8A94A6] hover:text-[#E6E9EF]'
+                ? 'border-[#FF0033]/50 bg-[#FF0033]/10 text-[#FF0033]'
+                : 'border-[#292929] bg-[#0E1116] text-[#A3A3A3] hover:text-[#E6E9EF]'
             }`}
           >
             Sort keys
@@ -167,7 +167,7 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
           <button
             type="button"
             onClick={() => setInput(SAMPLE_JSON)}
-            className="px-3 py-2 text-xs font-medium rounded-lg border border-white/[0.08] bg-[#0E1116] text-[#CBD5E1] hover:text-white hover:border-white/20 transition-colors whitespace-nowrap shrink-0"
+            className="px-3 py-2 text-xs font-medium rounded-lg border border-[#292929] bg-[#0E1116] text-[#F5F5F5] hover:text-white hover:border-white/20 transition-colors whitespace-nowrap shrink-0"
           >
             Load sample
           </button>
@@ -175,7 +175,7 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
             type="button"
             onClick={() => setInput('')}
             disabled={!input}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-white/[0.08] bg-[#0E1116] text-[#CBD5E1] hover:text-white disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-[#292929] bg-[#0E1116] text-[#F5F5F5] hover:text-white disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
           >
             <Trash2 className="h-3.5 w-3.5" />
             Clear
@@ -184,7 +184,7 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
             type="button"
             onClick={handleCopy}
             disabled={analysis.status !== 'valid'}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#38BDF8] text-[#081018] hover:bg-[#7DD3FC] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#FF0033] text-[#081018] hover:bg-[#7DD3FC] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             {copied ? 'Copied' : 'Copy output'}
@@ -193,7 +193,7 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
             type="button"
             onClick={handleDownload}
             disabled={analysis.status !== 'valid'}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-white/[0.1] bg-[#1A2029] text-[#CBD5E1] hover:text-white disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-[#292929] bg-[#1B1B20] text-[#F5F5F5] hover:text-white disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
           >
             <Download className="h-3.5 w-3.5" />
             Download
@@ -208,7 +208,7 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
             ? 'border-emerald-500/25 bg-emerald-500/[0.06] text-emerald-300'
             : analysis.status === 'invalid'
             ? 'border-rose-500/30 bg-rose-500/[0.08] text-rose-300'
-            : 'border-white/[0.08] bg-[#14181F] text-[#8A94A6]'
+            : 'border-[#292929] bg-[#141414] text-[#A3A3A3]'
         }`}
       >
         <div className="flex items-center gap-2 min-w-0">
@@ -223,14 +223,14 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
         </div>
 
         {analysis.status === 'valid' && (
-          <div className="flex items-center gap-3 font-mono tabular-nums text-[#CBD5E1]">
+          <div className="flex items-center gap-3 font-mono tabular-nums text-[#F5F5F5]">
             <span>{analysis.lineCount} lines</span>
             <span aria-hidden="true">·</span>
             <span>{analysis.byteSize} B</span>
             <button
               type="button"
               onClick={handleApplyToInput}
-              className="ml-2 font-sans font-medium text-[#38BDF8] hover:underline whitespace-nowrap shrink-0"
+              className="ml-2 font-sans font-medium text-[#FF0033] hover:underline whitespace-nowrap shrink-0"
             >
               Replace input
             </button>
@@ -239,12 +239,12 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="flex flex-col rounded-xl bg-[#14181F] border border-white/[0.08] overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.06]">
-            <label htmlFor="json-input" className="text-xs font-medium text-[#94A3B8]">
+        <div className="flex flex-col rounded-xl bg-[#141414] border border-[#292929] overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#292929]">
+            <label htmlFor="json-input" className="text-xs font-medium text-[#A3A3A3]">
               Raw JSON input
             </label>
-            <span className="font-mono text-xs tabular-nums text-[#8A94A6]">
+            <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
               {input.length} chars
             </span>
           </div>
@@ -258,12 +258,12 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
           />
         </div>
 
-        <div className="flex flex-col rounded-xl bg-[#14181F] border border-white/[0.08] overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.06]">
-            <label htmlFor="json-output" className="text-xs font-medium text-[#94A3B8]">
+        <div className="flex flex-col rounded-xl bg-[#141414] border border-[#292929] overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#292929]">
+            <label htmlFor="json-output" className="text-xs font-medium text-[#A3A3A3]">
               Formatted output
             </label>
-            <span className="font-mono text-xs tabular-nums text-[#8A94A6]">
+            <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
               {analysis.status === 'valid' ? `${analysis.output.length} chars` : '—'}
             </span>
           </div>
@@ -279,7 +279,7 @@ export default function JsonFormatterTool({ tool }: Partial<ToolEngineProps>) {
             }
             spellCheck={false}
             placeholder="Formatted JSON appears here…"
-            className={`w-full h-[360px] resize-y bg-[#0B0D10] p-4 font-mono text-[13px] leading-relaxed focus:outline-none ${
+            className={`w-full h-[360px] resize-y bg-[#090B0E] p-4 font-mono text-[13px] leading-relaxed focus:outline-none ${
               analysis.status === 'invalid' ? 'text-rose-300/90' : 'text-[#E6E9EF]'
             }`}
           />

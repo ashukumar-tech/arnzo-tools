@@ -16,14 +16,14 @@ export function PdfToolsDirectory() {
     <section aria-labelledby="pdf-tools-heading" className="space-y-3.5">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-[#38BDF8]">
+          <div className="flex items-center gap-2 text-[#FF0033]">
             <FileText className="h-4 w-4" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.12em]">ARNZO PDF Suite</span>
           </div>
-          <h2 id="pdf-tools-heading" className="font-display text-sm font-semibold text-[#CBD5E1]">
+          <h2 id="pdf-tools-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">
             Free PDF tools
           </h2>
-          <p className="text-xs leading-relaxed text-[#94A3B8]">
+          <p className="text-xs leading-relaxed text-[#A3A3A3]">
             Merge, split, compress, convert, and manage PDF files on our dedicated PDF tools website.
           </p>
         </div>
@@ -31,7 +31,7 @@ export function PdfToolsDirectory() {
           href="https://pdf.arnzo.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-medium text-[#38BDF8] hover:text-[#7DD3FC] transition-colors"
+          className="inline-flex items-center gap-1 text-xs font-medium text-[#FF0033] hover:text-[#7DD3FC] transition-colors"
         >
           Open PDF Suite <ArrowUpRight className="h-3.5 w-3.5" />
         </a>
@@ -43,13 +43,13 @@ export function PdfToolsDirectory() {
             href={tool.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group rounded-xl bg-[#14181F] border border-white/[0.08] p-3.5 hover:border-[#38BDF8]/40 hover:bg-[#171C24] transition-colors"
+            className="group rounded-xl bg-[#141414] border border-[#292929] p-3.5 hover:border-[#FF0033]/40 hover:bg-[#171C24] transition-colors"
           >
-            <span className="flex items-center justify-between gap-2 text-sm font-semibold text-[#F8FAFC]">
+            <span className="flex items-center justify-between gap-2 text-sm font-semibold text-[#F5F5F5]">
               {tool.name}
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#64748B] group-hover:text-[#38BDF8]" />
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#64748B] group-hover:text-[#FF0033]" />
             </span>
-            <span className="mt-1 block text-xs leading-relaxed text-[#94A3B8]">{tool.description}</span>
+            <span className="mt-1 block text-xs leading-relaxed text-[#A3A3A3]">{tool.description}</span>
           </a>
         ))}
       </div>

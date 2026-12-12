@@ -155,9 +155,9 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
   return (
     <div className="space-y-6">
       {preset && !source && (
-        <div className="rounded-lg bg-[#14181F] border border-white/[0.08] px-4 py-3 text-xs text-[#CBD5E1] flex items-center justify-between">
+        <div className="rounded-lg bg-[#141414] border border-[#292929] px-4 py-3 text-xs text-[#F5F5F5] flex items-center justify-between">
           <span>Target preset: {preset.label}</span>
-          <span className="font-mono tabular-nums text-[#38BDF8]">
+          <span className="font-mono tabular-nums text-[#FF0033]">
             {preset.width} × {preset.height} px
           </span>
         </div>
@@ -172,16 +172,16 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
 
       {source && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-5 rounded-xl bg-[#14181F] border border-white/[0.08] p-5 space-y-5">
+          <div className="lg:col-span-5 rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#94A3B8]">Dimensions (pixels)</span>
+              <span className="text-xs font-medium text-[#A3A3A3]">Dimensions (pixels)</span>
               <button
                 type="button"
                 onClick={() => setLockAspect((prev) => !prev)}
                 className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
                   lockAspect
-                    ? 'border-[#38BDF8]/50 bg-[#38BDF8]/10 text-[#38BDF8]'
-                    : 'border-white/[0.08] bg-[#0E1116] text-[#8A94A6] hover:text-[#E6E9EF]'
+                    ? 'border-[#FF0033]/50 bg-[#FF0033]/10 text-[#FF0033]'
+                    : 'border-[#292929] bg-[#0E1116] text-[#A3A3A3] hover:text-[#E6E9EF]'
                 }`}
               >
                 {lockAspect ? <Lock className="h-3.5 w-3.5" /> : <Unlock className="h-3.5 w-3.5" />}
@@ -191,7 +191,7 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="resize-width" className="block text-xs text-[#8A94A6] mb-1.5">
+                <label htmlFor="resize-width" className="block text-xs text-[#A3A3A3] mb-1.5">
                   Width
                 </label>
                 <input
@@ -201,11 +201,11 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
                   max={10000}
                   value={width}
                   onChange={(e) => handleWidthChange(e.target.value)}
-                  className="w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3 py-2 font-mono text-sm tabular-nums text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+                  className="w-full rounded-lg bg-[#0E1116] border border-[#292929] px-3 py-2 font-mono text-sm tabular-nums text-[#F5F5F5] focus:border-[#FF0033] focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="resize-height" className="block text-xs text-[#8A94A6] mb-1.5">
+                <label htmlFor="resize-height" className="block text-xs text-[#A3A3A3] mb-1.5">
                   Height
                 </label>
                 <input
@@ -215,13 +215,13 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
                   max={10000}
                   value={height}
                   onChange={(e) => handleHeightChange(e.target.value)}
-                  className="w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3 py-2 font-mono text-sm tabular-nums text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+                  className="w-full rounded-lg bg-[#0E1116] border border-[#292929] px-3 py-2 font-mono text-sm tabular-nums text-[#F5F5F5] focus:border-[#FF0033] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <span className="block text-xs font-medium text-[#94A3B8] mb-2">
+              <span className="block text-xs font-medium text-[#A3A3A3] mb-2">
                 Scale presets
               </span>
               <div className="grid grid-cols-5 gap-1.5">
@@ -230,7 +230,7 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
                     key={factor}
                     type="button"
                     onClick={() => applyScalePreset(factor)}
-                    className="rounded-lg border border-white/[0.08] bg-[#0E1116] px-2 py-2 font-mono text-xs tabular-nums text-[#CBD5E1] hover:border-white/25 hover:text-white transition-colors whitespace-nowrap shrink-0"
+                    className="rounded-lg border border-[#292929] bg-[#0E1116] px-2 py-2 font-mono text-xs tabular-nums text-[#F5F5F5] hover:border-white/25 hover:text-white transition-colors whitespace-nowrap shrink-0"
                   >
                     {Math.round(factor * 100)}%
                   </button>
@@ -239,10 +239,10 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-2">
+              <label className="block text-xs font-medium text-[#A3A3A3] mb-2">
                 Export format
               </label>
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[#0E1116] border border-white/[0.06]">
+              <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[#0E1116] border border-[#292929]">
                 {(['image/png', 'image/jpeg', 'image/webp'] as ImageOutputFormat[]).map((fmt) => (
                   <button
                     key={fmt}
@@ -250,8 +250,8 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
                     onClick={() => setFormat(fmt)}
                     className={`px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                       format === fmt
-                        ? 'bg-[#1E2530] text-[#F8FAFC]'
-                        : 'text-[#8A94A6] hover:text-[#E6E9EF]'
+                        ? 'bg-[#1E2530] text-[#F5F5F5]'
+                        : 'text-[#A3A3A3] hover:text-[#E6E9EF]'
                     }`}
                   >
                     {FORMAT_META[fmt].label}
@@ -263,7 +263,7 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
             {FORMAT_META[format].supportsQuality && (
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label htmlFor="resize-quality" className="text-xs font-medium text-[#94A3B8]">
+                  <label htmlFor="resize-quality" className="text-xs font-medium text-[#A3A3A3]">
                     Export quality
                   </label>
                   <span className="font-mono text-xs tabular-nums text-[#E6E9EF]">
@@ -278,20 +278,20 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
                   step={0.02}
                   value={quality}
                   onChange={(e) => setQuality(parseFloat(e.target.value))}
-                  className="w-full accent-[#38BDF8] cursor-pointer"
+                  className="w-full accent-[#FF0033] cursor-pointer"
                 />
               </div>
             )}
 
-            <div className="pt-4 border-t border-white/[0.08] space-y-2 text-xs">
+            <div className="pt-4 border-t border-[#292929] space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#8A94A6]">Original</span>
+                <span className="text-[#A3A3A3]">Original</span>
                 <span className="font-mono tabular-nums text-[#E6E9EF]">
                   {source.width} × {source.height} px · {formatBytes(source.file.size)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#8A94A6]">Resized output</span>
+                <span className="text-[#A3A3A3]">Resized output</span>
                 <span className="font-mono tabular-nums text-[#E6E9EF]">
                   {isProcessing
                     ? 'Rendering…'
@@ -313,7 +313,7 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
                 type="button"
                 onClick={handleDownload}
                 disabled={!outputBlob || isProcessing}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#38BDF8] px-4 py-2.5 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF0033] px-4 py-2.5 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
               >
                 <Download className="h-4 w-4" />
                 Download Resized
@@ -321,7 +321,7 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
               <button
                 type="button"
                 onClick={handleResetDimensions}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#1A2029] px-3.5 py-2.5 text-xs font-medium text-[#CBD5E1] hover:text-white hover:border-white/20 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#292929] bg-[#1B1B20] px-3.5 py-2.5 text-xs font-medium text-[#F5F5F5] hover:text-white hover:border-white/20 transition-colors whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset
@@ -329,14 +329,14 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-xl bg-[#14181F] border border-white/[0.08] p-5">
+          <div className="lg:col-span-7 rounded-xl bg-[#141414] border border-[#292929] p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-medium text-[#94A3B8]">Output preview</h3>
-              <span className="font-mono text-xs tabular-nums text-[#8A94A6]">
+              <h3 className="text-xs font-medium text-[#A3A3A3]">Output preview</h3>
+              <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
                 {width} × {height} px
               </span>
             </div>
-            <div className="flex items-center justify-center min-h-[300px] max-h-[480px] overflow-hidden rounded-lg bg-[#0B0D10] border border-white/[0.06] p-4">
+            <div className="flex items-center justify-center min-h-[300px] max-h-[480px] overflow-hidden rounded-lg bg-[#090B0E] border border-[#292929] p-4">
               {previewUrl ? (
                 <img
                   src={previewUrl}
@@ -345,7 +345,7 @@ export default function ImageResizerTool({ tool }: Partial<ToolEngineProps>) {
                   className="max-h-[440px] max-w-full object-contain rounded"
                 />
               ) : (
-                <span className="text-xs text-[#8A94A6]">Rendering preview…</span>
+                <span className="text-xs text-[#A3A3A3]">Rendering preview…</span>
               )}
             </div>
           </div>

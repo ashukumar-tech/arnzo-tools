@@ -3,10 +3,10 @@ import type { ToolEngineProps } from '@/src/types/tool';
 
 type BrowserVoice = SpeechSynthesisVoice;
 
-const panel = 'rounded-xl border border-white/[0.08] bg-[#14181F] p-4 sm:p-5 space-y-4';
-const field = 'w-full rounded-lg border border-white/[0.1] bg-[#0E1116] px-3 py-2.5 text-sm text-[#E6E9EF] focus:border-[#38BDF8] focus:outline-none';
-const primary = 'rounded-lg bg-[#38BDF8] px-4 py-2.5 text-sm font-semibold text-[#081018] disabled:opacity-40';
-const secondary = 'rounded-lg border border-white/10 px-4 py-2.5 text-sm text-[#CBD5E1] disabled:opacity-40';
+const panel = 'rounded-xl border border-[#292929] bg-[#141414] p-4 sm:p-5 space-y-4';
+const field = 'w-full rounded-lg border border-[#292929] bg-[#0E1116] px-3 py-2.5 text-sm text-[#E6E9EF] focus:border-[#FF0033] focus:outline-none';
+const primary = 'rounded-lg bg-[#FF0033] px-4 py-2.5 text-sm font-semibold text-[#081018] disabled:opacity-40';
+const secondary = 'rounded-lg border border-white/10 px-4 py-2.5 text-sm text-[#F5F5F5] disabled:opacity-40';
 
 export default function LocalTtsEngine({ tool }: ToolEngineProps) {
   const [text, setText] = useState('');
@@ -114,34 +114,34 @@ export default function LocalTtsEngine({ tool }: ToolEngineProps) {
   return <section className={panel}>
     <div>
       <h2 className="text-sm font-semibold text-white">{tool.name}</h2>
-      <p className="mt-1 text-xs text-[#94A3B8]">Browser Web Speech TTS · Uses voices installed on your device · No model download or API key</p>
+      <p className="mt-1 text-xs text-[#A3A3A3]">Browser Web Speech TTS · Uses voices installed on your device · No model download or API key</p>
     </div>
 
-    <label className="block text-xs text-[#94A3B8]">Available browser voices
+    <label className="block text-xs text-[#A3A3A3]">Available browser voices
       <select className={field + ' mt-2'} value={voiceURI} disabled={!voices.length || speaking} onChange={(event) => setVoiceURI(event.target.value)}>
         {voices.length === 0 && <option value="">No voices available</option>}
         {voices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} ({voice.lang}){voice.default ? ' · Default' : ''}</option>)}
       </select>
     </label>
 
-    {selectedVoice && <p className="text-[11px] text-[#7B8598]">Selected: {selectedVoice.name} · {selectedVoice.lang}{selectedVoice.localService ? ' · Device voice' : ' · Network voice'}</p>}
+    {selectedVoice && <p className="text-[11px] text-[#A3A3A3]">Selected: {selectedVoice.name} · {selectedVoice.lang}{selectedVoice.localService ? ' · Device voice' : ' · Network voice'}</p>}
 
-    <label className="block text-xs text-[#94A3B8]">Text ({text.length}/5,000)
+    <label className="block text-xs text-[#A3A3A3]">Text ({text.length}/5,000)
       <textarea className={field + ' mt-2 min-h-40 resize-y'} maxLength={5000} value={text} onChange={(event) => setText(event.target.value)} placeholder="हिन्दी या English text लिखें…" />
     </label>
 
     <div className="grid gap-4 sm:grid-cols-3">
-      <label className="block text-xs text-[#CBD5E1]">Speed <span className="float-right text-[#38BDF8]">{rate.toFixed(1)}×</span>
-        <input className="mt-3 w-full accent-[#38BDF8]" type="range" min="0.5" max="2" step="0.1" value={rate} onChange={(event) => setRate(Number(event.target.value))} />
-        <span className="mt-1 flex justify-between text-[10px] text-[#7B8598]"><span>Slow</span><span>Fast</span></span>
+      <label className="block text-xs text-[#F5F5F5]">Speed <span className="float-right text-[#FF0033]">{rate.toFixed(1)}×</span>
+        <input className="mt-3 w-full accent-[#FF0033]" type="range" min="0.5" max="2" step="0.1" value={rate} onChange={(event) => setRate(Number(event.target.value))} />
+        <span className="mt-1 flex justify-between text-[10px] text-[#A3A3A3]"><span>Slow</span><span>Fast</span></span>
       </label>
-      <label className="block text-xs text-[#CBD5E1]">Pitch <span className="float-right text-[#38BDF8]">{pitch.toFixed(1)}</span>
-        <input className="mt-3 w-full accent-[#38BDF8]" type="range" min="0" max="2" step="0.1" value={pitch} onChange={(event) => setPitch(Number(event.target.value))} />
-        <span className="mt-1 flex justify-between text-[10px] text-[#7B8598]"><span>Low</span><span>High</span></span>
+      <label className="block text-xs text-[#F5F5F5]">Pitch <span className="float-right text-[#FF0033]">{pitch.toFixed(1)}</span>
+        <input className="mt-3 w-full accent-[#FF0033]" type="range" min="0" max="2" step="0.1" value={pitch} onChange={(event) => setPitch(Number(event.target.value))} />
+        <span className="mt-1 flex justify-between text-[10px] text-[#A3A3A3]"><span>Low</span><span>High</span></span>
       </label>
-      <label className="block text-xs text-[#CBD5E1]">Volume <span className="float-right text-[#38BDF8]">{Math.round(volume * 100)}%</span>
-        <input className="mt-3 w-full accent-[#38BDF8]" type="range" min="0" max="1" step="0.05" value={volume} onChange={(event) => setVolume(Number(event.target.value))} />
-        <span className="mt-1 flex justify-between text-[10px] text-[#7B8598]"><span>Quiet</span><span>Loud</span></span>
+      <label className="block text-xs text-[#F5F5F5]">Volume <span className="float-right text-[#FF0033]">{Math.round(volume * 100)}%</span>
+        <input className="mt-3 w-full accent-[#FF0033]" type="range" min="0" max="1" step="0.05" value={volume} onChange={(event) => setVolume(Number(event.target.value))} />
+        <span className="mt-1 flex justify-between text-[10px] text-[#A3A3A3]"><span>Quiet</span><span>Loud</span></span>
       </label>
     </div>
 
@@ -153,7 +153,7 @@ export default function LocalTtsEngine({ tool }: ToolEngineProps) {
       <button className={secondary} disabled={!text} onClick={() => { stop(); setText(''); setStatus('Text cleared.'); }}>Clear</button>
     </div>
 
-    <p role="status" aria-live="polite" className="text-xs text-[#CBD5E1]">{status}</p>
-    <p className="text-[11px] leading-relaxed text-[#7B8598]">Voice availability and pronunciation depend on your browser and operating system. Add Hindi or other language voices in your device settings if they are missing. This browser API plays speech directly; it does not provide a standard MP3/WAV download.</p>
+    <p role="status" aria-live="polite" className="text-xs text-[#F5F5F5]">{status}</p>
+    <p className="text-[11px] leading-relaxed text-[#A3A3A3]">Voice availability and pronunciation depend on your browser and operating system. Add Hindi or other language voices in your device settings if they are missing. This browser API plays speech directly; it does not provide a standard MP3/WAV download.</p>
   </section>;
 }

@@ -3,9 +3,9 @@ import type { ChangeEvent } from 'react';
 import type { ToolEngineProps } from '@/src/types/tool';
 
 type Analysis = { duration: number; sampleRate: number; channels: number; samples: number; peak: number; rms: number; waveform: Float32Array };
-const panel = 'rounded-xl border border-white/[0.08] bg-[#14181F] p-4 sm:p-5 space-y-3';
-const field = 'w-full rounded-lg border border-white/[0.1] bg-[#0E1116] px-3 py-2 text-sm text-[#E6E9EF]';
-const button = 'rounded-lg bg-[#38BDF8] px-4 py-2.5 text-sm font-semibold text-[#081018] disabled:opacity-40';
+const panel = 'rounded-xl border border-[#292929] bg-[#141414] p-4 sm:p-5 space-y-3';
+const field = 'w-full rounded-lg border border-[#292929] bg-[#0E1116] px-3 py-2 text-sm text-[#E6E9EF]';
+const button = 'rounded-lg bg-[#FF0033] px-4 py-2.5 text-sm font-semibold text-[#081018] disabled:opacity-40';
 const db = (v: number) => v <= 0 ? '−∞ dBFS' : `${(20 * Math.log10(v)).toFixed(2)} dBFS`;
 const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
@@ -27,7 +27,7 @@ export default function AudioSuiteEngine({ tool }: ToolEngineProps) {
     const w = canvas.width, h = canvas.height;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = '#0E1116'; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#FF0033'; ctx.lineWidth = 1;
     const mid = h / 2, data = analysis.waveform;
     ctx.beginPath();
     for (let x = 0; x < w; x++) {
@@ -85,12 +85,12 @@ export default function AudioSuiteEngine({ tool }: ToolEngineProps) {
   };
 
   return <section className={panel}>
-    <div><h2 className="text-sm font-semibold text-white">{tool.name}</h2><p className="mt-1 text-xs text-[#94A3B8]">Local audio decoding · No upload</p></div>
-    <label className="block text-xs text-[#94A3B8]">Choose an audio file
+    <div><h2 className="text-sm font-semibold text-white">{tool.name}</h2><p className="mt-1 text-xs text-[#A3A3A3]">Local audio decoding · No upload</p></div>
+    <label className="block text-xs text-[#A3A3A3]">Choose an audio file
       <input className={field + ' mt-2'} type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac" onChange={analyze} />
     </label>
-    {file && <p className="text-xs text-[#94A3B8] break-all">{file.name} · {(file.size / 1048576).toFixed(2)} MB</p>}
-    {busy && <p className="text-sm text-[#CBD5E1]">Decoding…</p>}
+    {file && <p className="text-xs text-[#A3A3A3] break-all">{file.name} · {(file.size / 1048576).toFixed(2)} MB</p>}
+    {busy && <p className="text-sm text-[#F5F5F5]">Decoding…</p>}
     {analysis && <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
       {[
         ['Duration', time(analysis.duration)],
@@ -99,11 +99,11 @@ export default function AudioSuiteEngine({ tool }: ToolEngineProps) {
         ['Decoded samples', analysis.samples.toLocaleString()],
         ['Peak', db(analysis.peak)],
         ['RMS', db(analysis.rms)],
-      ].filter((_, i) => !inspect || i < 4).map(([label, value]) => <div key={label} className="rounded-lg bg-[#0E1116] p-3"><p className="text-[11px] text-[#7B8598]">{label}</p><p className="mt-1 text-sm font-semibold text-white">{value}</p></div>)}
+      ].filter((_, i) => !inspect || i < 4).map(([label, value]) => <div key={label} className="rounded-lg bg-[#0E1116] p-3"><p className="text-[11px] text-[#A3A3A3]">{label}</p><p className="mt-1 text-sm font-semibold text-white">{value}</p></div>)}
     </div>}
     {waveform && analysis && <><canvas ref={canvasRef} width={1200} height={260} className="w-full rounded-lg border border-white/10" /><button className={button} onClick={exportPng}>Export waveform PNG</button></>}
     {!waveform && <canvas ref={canvasRef} className="hidden" />}
-    {preset === 'audio-level-analyzer' && analysis && <p className="text-xs text-[#94A3B8]">Peak and RMS are sample-based dBFS estimates. This is not LUFS or true-peak metering.</p>}
-    {message && <p role="status" className="text-xs text-[#CBD5E1]">{message}</p>}
+    {preset === 'audio-level-analyzer' && analysis && <p className="text-xs text-[#A3A3A3]">Peak and RMS are sample-based dBFS estimates. This is not LUFS or true-peak metering.</p>}
+    {message && <p role="status" className="text-xs text-[#F5F5F5]">{message}</p>}
   </section>;
 }

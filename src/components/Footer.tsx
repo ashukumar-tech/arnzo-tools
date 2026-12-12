@@ -16,21 +16,21 @@ export function Footer({
   onNavigatePage,
 }: FooterProps) {
   return (
-    <footer className="border-t border-white/[0.08] bg-[#0B0D10] px-4 sm:px-6 lg:px-8 py-10 mt-12">
+    <footer className="border-t border-[#292929] bg-[#090B0E] px-4 sm:px-6 lg:px-8 py-10 mt-12">
       <div className="max-w-[1200px] grid grid-cols-1 md:grid-cols-12 gap-8">
         {/* Column 1: ARNZO Tools Identity & Privacy Statement */}
         <div className="md:col-span-6 space-y-3">
           <div className="flex items-center gap-2.5">
             <ArnzoLogo className="h-7 w-7 shrink-0" />
-            <span className="font-display text-sm font-semibold text-[#F8FAFC]">
+            <span className="font-display text-sm font-semibold text-[#F5F5F5]">
               {BRAND_INFO.platformName}
             </span>
-            <span className="text-xs text-[#7B8598]">{BRAND_INFO.attributionLabel}</span>
+            <span className="text-xs text-[#A3A3A3]">{BRAND_INFO.attributionLabel}</span>
           </div>
-          <p className="text-xs leading-relaxed text-[#94A3B8] max-w-md">
+          <p className="text-xs leading-relaxed text-[#A3A3A3] max-w-md">
             {BRAND_INFO.tagline}
           </p>
-          <p className="text-xs leading-relaxed text-[#7B8598] max-w-md">
+          <p className="text-xs leading-relaxed text-[#A3A3A3] max-w-md">
             {BRAND_INFO.privacyStatement}
           </p>
           <p className="text-xs text-[#64748B] pt-1">{BRAND_INFO.copyright}</p>
@@ -38,8 +38,8 @@ export function Footer({
 
         {/* Column 2: Explore */}
         <div className="md:col-span-3 space-y-3">
-          <div className="text-xs font-semibold text-[#CBD5E1]">Explore</div>
-          <ul className="space-y-2 text-xs text-[#94A3B8]">
+          <div className="text-xs font-semibold text-[#F5F5F5]">Explore</div>
+          <ul className="space-y-2 text-xs text-[#A3A3A3]">
             <li>
               <a
                 href="/"
@@ -49,7 +49,7 @@ export function Footer({
                     onNavigateHome();
                   }
                 }}
-                className="hover:text-[#F8FAFC] transition-colors"
+                className="hover:text-[#F5F5F5] transition-colors"
               >
                 Home
               </a>
@@ -63,7 +63,7 @@ export function Footer({
                     onNavigateAllTools();
                   }
                 }}
-                className="hover:text-[#F8FAFC] transition-colors"
+                className="hover:text-[#F5F5F5] transition-colors"
               >
                 All Tools
               </a>
@@ -77,7 +77,7 @@ export function Footer({
                     onNavigateCategories();
                   }
                 }}
-                className="hover:text-[#F8FAFC] transition-colors"
+                className="hover:text-[#F5F5F5] transition-colors"
               >
                 Categories
               </a>
@@ -91,7 +91,7 @@ export function Footer({
                     onNavigatePage('ecosystem');
                   }
                 }}
-                className="hover:text-[#F8FAFC] transition-colors"
+                className="hover:text-[#F5F5F5] transition-colors"
               >
                 Ecosystem
               </a>
@@ -101,8 +101,8 @@ export function Footer({
 
         {/* Column 3: ARNZO & Trust */}
         <div className="md:col-span-3 space-y-3">
-          <div className="text-xs font-semibold text-[#CBD5E1]">ARNZO &amp; Trust</div>
-          <ul className="space-y-2 text-xs text-[#94A3B8]">
+          <div className="text-xs font-semibold text-[#F5F5F5]">ARNZO &amp; Trust</div>
+          <ul className="space-y-2 text-xs text-[#A3A3A3]">
             <li>
               <a
                 href="/about/"
@@ -112,7 +112,7 @@ export function Footer({
                     onNavigatePage('about');
                   }
                 }}
-                className="hover:text-[#F8FAFC] transition-colors"
+                className="hover:text-[#F5F5F5] transition-colors"
               >
                 About ARNZO
               </a>
@@ -126,7 +126,7 @@ export function Footer({
                     onNavigatePage('privacy');
                   }
                 }}
-                className="hover:text-[#F8FAFC] transition-colors"
+                className="hover:text-[#F5F5F5] transition-colors"
               >
                 Privacy Policy
               </a>
@@ -140,7 +140,7 @@ export function Footer({
                     onNavigatePage('contact');
                   }
                 }}
-                className="hover:text-[#F8FAFC] transition-colors"
+                className="hover:text-[#F5F5F5] transition-colors"
               >
                 Contact
               </a>
@@ -150,7 +150,7 @@ export function Footer({
                 href={BRAND_INFO.parentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#38BDF8] transition-colors"
+                className="inline-flex items-center gap-1 hover:text-[#FF0033] transition-colors"
               >
                 <span>arnzo.com</span>
                 <ArrowUpRight className="h-3 w-3" />

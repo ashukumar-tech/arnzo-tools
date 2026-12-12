@@ -10,17 +10,17 @@ interface EcosystemPageProps {
 export function EcosystemPage({ onNavigateHome, onNavigatePage }: EcosystemPageProps) {
   return (
     <div className="space-y-8 max-w-5xl">
-      <header className="space-y-3 pb-6 border-b border-white/[0.08]">
-        <div className="flex items-center gap-2.5 text-xs text-[#8A94A6]">
+      <header className="space-y-3 pb-6 border-b border-[#292929]">
+        <div className="flex items-center gap-2.5 text-xs text-[#A3A3A3]">
           <ArnzoLogo className="h-8 w-8 shrink-0" />
           <span>{BRAND_INFO.parentName}</span>
           <span aria-hidden="true">·</span>
           <span>Verified Product Directory</span>
         </div>
-        <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F8FAFC] text-balance">
+        <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F5F5] text-balance">
           ARNZO Product Ecosystem
         </h1>
-        <p className="text-sm sm:text-base leading-relaxed text-[#94A3B8] max-w-3xl">
+        <p className="text-sm sm:text-base leading-relaxed text-[#A3A3A3] max-w-3xl">
           Live software platforms and dedicated web utilities developed and operated by ARNZO. Every product below links only to its verified active destination.
         </p>
       </header>
@@ -29,26 +29,26 @@ export function EcosystemPage({ onNavigateHome, onNavigatePage }: EcosystemPageP
         {ECOSYSTEM_PRODUCTS.map((product) => (
           <article
             key={product.id}
-            className="rounded-xl bg-[#14181F] border border-white/[0.08] p-6 flex flex-col justify-between gap-5"
+            className="rounded-xl bg-[#141414] border border-[#292929] p-6 flex flex-col justify-between gap-5"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <ArnzoLogo className="h-7 w-7 shrink-0" />
-                  <h2 className="font-display text-base font-semibold text-[#F8FAFC] truncate">
+                  <h2 className="font-display text-base font-semibold text-[#F5F5F5] truncate">
                     {product.name}
                   </h2>
                 </div>
-                <span className="text-xs font-mono text-[#94A3B8] whitespace-nowrap shrink-0">
+                <span className="text-xs font-mono text-[#A3A3A3] whitespace-nowrap shrink-0">
                   {product.status}
                 </span>
               </div>
 
-              <div className="text-xs text-[#7B8598]">{product.tagline}</div>
+              <div className="text-xs text-[#A3A3A3]">{product.tagline}</div>
 
-              <p className="text-sm leading-relaxed text-[#CBD5E1]">{product.purpose}</p>
+              <p className="text-sm leading-relaxed text-[#F5F5F5]">{product.purpose}</p>
 
-              <ul className="space-y-1.5 text-xs text-[#94A3B8] list-disc pl-4">
+              <ul className="space-y-1.5 text-xs text-[#A3A3A3] list-disc pl-4">
                 {product.capabilities.map((cap) => (
                   <li key={cap} className="leading-relaxed">
                     {cap}
@@ -57,8 +57,8 @@ export function EcosystemPage({ onNavigateHome, onNavigatePage }: EcosystemPageP
               </ul>
             </div>
 
-            <div className="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs text-[#7B8598]">For: {product.audience}</span>
+            <div className="pt-4 border-t border-[#292929] flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-[#A3A3A3]">For: {product.audience}</span>
               {product.isCurrentPlatform ? (
                 <a
                   href="/"
@@ -68,7 +68,7 @@ export function EcosystemPage({ onNavigateHome, onNavigatePage }: EcosystemPageP
                       onNavigateHome();
                     }
                   }}
-                  className="text-xs font-medium text-[#38BDF8] hover:underline whitespace-nowrap"
+                  className="text-xs font-medium text-[#FF0033] hover:underline whitespace-nowrap"
                 >
                   Open {product.domainLabel}
                 </a>
@@ -77,7 +77,7 @@ export function EcosystemPage({ onNavigateHome, onNavigatePage }: EcosystemPageP
                   href={product.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#38BDF8] hover:underline whitespace-nowrap"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#FF0033] hover:underline whitespace-nowrap"
                 >
                   <span>{product.domainLabel}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -88,12 +88,12 @@ export function EcosystemPage({ onNavigateHome, onNavigatePage }: EcosystemPageP
         ))}
       </section>
 
-      <section className="rounded-xl bg-[#14181F] border border-white/[0.08] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="rounded-xl bg-[#141414] border border-[#292929] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="font-display text-sm font-semibold text-[#F8FAFC]">
+          <h2 className="font-display text-sm font-semibold text-[#F5F5F5]">
             Looking for custom software or a specific product inquiry?
           </h2>
-          <p className="text-xs text-[#94A3B8]">
+          <p className="text-xs text-[#A3A3A3]">
             Read more about ARNZO or reach out directly regarding custom web platforms and ecosystem products.
           </p>
         </div>
@@ -106,7 +106,7 @@ export function EcosystemPage({ onNavigateHome, onNavigatePage }: EcosystemPageP
                 onNavigatePage('about');
               }
             }}
-            className="rounded-lg border border-white/[0.1] bg-[#0E1116] px-3.5 py-2 text-xs font-medium text-[#CBD5E1] hover:text-white transition-colors whitespace-nowrap"
+            className="rounded-lg border border-[#292929] bg-[#0E1116] px-3.5 py-2 text-xs font-medium text-[#F5F5F5] hover:text-white transition-colors whitespace-nowrap"
           >
             About ARNZO
           </a>
@@ -118,7 +118,7 @@ export function EcosystemPage({ onNavigateHome, onNavigatePage }: EcosystemPageP
                 onNavigatePage('contact');
               }
             }}
-            className="rounded-lg border border-white/[0.1] bg-[#0E1116] px-3.5 py-2 text-xs font-medium text-[#E6E9EF] hover:border-white/25 transition-colors whitespace-nowrap"
+            className="rounded-lg border border-[#292929] bg-[#0E1116] px-3.5 py-2 text-xs font-medium text-[#E6E9EF] hover:border-white/25 transition-colors whitespace-nowrap"
           >
             Contact
           </a>

@@ -231,8 +231,8 @@ export const CSS_UNIT_PRESETS = new Set([
 export default function ColorCssEngine({ tool }: ToolEngineProps) {
   const preset = tool.presetKey ?? tool.id;
 
-  const [hex, setHex] = useState('#38BDF8');
-  const [bgHex, setBgHex] = useState('#0B0D10');
+  const [hex, setHex] = useState('#FF0033');
+  const [bgHex, setBgHex] = useState('#090B0E');
   const [pxValue, setPxValue] = useState('16');
   const [rootPx, setRootPx] = useState('16');
   const [viewportPx, setViewportPx] = useState('1440');
@@ -257,7 +257,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
       setBgHex('#6366F1');
     } else if (preset === 'css-radial-gradient') {
       setParamB(0);
-      setBgHex('#0B0D10');
+      setBgHex('#090B0E');
     } else if (preset === 'css-border-radius') {
       setParamA(16);
       setParamB(16);
@@ -289,7 +289,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
     } else if (preset === 'css-scrollbar-styler') {
       setParamA(8);
       setParamD(8);
-      setBgHex('#14181F');
+      setBgHex('#141414');
     } else if (preset === 'css-keyframe-fade') {
       setParamA(320);
       setParamB(12);
@@ -302,13 +302,13 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
       setParamA(90);
     } else if (preset === 'dark-surface-delta') {
       setHex('#171C24');
-      setBgHex('#0B0D10');
+      setBgHex('#090B0E');
     } else {
       setParamA(0);
       setParamB(12);
       setParamC(28);
       setParamD(14);
-      setBgHex('#0B0D10');
+      setBgHex('#090B0E');
     }
   }, [preset]);
 
@@ -408,9 +408,9 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
 
     return (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 rounded-xl bg-[#14181F] border border-white/[0.08] p-5 space-y-4">
+        <div className="lg:col-span-5 rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-4">
           <div>
-            <label htmlFor="css-val" className="block text-xs text-[#94A3B8] mb-1.5">
+            <label htmlFor="css-val" className="block text-xs text-[#A3A3A3] mb-1.5">
               Input value
             </label>
             <input
@@ -419,11 +419,11 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
               step="any"
               value={pxValue}
               onChange={(e) => setPxValue(e.target.value)}
-              className="w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#F8FAFC]"
+              className="w-full rounded-lg bg-[#0E1116] border border-[#292929] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#F5F5F5]"
             />
           </div>
           <div>
-            <label htmlFor="css-root" className="block text-xs text-[#94A3B8] mb-1.5">
+            <label htmlFor="css-root" className="block text-xs text-[#A3A3A3] mb-1.5">
               Root / parent font-size (px)
             </label>
             <input
@@ -431,11 +431,11 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
               type="number"
               value={rootPx}
               onChange={(e) => setRootPx(e.target.value)}
-              className="w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#F8FAFC]"
+              className="w-full rounded-lg bg-[#0E1116] border border-[#292929] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#F5F5F5]"
             />
           </div>
           <div>
-            <label htmlFor="css-vp" className="block text-xs text-[#94A3B8] mb-1.5">
+            <label htmlFor="css-vp" className="block text-xs text-[#A3A3A3] mb-1.5">
               Viewport width (px)
             </label>
             <input
@@ -443,17 +443,17 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
               type="number"
               value={viewportPx}
               onChange={(e) => setViewportPx(e.target.value)}
-              className="w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#F8FAFC]"
+              className="w-full rounded-lg bg-[#0E1116] border border-[#292929] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#F5F5F5]"
             />
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-xl bg-[#14181F] border border-white/[0.08] divide-y divide-white/[0.06]">
+        <div className="lg:col-span-7 rounded-xl bg-[#141414] border border-[#292929] divide-y divide-white/[0.06]">
           {rows.map((r) => (
             <div key={r.label} className="flex items-center justify-between gap-4 px-5 py-3">
-              <span className="text-xs text-[#94A3B8]">{r.label}</span>
+              <span className="text-xs text-[#A3A3A3]">{r.label}</span>
               <div className="flex items-center gap-2.5">
-                <code className="font-mono text-sm tabular-nums text-[#38BDF8]">{r.val}</code>
+                <code className="font-mono text-sm tabular-nums text-[#FF0033]">{r.val}</code>
                 <button
                   type="button"
                   onClick={() => handleCopy(r.val, r.label)}
@@ -572,7 +572,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
       if (preset === 'css-text-shadow') {
         return (
           <div
-            className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-[#F8FAFC]"
+            className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-[#F5F5F5]"
             style={{ textShadow: `${paramA}px ${paramB}px ${paramC}px ${hex}` }}
           >
             ARNZO Tools Preview
@@ -608,7 +608,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
         const boxH = Math.round(boxW / ratio);
         return (
           <div
-            className="rounded-lg bg-[#14181F] border border-[#38BDF8]/50 flex items-center justify-center font-mono text-xs text-[#38BDF8]"
+            className="rounded-lg bg-[#141414] border border-[#FF0033]/50 flex items-center justify-center font-mono text-xs text-[#FF0033]"
             style={{ width: `${boxW}px`, height: `${Math.min(180, Math.max(40, boxH))}px` }}
           >
             {paramA} / {paramB}
@@ -629,7 +629,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
             {Array.from({ length: cols * 2 }, (_, i) => (
               <div
                 key={i}
-                className="h-12 rounded-md bg-[#14181F] border border-white/15 flex items-center justify-center font-mono text-xs text-[#CBD5E1]"
+                className="h-12 rounded-md bg-[#141414] border border-white/15 flex items-center justify-center font-mono text-xs text-[#F5F5F5]"
               >
                 {i + 1}
               </div>
@@ -652,7 +652,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
             {['A', 'B', 'C'].map((item) => (
               <div
                 key={item}
-                className="px-4 py-2 rounded-md bg-[#14181F] border border-[#38BDF8]/40 font-mono text-xs text-[#38BDF8]"
+                className="px-4 py-2 rounded-md bg-[#141414] border border-[#FF0033]/40 font-mono text-xs text-[#FF0033]"
               >
                 Item {item}
               </div>
@@ -663,11 +663,11 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
       if (preset === 'css-scrollbar-styler') {
         return (
           <div
-            className="w-full max-w-sm h-32 overflow-y-auto rounded-lg border border-white/10 p-3 space-y-2 text-xs text-[#94A3B8]"
+            className="w-full max-w-sm h-32 overflow-y-auto rounded-lg border border-white/10 p-3 space-y-2 text-xs text-[#A3A3A3]"
             style={{ scrollbarColor: `${hex} ${bgHex}`, scrollbarWidth: 'thin' }}
           >
             {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} className="rounded bg-[#14181F] px-3 py-1.5">
+              <div key={i} className="rounded bg-[#141414] px-3 py-1.5">
                 Scrollable preview row #{i + 1}
               </div>
             ))}
@@ -681,7 +681,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
             style={{
               backgroundColor: `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${clamp(paramA, 5, 100) / 100})`,
               borderColor: hex,
-              color: fgLum > 0.35 ? '#081018' : '#F8FAFC',
+              color: fgLum > 0.35 ? '#081018' : '#F5F5F5',
             }}
           >
             bg-[{hex}]/{clamp(paramA, 5, 100)}
@@ -696,7 +696,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
           ? `radial-gradient(circle at center, ${hex} ${clamp(paramB, 0, 85)}%, ${bgHex} 100%)`
           : preset === 'css-glassmorphism'
           ? `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${(clamp(paramB, 5, 50) / 100).toFixed(2)})`
-          : '#14181F';
+          : '#141414';
 
       return (
         <div
@@ -729,13 +729,13 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
 
     return (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 rounded-xl bg-[#14181F] border border-white/[0.08] p-5 space-y-4">
+        <div className="lg:col-span-5 rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#94A3B8]">Primary Color</span>
+            <span className="text-xs font-medium text-[#A3A3A3]">Primary Color</span>
             <input
               type="color"
               aria-label="Primary CSS color"
-              value={/^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#38BDF8'}
+              value={/^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#FF0033'}
               onChange={(e) => setHex(e.target.value.toUpperCase())}
               className="h-7 w-12 bg-transparent cursor-pointer"
             />
@@ -743,13 +743,13 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
 
           {(preset.includes('gradient') || preset === 'css-scrollbar-styler') && (
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#94A3B8]">
+              <span className="text-xs font-medium text-[#A3A3A3]">
                 {preset === 'css-scrollbar-styler' ? 'Track Color' : 'Secondary Stop'}
               </span>
               <input
                 type="color"
                 aria-label="Secondary CSS color"
-                value={/^#[0-9a-fA-F]{6}$/.test(bgHex) ? bgHex : '#0B0D10'}
+                value={/^#[0-9a-fA-F]{6}$/.test(bgHex) ? bgHex : '#090B0E'}
                 onChange={(e) => setBgHex(e.target.value.toUpperCase())}
                 className="h-7 w-12 bg-transparent cursor-pointer"
               />
@@ -758,7 +758,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
 
           {preset === 'css-triangle-gen' && (
             <div className="space-y-1.5">
-              <span className="block text-xs text-[#94A3B8]">Direction</span>
+              <span className="block text-xs text-[#A3A3A3]">Direction</span>
               <div className="grid grid-cols-4 gap-1.5">
                 {(['up', 'down', 'left', 'right'] as const).map((dir) => (
                   <button
@@ -767,8 +767,8 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
                     onClick={() => setDirection(dir)}
                     className={`rounded-md py-1.5 text-xs capitalize border ${
                       direction === dir
-                        ? 'border-[#38BDF8]/60 bg-[#38BDF8]/10 text-[#F8FAFC]'
-                        : 'border-white/[0.08] bg-[#0E1116] text-[#8A94A6]'
+                        ? 'border-[#FF0033]/60 bg-[#FF0033]/10 text-[#F5F5F5]'
+                        : 'border-[#292929] bg-[#0E1116] text-[#A3A3A3]'
                     }`}
                   >
                     {dir}
@@ -781,7 +781,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
           {preset === 'css-flex-layout' && (
             <div className="space-y-3">
               <div>
-                <span className="block text-xs text-[#94A3B8] mb-1.5">flex-direction</span>
+                <span className="block text-xs text-[#A3A3A3] mb-1.5">flex-direction</span>
                 <div className="grid grid-cols-2 gap-1.5">
                   {(['row', 'column'] as const).map((dir) => (
                     <button
@@ -790,8 +790,8 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
                       onClick={() => setDirection(dir)}
                       className={`rounded-md py-1.5 text-xs border ${
                         direction === dir
-                          ? 'border-[#38BDF8]/60 bg-[#38BDF8]/10 text-[#F8FAFC]'
-                          : 'border-white/[0.08] bg-[#0E1116] text-[#8A94A6]'
+                          ? 'border-[#FF0033]/60 bg-[#FF0033]/10 text-[#F5F5F5]'
+                          : 'border-[#292929] bg-[#0E1116] text-[#A3A3A3]'
                       }`}
                     >
                       {dir}
@@ -800,12 +800,12 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
                 </div>
               </div>
               <div>
-                <span className="block text-xs text-[#94A3B8] mb-1.5">justify-content</span>
+                <span className="block text-xs text-[#A3A3A3] mb-1.5">justify-content</span>
                 <select
                   aria-label="Flex justify-content"
                   value={align}
                   onChange={(e) => setAlign(e.target.value as typeof align)}
-                  className="w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3 py-2 text-xs text-[#F8FAFC]"
+                  className="w-full rounded-lg bg-[#0E1116] border border-[#292929] px-3 py-2 text-xs text-[#F5F5F5]"
                 >
                   <option value="space-between">space-between</option>
                   <option value="center">center</option>
@@ -819,7 +819,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
           {controls.map((ctrl) => (
             <div key={ctrl.label}>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-[#94A3B8]">{ctrl.label}</span>
+                <span className="text-[#A3A3A3]">{ctrl.label}</span>
                 <span className="font-mono tabular-nums text-[#E6E9EF]">{ctrl.val}</span>
               </div>
               <input
@@ -828,23 +828,23 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
                 max={ctrl.max}
                 value={ctrl.val}
                 onChange={(e) => ctrl.set(Number(e.target.value))}
-                className="w-full accent-[#38BDF8]"
+                className="w-full accent-[#FF0033]"
               />
             </div>
           ))}
         </div>
 
         <div className="lg:col-span-7 space-y-4">
-          <div className="rounded-xl bg-[#0B0D10] border border-white/[0.08] p-8 flex items-center justify-center min-h-[220px]">
+          <div className="rounded-xl bg-[#090B0E] border border-[#292929] p-8 flex items-center justify-center min-h-[220px]">
             {renderPreview()}
           </div>
 
-          <div className="rounded-xl bg-[#14181F] border border-white/[0.08] p-4 flex items-start justify-between gap-3">
+          <div className="rounded-xl bg-[#141414] border border-[#292929] p-4 flex items-start justify-between gap-3">
             <pre className="font-mono text-xs text-[#E6E9EF] whitespace-pre-wrap">{cssRule}</pre>
             <button
               type="button"
               onClick={() => handleCopy(cssRule, 'css-rule')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8] px-3 py-1.5 text-xs font-semibold text-[#081018] shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF0033] px-3 py-1.5 text-xs font-semibold text-[#081018] shrink-0"
             >
               {copiedKey === 'css-rule' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               {copiedKey === 'css-rule' ? 'Copied' : 'Copy CSS'}
@@ -874,13 +874,13 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 rounded-xl bg-[#14181F] border border-white/[0.08] p-5 space-y-4">
+        <div className="lg:col-span-5 rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#94A3B8]">Foreground / Primary Color</span>
+            <span className="text-xs font-medium text-[#A3A3A3]">Foreground / Primary Color</span>
             <button
               type="button"
               onClick={randomizeHex}
-              className="inline-flex items-center gap-1 text-xs text-[#38BDF8] hover:underline"
+              className="inline-flex items-center gap-1 text-xs text-[#FF0033] hover:underline"
             >
               <RefreshCw className="h-3 w-3" />
               Randomize
@@ -891,9 +891,9 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
             <input
               type="color"
               aria-label="Primary color picker"
-              value={/^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#38BDF8'}
+              value={/^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#FF0033'}
               onChange={(e) => setHex(e.target.value.toUpperCase())}
-              className="h-11 w-16 rounded-lg bg-transparent border border-white/[0.1] cursor-pointer"
+              className="h-11 w-16 rounded-lg bg-transparent border border-[#292929] cursor-pointer"
             />
             <input
               type="text"
@@ -904,8 +904,8 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
                 if (CSS_NAMED_COLORS[raw]) setHex(CSS_NAMED_COLORS[raw]);
                 else setHex(e.target.value);
               }}
-              placeholder="#38BDF8 or CSS name (e.g. coral)"
-              className="flex-1 rounded-lg bg-[#0E1116] border border-white/[0.1] px-3.5 py-2.5 font-mono text-sm uppercase text-[#F8FAFC]"
+              placeholder="#FF0033 or CSS name (e.g. coral)"
+              className="flex-1 rounded-lg bg-[#0E1116] border border-[#292929] px-3.5 py-2.5 font-mono text-sm uppercase text-[#F5F5F5]"
             />
           </div>
 
@@ -916,7 +916,7 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
                   key={name}
                   type="button"
                   onClick={() => setHex(val)}
-                  className="rounded-md border border-white/[0.08] bg-[#0E1116] px-2 py-1 text-[11px] font-mono text-[#CBD5E1] hover:border-[#38BDF8]/40"
+                  className="rounded-md border border-[#292929] bg-[#0E1116] px-2 py-1 text-[11px] font-mono text-[#F5F5F5] hover:border-[#FF0033]/40"
                 >
                   {name}
                 </button>
@@ -924,27 +924,27 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
             </div>
           )}
 
-          <div className="pt-3 border-t border-white/[0.06] space-y-2">
-            <span className="block text-xs font-medium text-[#94A3B8]">
+          <div className="pt-3 border-t border-[#292929] space-y-2">
+            <span className="block text-xs font-medium text-[#A3A3A3]">
               {preset === 'dark-surface-delta' ? 'Elevated Surface vs Base Contrast' : 'WCAG Contrast Background'}
             </span>
             <div className="flex items-center gap-3">
               <input
                 type="color"
                 aria-label="Background contrast color"
-                value={/^#[0-9a-fA-F]{6}$/.test(bgHex) ? bgHex : '#0B0D10'}
+                value={/^#[0-9a-fA-F]{6}$/.test(bgHex) ? bgHex : '#090B0E'}
                 onChange={(e) => setBgHex(e.target.value.toUpperCase())}
-                className="h-9 w-12 rounded bg-transparent border border-white/[0.1] cursor-pointer"
+                className="h-9 w-12 rounded bg-transparent border border-[#292929] cursor-pointer"
               />
               <input
                 type="text"
                 aria-label="Background HEX color code"
                 value={bgHex}
                 onChange={(e) => setBgHex(e.target.value)}
-                className="flex-1 rounded-lg bg-[#0E1116] border border-white/[0.1] px-3 py-2 font-mono text-xs uppercase text-[#F8FAFC]"
+                className="flex-1 rounded-lg bg-[#0E1116] border border-[#292929] px-3 py-2 font-mono text-xs uppercase text-[#F5F5F5]"
               />
             </div>
-            <div className="rounded-lg p-3.5 border border-white/[0.08] space-y-1" style={{ backgroundColor: bgHex, color: hex }}>
+            <div className="rounded-lg p-3.5 border border-[#292929] space-y-1" style={{ backgroundColor: bgHex, color: hex }}>
               <div className="text-sm font-semibold">Sample Preview Text (Aa Bb)</div>
               <div className="text-xs font-mono tabular-nums">
                 Ratio {contrast.toFixed(2)}:1 · AA {contrast >= 4.5 ? 'Pass' : 'Fail'} · AAA {contrast >= 7 ? 'Pass' : 'Fail'}
@@ -954,12 +954,12 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
         </div>
 
         <div className="lg:col-span-7 space-y-4">
-          <div className="rounded-xl bg-[#14181F] border border-white/[0.08] divide-y divide-white/[0.06]">
+          <div className="rounded-xl bg-[#141414] border border-[#292929] divide-y divide-white/[0.06]">
             {formats.map((f) => (
               <div key={f.label} className="flex items-center justify-between gap-4 px-5 py-3">
-                <span className="text-xs text-[#94A3B8]">{f.label}</span>
+                <span className="text-xs text-[#A3A3A3]">{f.label}</span>
                 <div className="flex items-center gap-2.5">
-                  <code className="font-mono text-sm text-[#F8FAFC]">{f.val}</code>
+                  <code className="font-mono text-sm text-[#F5F5F5]">{f.val}</code>
                   <button
                     type="button"
                     onClick={() => handleCopy(f.val, f.label)}
@@ -973,8 +973,8 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
             ))}
           </div>
 
-          <div className="rounded-xl bg-[#14181F] border border-white/[0.08] p-5 space-y-3">
-            <h3 className="text-xs font-medium text-[#94A3B8]">
+          <div className="rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-3">
+            <h3 className="text-xs font-medium text-[#A3A3A3]">
               {preset === 'monochromatic-scale' || preset === 'color-tints-generator' || preset === 'color-shades-generator'
                 ? '50–900 Tints & Shades Scale (click to copy)'
                 : 'Harmonic Color Palette (click to copy)'}
@@ -986,11 +986,11 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
                     key={step.stop}
                     type="button"
                     onClick={() => handleCopy(step.hex, `stop-${step.stop}`)}
-                    className="rounded-lg bg-[#0E1116] border border-white/[0.08] p-2 text-left hover:border-white/25"
+                    className="rounded-lg bg-[#0E1116] border border-[#292929] p-2 text-left hover:border-white/25"
                   >
                     <div className="h-6 w-full rounded mb-1.5 border border-white/10" style={{ backgroundColor: step.hex }} />
-                    <div className="text-[11px] text-[#8A94A6]">{step.stop}</div>
-                    <div className="font-mono text-xs text-[#F8FAFC]">
+                    <div className="text-[11px] text-[#A3A3A3]">{step.stop}</div>
+                    <div className="font-mono text-xs text-[#F5F5F5]">
                       {copiedKey === `stop-${step.stop}` ? 'Copied' : step.hex}
                     </div>
                   </button>
@@ -1003,12 +1003,12 @@ export default function ColorCssEngine({ tool }: ToolEngineProps) {
                     key={sw.label}
                     type="button"
                     onClick={() => handleCopy(sw.hex, sw.label)}
-                    className="flex items-center gap-2.5 rounded-lg bg-[#0E1116] border border-white/[0.08] p-2.5 text-left hover:border-white/25"
+                    className="flex items-center gap-2.5 rounded-lg bg-[#0E1116] border border-[#292929] p-2.5 text-left hover:border-white/25"
                   >
                     <span className="h-7 w-7 rounded shrink-0 border border-white/15" style={{ backgroundColor: sw.hex }} />
                     <div className="min-w-0">
-                      <div className="text-[11px] text-[#8A94A6] truncate">{sw.label}</div>
-                      <div className="font-mono text-xs text-[#F8FAFC]">
+                      <div className="text-[11px] text-[#A3A3A3] truncate">{sw.label}</div>
+                      <div className="font-mono text-xs text-[#F5F5F5]">
                         {copiedKey === sw.label ? 'Copied' : sw.hex}
                       </div>
                     </div>

@@ -59,10 +59,10 @@ export default function UnitConverterEngine({ tool }: ToolEngineProps) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl bg-[#14181F] border border-white/[0.08] p-5 sm:p-6 space-y-5">
+      <div className="rounded-xl bg-[#141414] border border-[#292929] p-5 sm:p-6 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-end">
           <div className="md:col-span-5 space-y-2">
-            <label htmlFor="unit-from-val" className="block text-xs font-medium text-[#94A3B8]">
+            <label htmlFor="unit-from-val" className="block text-xs font-medium text-[#A3A3A3]">
               From ({fromUnit.name})
             </label>
             <div className="flex gap-2">
@@ -72,13 +72,13 @@ export default function UnitConverterEngine({ tool }: ToolEngineProps) {
                 step="any"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                className="flex-1 min-w-0 rounded-lg bg-[#0E1116] border border-white/[0.1] px-3.5 py-2.5 font-mono text-base tabular-nums text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+                className="flex-1 min-w-0 rounded-lg bg-[#0E1116] border border-[#292929] px-3.5 py-2.5 font-mono text-base tabular-nums text-[#F5F5F5] focus:border-[#FF0033] focus:outline-none"
               />
               <select
                 aria-label="Source unit"
                 value={fromUnit.id}
                 onChange={(e) => setFromId(e.target.value)}
-                className="rounded-lg bg-[#0E1116] border border-white/[0.1] px-3 py-2.5 text-xs font-medium text-[#E6E9EF] focus:border-[#38BDF8] focus:outline-none"
+                className="rounded-lg bg-[#0E1116] border border-[#292929] px-3 py-2.5 text-xs font-medium text-[#E6E9EF] focus:border-[#FF0033] focus:outline-none"
               >
                 {group.units.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -94,28 +94,28 @@ export default function UnitConverterEngine({ tool }: ToolEngineProps) {
               type="button"
               onClick={handleSwap}
               aria-label="Swap units"
-              className="rounded-lg border border-white/[0.1] bg-[#1A2029] p-2.5 text-[#CBD5E1] hover:text-[#38BDF8] hover:border-[#38BDF8]/40 transition-colors"
+              className="rounded-lg border border-[#292929] bg-[#1B1B20] p-2.5 text-[#F5F5F5] hover:text-[#FF0033] hover:border-[#FF0033]/40 transition-colors"
             >
               <ArrowLeftRight className="h-4 w-4" />
             </button>
           </div>
 
           <div className="md:col-span-5 space-y-2">
-            <label htmlFor="unit-to-val" className="block text-xs font-medium text-[#94A3B8]">
+            <label htmlFor="unit-to-val" className="block text-xs font-medium text-[#A3A3A3]">
               To ({toUnit.name})
             </label>
             <div className="flex gap-2">
-              <div className="flex-1 min-w-0 flex items-center justify-between rounded-lg bg-[#0B0D10] border border-white/[0.1] px-3.5 py-2.5">
+              <div className="flex-1 min-w-0 flex items-center justify-between rounded-lg bg-[#090B0E] border border-[#292929] px-3.5 py-2.5">
                 <span
                   id="unit-to-val"
-                  className="font-mono text-base font-semibold tabular-nums text-[#38BDF8] truncate"
+                  className="font-mono text-base font-semibold tabular-nums text-[#FF0033] truncate"
                 >
                   {formattedResult}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="ml-2 text-xs text-[#8A94A6] hover:text-white shrink-0"
+                  className="ml-2 text-xs text-[#A3A3A3] hover:text-white shrink-0"
                   aria-label="Copy converted result"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
@@ -125,7 +125,7 @@ export default function UnitConverterEngine({ tool }: ToolEngineProps) {
                 aria-label="Target unit"
                 value={toUnit.id}
                 onChange={(e) => setToId(e.target.value)}
-                className="rounded-lg bg-[#0E1116] border border-white/[0.1] px-3 py-2.5 text-xs font-medium text-[#E6E9EF] focus:border-[#38BDF8] focus:outline-none"
+                className="rounded-lg bg-[#0E1116] border border-[#292929] px-3 py-2.5 text-xs font-medium text-[#E6E9EF] focus:border-[#FF0033] focus:outline-none"
               >
                 {group.units.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -137,7 +137,7 @@ export default function UnitConverterEngine({ tool }: ToolEngineProps) {
           </div>
         </div>
 
-        <div className="pt-3 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs text-[#8A94A6]">
+        <div className="pt-3 border-t border-[#292929] flex flex-wrap items-center justify-between gap-2 text-xs text-[#A3A3A3]">
           <span className="font-mono tabular-nums">
             1 {fromUnit.symbol} = {formatNumberClean(convertUnitValue(1, group, fromUnit, toUnit))} {toUnit.symbol}
           </span>
@@ -148,9 +148,9 @@ export default function UnitConverterEngine({ tool }: ToolEngineProps) {
       </div>
 
       {/* Quick Reference Table */}
-      <div className="rounded-xl bg-[#14181F] border border-white/[0.08] overflow-hidden">
-        <div className="px-5 py-3 border-b border-white/[0.06]">
-          <h3 className="text-xs font-semibold text-[#CBD5E1]">
+      <div className="rounded-xl bg-[#141414] border border-[#292929] overflow-hidden">
+        <div className="px-5 py-3 border-b border-[#292929]">
+          <h3 className="text-xs font-semibold text-[#F5F5F5]">
             {fromUnit.name} to {toUnit.name} quick conversion table
           </h3>
         </div>
@@ -159,7 +159,7 @@ export default function UnitConverterEngine({ tool }: ToolEngineProps) {
             <div key={offset} className="divide-y divide-white/[0.06]">
               {referenceValues.slice(offset, offset + 3).map((val) => (
                 <div key={val} className="flex items-center justify-between px-4 py-2.5 text-xs">
-                  <span className="font-mono tabular-nums text-[#94A3B8]">
+                  <span className="font-mono tabular-nums text-[#A3A3A3]">
                     {val} {fromUnit.symbol}
                   </span>
                   <span className="font-mono tabular-nums font-medium text-[#E6E9EF]">

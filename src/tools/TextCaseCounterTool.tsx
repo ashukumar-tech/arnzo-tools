@@ -356,7 +356,7 @@ export default function TextCaseCounterTool({ tool }: Partial<ToolEngineProps>) 
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-px rounded-xl overflow-hidden bg-white/[0.08] border border-white/[0.08]">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-px rounded-xl overflow-hidden bg-white/[0.08] border border-[#292929]">
         {[
           { label: 'Words', value: stats.words },
           { label: 'Unique words', value: stats.uniqueWords },
@@ -369,32 +369,32 @@ export default function TextCaseCounterTool({ tool }: Partial<ToolEngineProps>) 
             value: `${stats.readingSeconds}s / ${stats.speakingSeconds}s`,
           },
         ].map((metric) => (
-          <div key={metric.label} className="bg-[#14181F] px-3.5 py-3">
-            <div className="text-[11px] text-[#8A94A6]">{metric.label}</div>
-            <div className="mt-1 font-mono text-base font-semibold tabular-nums text-[#F8FAFC]">
+          <div key={metric.label} className="bg-[#141414] px-3.5 py-3">
+            <div className="text-[11px] text-[#A3A3A3]">{metric.label}</div>
+            <div className="mt-1 font-mono text-base font-semibold tabular-nums text-[#F5F5F5]">
               {metric.value}
             </div>
           </div>
         ))}
       </div>
 
-      <div className="rounded-xl bg-[#14181F] border border-white/[0.08] p-4 space-y-3">
+      <div className="rounded-xl bg-[#141414] border border-[#292929] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[#94A3B8]">
+          <span className="text-xs font-medium text-[#A3A3A3]">
             Case, list, and string transformations
           </span>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => runSpecialAction('palindrome')}
-              className="rounded-lg border border-white/[0.08] bg-[#0E1116] px-2.5 py-1.5 text-xs text-[#CBD5E1] hover:text-white"
+              className="rounded-lg border border-[#292929] bg-[#0E1116] px-2.5 py-1.5 text-xs text-[#F5F5F5] hover:text-white"
             >
               Check Palindrome
             </button>
             <button
               type="button"
               onClick={() => runSpecialAction('anagram')}
-              className="rounded-lg border border-white/[0.08] bg-[#0E1116] px-2.5 py-1.5 text-xs text-[#CBD5E1] hover:text-white"
+              className="rounded-lg border border-[#292929] bg-[#0E1116] px-2.5 py-1.5 text-xs text-[#F5F5F5] hover:text-white"
             >
               Check Anagram
             </button>
@@ -402,7 +402,7 @@ export default function TextCaseCounterTool({ tool }: Partial<ToolEngineProps>) 
               type="button"
               onClick={handleUndo}
               disabled={history.length === 0}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0E1116] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#292929] bg-[#0E1116] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:text-white disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Undo
@@ -411,7 +411,7 @@ export default function TextCaseCounterTool({ tool }: Partial<ToolEngineProps>) 
               type="button"
               onClick={() => applyTransform('')}
               disabled={!text}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0E1116] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#292929] bg-[#0E1116] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:text-white disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Clear
@@ -426,48 +426,48 @@ export default function TextCaseCounterTool({ tool }: Partial<ToolEngineProps>) 
               type="button"
               onClick={t.action}
               disabled={!text}
-              className="rounded-lg border border-white/[0.08] bg-[#0E1116] px-2.5 py-1.5 text-xs font-medium text-[#E6E9EF] hover:border-[#38BDF8]/50 hover:bg-[#1A2029] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+              className="rounded-lg border border-[#292929] bg-[#0E1116] px-2.5 py-1.5 text-xs font-medium text-[#E6E9EF] hover:border-[#FF0033]/50 hover:bg-[#1B1B20] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
             >
               {t.label}
             </button>
           ))}
         </div>
 
-        <div className="pt-2 border-t border-white/[0.06] flex flex-wrap items-center gap-2">
+        <div className="pt-2 border-t border-[#292929] flex flex-wrap items-center gap-2">
           <input
             type="text"
             value={findStr}
             onChange={(e) => setFindStr(e.target.value)}
             placeholder="Find text…"
-            className="rounded-lg bg-[#0E1116] border border-white/[0.08] px-3 py-1.5 text-xs text-[#F8FAFC] placeholder-[#64748B] focus:border-[#38BDF8] focus:outline-none"
+            className="rounded-lg bg-[#0E1116] border border-[#292929] px-3 py-1.5 text-xs text-[#F5F5F5] placeholder-[#64748B] focus:border-[#FF0033] focus:outline-none"
           />
           <input
             type="text"
             value={replaceStr}
             onChange={(e) => setReplaceStr(e.target.value)}
             placeholder="Replace with…"
-            className="rounded-lg bg-[#0E1116] border border-white/[0.08] px-3 py-1.5 text-xs text-[#F8FAFC] placeholder-[#64748B] focus:border-[#38BDF8] focus:outline-none"
+            className="rounded-lg bg-[#0E1116] border border-[#292929] px-3 py-1.5 text-xs text-[#F5F5F5] placeholder-[#64748B] focus:border-[#FF0033] focus:outline-none"
           />
           <button
             type="button"
             disabled={!findStr}
             onClick={() => applyTransform(text.split(findStr).join(replaceStr))}
-            className="rounded-lg bg-[#1A2029] border border-white/[0.1] px-3 py-1.5 text-xs font-medium text-[#E6E9EF] hover:border-white/25 disabled:opacity-40"
+            className="rounded-lg bg-[#1B1B20] border border-[#292929] px-3 py-1.5 text-xs font-medium text-[#E6E9EF] hover:border-white/25 disabled:opacity-40"
           >
             Replace all
           </button>
         </div>
 
         {specialInfo && (
-          <div className="rounded-lg border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-3.5 py-2 text-xs text-[#E6E9EF]">
+          <div className="rounded-lg border border-[#FF0033]/30 bg-[#FF0033]/10 px-3.5 py-2 text-xs text-[#E6E9EF]">
             {specialInfo}
           </div>
         )}
       </div>
 
-      <div className="rounded-xl bg-[#14181F] border border-white/[0.08] overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.06]">
-          <label htmlFor="text-case-editor" className="text-xs font-medium text-[#94A3B8]">
+      <div className="rounded-xl bg-[#141414] border border-[#292929] overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#292929]">
+          <label htmlFor="text-case-editor" className="text-xs font-medium text-[#A3A3A3]">
             Text workspace
           </label>
           <div className="flex items-center gap-2">
@@ -475,7 +475,7 @@ export default function TextCaseCounterTool({ tool }: Partial<ToolEngineProps>) 
               type="button"
               onClick={handleCopy}
               disabled={!text}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8] px-3.5 py-1.5 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF0033] px-3.5 py-1.5 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               {copied ? 'Copied' : 'Copy text'}
@@ -484,7 +484,7 @@ export default function TextCaseCounterTool({ tool }: Partial<ToolEngineProps>) 
               type="button"
               onClick={() => downloadTextFile(text, 'transformed-text.txt')}
               disabled={!text}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#1A2029] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#292929] bg-[#1B1B20] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:text-white disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
             >
               <Download className="h-3.5 w-3.5" />
               Download .txt
@@ -501,8 +501,8 @@ export default function TextCaseCounterTool({ tool }: Partial<ToolEngineProps>) 
       </div>
 
       {topWords.length > 0 && (
-        <div className="rounded-xl bg-[#14181F] border border-white/[0.08] px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#8A94A6]">
-          <span className="font-medium text-[#CBD5E1]">Top word frequency &amp; density:</span>
+        <div className="rounded-xl bg-[#141414] border border-[#292929] px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#A3A3A3]">
+          <span className="font-medium text-[#F5F5F5]">Top word frequency &amp; density:</span>
           {topWords.map(([word, count]) => {
             const pct = stats.words > 0 ? ((count / stats.words) * 100).toFixed(1) : '0.0';
             return (

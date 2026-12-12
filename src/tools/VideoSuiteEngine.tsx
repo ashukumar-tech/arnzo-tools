@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import type { ToolEngineProps } from '@/src/types/tool';
 
-const panel = 'rounded-xl border border-white/[0.08] bg-[#14181F] p-4 sm:p-5 space-y-3';
-const field = 'w-full rounded-lg border border-white/[0.1] bg-[#0E1116] px-3 py-2 text-sm text-[#E6E9EF] focus:border-[#38BDF8] focus:outline-none';
-const action = 'rounded-lg bg-[#38BDF8] px-4 py-2.5 text-sm font-semibold text-[#081018] disabled:opacity-40';
+const panel = 'rounded-xl border border-[#292929] bg-[#141414] p-4 sm:p-5 space-y-3';
+const field = 'w-full rounded-lg border border-[#292929] bg-[#0E1116] px-3 py-2 text-sm text-[#E6E9EF] focus:border-[#FF0033] focus:outline-none';
+const action = 'rounded-lg bg-[#FF0033] px-4 py-2.5 text-sm font-semibold text-[#081018] disabled:opacity-40';
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds)) return '—';
@@ -91,13 +91,13 @@ export default function VideoSuiteEngine({ tool }: ToolEngineProps) {
       <section className={panel}>
         <div>
           <h2 className="text-sm font-semibold text-white">{tool.name}</h2>
-          <p className="mt-1 text-xs text-[#94A3B8]">Local browser processing · Your video is not uploaded.</p>
+          <p className="mt-1 text-xs text-[#A3A3A3]">Local browser processing · Your video is not uploaded.</p>
         </div>
         {!isDimensionTool && (
           <>
-            <label className="block text-xs font-medium text-[#94A3B8]">Choose a video file</label>
+            <label className="block text-xs font-medium text-[#A3A3A3]">Choose a video file</label>
             <input className={field} type="file" accept="video/*" onChange={handleFile} />
-            {file && <p className="text-xs text-[#94A3B8] break-all">{file.name} · {(file.size / 1024 / 1024).toFixed(2)} MB</p>}
+            {file && <p className="text-xs text-[#A3A3A3] break-all">{file.name} · {(file.size / 1024 / 1024).toFixed(2)} MB</p>}
             {sourceUrl && (
               <video
                 ref={videoRef}
@@ -127,7 +127,7 @@ export default function VideoSuiteEngine({ tool }: ToolEngineProps) {
               ['File size', `${(file.size / 1024 / 1024).toFixed(2)} MB`],
             ].map(([label, value]) => (
               <div key={label} className="rounded-lg bg-[#0E1116] p-3">
-                <p className="text-[11px] text-[#7B8598]">{label}</p>
+                <p className="text-[11px] text-[#A3A3A3]">{label}</p>
                 <p className="mt-1 text-sm font-semibold text-white">{value}</p>
               </div>
             ))}
@@ -135,7 +135,7 @@ export default function VideoSuiteEngine({ tool }: ToolEngineProps) {
         )}
         {isFrameTool && sourceUrl && (
           <div className="flex flex-wrap items-end gap-2">
-            <label className="min-w-40 flex-1 text-xs text-[#94A3B8]">Timestamp (seconds)
+            <label className="min-w-40 flex-1 text-xs text-[#A3A3A3]">Timestamp (seconds)
               <input className={field + ' mt-1'} type="number" min="0" max={duration || undefined} step="0.01" value={timestamp} onChange={(e) => setTimestamp(e.target.value)} />
             </label>
             <button className={action} onClick={seekToTimestamp}>Seek to frame</button>
@@ -143,13 +143,13 @@ export default function VideoSuiteEngine({ tool }: ToolEngineProps) {
           </div>
         )}
         <canvas ref={canvasRef} className="hidden" />
-        {status && <p role="status" className="text-xs text-[#CBD5E1]">{status}</p>}
+        {status && <p role="status" className="text-xs text-[#F5F5F5]">{status}</p>}
       </section>
 
       {isDimensionTool && (
         <section className={panel}>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label className="text-xs text-[#94A3B8]">Aspect ratio
+            <label className="text-xs text-[#A3A3A3]">Aspect ratio
               <select className={field + ' mt-1'} value={ratio} onChange={(e) => setRatio(e.target.value)}>
                 <option value="16:9">16:9 · Landscape</option>
                 <option value="9:16">9:16 · Portrait</option>
@@ -159,19 +159,19 @@ export default function VideoSuiteEngine({ tool }: ToolEngineProps) {
                 <option value="21:9">21:9 · Ultrawide</option>
               </select>
             </label>
-            <label className="text-xs text-[#94A3B8]">Calculate from
+            <label className="text-xs text-[#A3A3A3]">Calculate from
               <select className={field + ' mt-1'} value={dimensionMode} onChange={(e) => setDimensionMode(e.target.value as 'width' | 'height')}>
                 <option value="width">Width</option><option value="height">Height</option>
               </select>
             </label>
-            <label className="text-xs text-[#94A3B8] sm:col-span-2">Pixels
+            <label className="text-xs text-[#A3A3A3] sm:col-span-2">Pixels
               <input className={field + ' mt-1'} type="number" min="1" max="16384" value={dimension} onChange={(e) => setDimension(e.target.value)} />
             </label>
           </div>
           <div className="rounded-lg bg-[#0E1116] p-4">
-            <p className="text-xs text-[#7B8598]">Calculated dimensions</p>
+            <p className="text-xs text-[#A3A3A3]">Calculated dimensions</p>
             <p className="mt-1 font-mono text-2xl font-semibold text-white">{calculated.width} × {calculated.height} px</p>
-            <p className="mt-1 text-xs text-[#94A3B8]">Ratio {ratio} · No video file is created or modified.</p>
+            <p className="mt-1 text-xs text-[#A3A3A3]">Ratio {ratio} · No video file is created or modified.</p>
           </div>
         </section>
       )}

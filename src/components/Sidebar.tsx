@@ -95,9 +95,9 @@ export function Sidebar({
   };
 
   const sidebarBody = (
-    <div className="flex h-full flex-col bg-[#0E1116] border-r border-white/[0.08]">
+    <div className="flex h-full flex-col bg-[#0E1116] border-r border-[#292929]">
       {/* Brand Lockup */}
-      <div className="flex h-14 items-center justify-between px-4 border-b border-white/[0.08] shrink-0">
+      <div className="flex h-14 items-center justify-between px-4 border-b border-[#292929] shrink-0">
         <div className="flex items-baseline gap-2 min-w-0">
           <a
             href="/"
@@ -108,7 +108,7 @@ export function Sidebar({
                 onCloseMobile();
               }
             }}
-            className="inline-flex items-center gap-2 font-display text-sm font-bold tracking-tight text-[#F8FAFC] hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 font-display text-sm font-bold tracking-tight text-[#F5F5F5] hover:text-[#FF0033] transition-colors whitespace-nowrap shrink-0"
           >
             <ArnzoLogo className="h-7 w-7 shrink-0" />
             <span>{BRAND_INFO.platformName}</span>
@@ -118,14 +118,14 @@ export function Sidebar({
           type="button"
           onClick={onCloseMobile}
           aria-label="Close navigation menu"
-          className="lg:hidden rounded-md p-1.5 text-[#8A94A6] hover:text-white"
+          className="lg:hidden rounded-md p-1.5 text-[#A3A3A3] hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
       {/* Search Input with Instant Keyboard Quick Jump */}
-      <div className="p-4 border-b border-white/[0.06] relative">
+      <div className="p-4 border-b border-[#292929] relative">
         <div className="relative flex items-center">
           <Search className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[#64748B]" />
           <input
@@ -144,19 +144,19 @@ export function Sidebar({
             role="combobox"
             aria-expanded={searchFocused && quickMatches.length > 0}
             aria-controls="sidebar-quick-matches"
-            className="w-full rounded-lg bg-[#14181F] border border-white/[0.09] pl-8 pr-14 py-2 text-xs text-[#F8FAFC] placeholder-[#64748B] focus:border-[#38BDF8] focus:outline-none"
+            className="w-full rounded-lg bg-[#141414] border border-white/[0.09] pl-8 pr-14 py-2 text-xs text-[#F5F5F5] placeholder-[#64748B] focus:border-[#FF0033] focus:outline-none"
           />
           {searchQuery ? (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label="Clear search"
-              className="absolute right-2 rounded p-1 text-[#8A94A6] hover:text-white"
+              className="absolute right-2 rounded p-1 text-[#A3A3A3] hover:text-white"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           ) : (
-            <kbd className="pointer-events-none absolute right-2.5 rounded bg-[#1A2029] border border-white/[0.08] px-1.5 py-0.5 font-mono text-[10px] text-[#8A94A6]">
+            <kbd className="pointer-events-none absolute right-2.5 rounded bg-[#1B1B20] border border-[#292929] px-1.5 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
               {isMac ? '⌘K' : 'Ctrl K'}
             </kbd>
           )}
@@ -166,7 +166,7 @@ export function Sidebar({
           <div
             id="sidebar-quick-matches"
             role="listbox"
-            className="mt-2 rounded-lg bg-[#14181F] border border-white/[0.1] divide-y divide-white/[0.06] overflow-hidden"
+            className="mt-2 rounded-lg bg-[#141414] border border-[#292929] divide-y divide-white/[0.06] overflow-hidden"
           >
             {quickMatches.length > 0 ? (
               quickMatches.map((tool, idx) => (
@@ -184,18 +184,18 @@ export function Sidebar({
                   }}
                   className={`block px-3 py-2 text-left transition-colors ${
                     idx === highlightedIdx
-                      ? 'bg-[#1D2532] text-[#F8FAFC]'
-                      : 'text-[#CBD5E1] hover:bg-[#171C24]'
+                      ? 'bg-[#1D2532] text-[#F5F5F5]'
+                      : 'text-[#F5F5F5] hover:bg-[#171C24]'
                   }`}
                 >
                   <div className="text-xs font-medium truncate">{tool.name}</div>
-                  <div className="text-[11px] text-[#7B8598] truncate">
+                  <div className="text-[11px] text-[#A3A3A3] truncate">
                     {tool.category} · {tool.subcategory}
                   </div>
                 </a>
               ))
             ) : (
-              <div className="px-3 py-2.5 text-xs text-[#8A94A6]">
+              <div className="px-3 py-2.5 text-xs text-[#A3A3A3]">
                 No matching tools found.
               </div>
             )}
@@ -220,15 +220,15 @@ export function Sidebar({
             }}
             className={`w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
               isInDirectory && selectedCategory === 'All' && !activeToolId
-                ? 'bg-[#1A2029] text-[#F8FAFC]'
-                : 'text-[#94A3B8] hover:bg-[#14181F] hover:text-[#E6E9EF]'
+                ? 'bg-[#1B1B20] text-[#F5F5F5]'
+                : 'text-[#A3A3A3] hover:bg-[#141414] hover:text-[#E6E9EF]'
             }`}
           >
             <span className="flex items-center gap-2.5 truncate">
               <Layers className="h-3.5 w-3.5 shrink-0 text-[#64748B]" />
               <span className="truncate">All Tools</span>
             </span>
-            <span className="font-mono text-[11px] tabular-nums text-[#7B8598]">
+            <span className="font-mono text-[11px] tabular-nums text-[#A3A3A3]">
               {totalCount}
             </span>
           </a>
@@ -248,12 +248,12 @@ export function Sidebar({
                 }}
                 className={`w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
                   isActive
-                    ? 'bg-[#1A2029] text-[#F8FAFC]'
-                    : 'text-[#94A3B8] hover:bg-[#14181F] hover:text-[#E6E9EF]'
+                    ? 'bg-[#1B1B20] text-[#F5F5F5]'
+                    : 'text-[#A3A3A3] hover:bg-[#141414] hover:text-[#E6E9EF]'
                 }`}
               >
                 <span className="truncate">{category}</span>
-                <span className="font-mono text-[11px] tabular-nums text-[#7B8598]">
+                <span className="font-mono text-[11px] tabular-nums text-[#A3A3A3]">
                   {categoryCounts[category] ?? 0}
                 </span>
               </a>
@@ -271,7 +271,7 @@ export function Sidebar({
               <button
                 type="button"
                 onClick={onClearRecent}
-                className="text-[11px] text-[#64748B] hover:text-[#CBD5E1] transition-colors"
+                className="text-[11px] text-[#64748B] hover:text-[#F5F5F5] transition-colors"
               >
                 Clear
               </button>
@@ -291,8 +291,8 @@ export function Sidebar({
                   }}
                   className={`w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
                     isCurrent
-                      ? 'bg-[#1A2029] text-[#38BDF8] font-medium'
-                      : 'text-[#94A3B8] hover:bg-[#14181F] hover:text-[#E6E9EF]'
+                      ? 'bg-[#1B1B20] text-[#FF0033] font-medium'
+                      : 'text-[#A3A3A3] hover:bg-[#141414] hover:text-[#E6E9EF]'
                   }`}
                 >
                   <ToolIcon icon={tool.icon} className="h-3.5 w-3.5 shrink-0 opacity-80" />
@@ -304,7 +304,7 @@ export function Sidebar({
         )}
 
         {/* Platform & ARNZO Pages (Accessible on Mobile & Desktop Sidebar) */}
-        <nav aria-label="ARNZO information" className="space-y-1 pt-2 border-t border-white/[0.06]">
+        <nav aria-label="ARNZO information" className="space-y-1 pt-2 border-t border-[#292929]">
           <div className="px-2.5 pb-1 text-[11px] font-medium text-[#64748B]">
             ARNZO
           </div>
@@ -328,8 +328,8 @@ export function Sidebar({
               }}
               className={`block rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
                 activePage === item.id
-                  ? 'bg-[#1A2029] text-[#F8FAFC] font-medium'
-                  : 'text-[#8A94A6] hover:bg-[#14181F] hover:text-[#E6E9EF]'
+                  ? 'bg-[#1B1B20] text-[#F5F5F5] font-medium'
+                  : 'text-[#A3A3A3] hover:bg-[#141414] hover:text-[#E6E9EF]'
               }`}
             >
               {item.label}
@@ -339,16 +339,16 @@ export function Sidebar({
       </div>
 
       {/* Footer Note */}
-      <div className="px-5 py-3.5 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-[#64748B]">
+      <div className="px-5 py-3.5 border-t border-[#292929] flex items-center justify-between text-[11px] text-[#64748B]">
         <a
           href={BRAND_INFO.parentUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-[#CBD5E1] transition-colors"
+          className="hover:text-[#F5F5F5] transition-colors"
         >
           arnzo.com
         </a>
-        <a href="/sitemap.xml" className="hover:text-[#CBD5E1] transition-colors">
+        <a href="/sitemap.xml" className="hover:text-[#F5F5F5] transition-colors">
           sitemap.xml
         </a>
       </div>

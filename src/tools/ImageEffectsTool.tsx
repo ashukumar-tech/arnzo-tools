@@ -206,13 +206,13 @@ export default function ImageEffectsTool({ tool }: Partial<ToolEngineProps>) {
 
       {source && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-5 rounded-xl bg-[#14181F] border border-white/[0.08] p-5 space-y-4">
+          <div className="lg:col-span-5 rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#94A3B8]">Transform & Crop</span>
+              <span className="text-xs font-medium text-[#A3A3A3]">Transform & Crop</span>
               <button
                 type="button"
                 onClick={() => setEffects(getInitialEffects())}
-                className="inline-flex items-center gap-1 text-xs text-[#8A94A6] hover:text-white"
+                className="inline-flex items-center gap-1 text-xs text-[#A3A3A3] hover:text-white"
               >
                 <RotateCcw className="h-3 w-3" />
                 Reset all
@@ -228,7 +228,7 @@ export default function ImageEffectsTool({ tool }: Partial<ToolEngineProps>) {
                     rotate: (((prev.rotate + 90) % 360) as 0 | 90 | 180 | 270),
                   }))
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0E1116] px-3 py-2 text-xs text-[#E6E9EF] hover:border-white/25"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#292929] bg-[#0E1116] px-3 py-2 text-xs text-[#E6E9EF] hover:border-white/25"
               >
                 <RotateCw className="h-3.5 w-3.5" />
                 Rotate ({effects.rotate}°)
@@ -238,8 +238,8 @@ export default function ImageEffectsTool({ tool }: Partial<ToolEngineProps>) {
                 onClick={() => setEffects((prev) => ({ ...prev, flipH: !prev.flipH }))}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs ${
                   effects.flipH
-                    ? 'border-[#38BDF8]/60 bg-[#38BDF8]/10 text-[#38BDF8]'
-                    : 'border-white/[0.08] bg-[#0E1116] text-[#E6E9EF]'
+                    ? 'border-[#FF0033]/60 bg-[#FF0033]/10 text-[#FF0033]'
+                    : 'border-[#292929] bg-[#0E1116] text-[#E6E9EF]'
                 }`}
               >
                 <FlipHorizontal2 className="h-3.5 w-3.5" />
@@ -250,8 +250,8 @@ export default function ImageEffectsTool({ tool }: Partial<ToolEngineProps>) {
                 onClick={() => setEffects((prev) => ({ ...prev, flipV: !prev.flipV }))}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs ${
                   effects.flipV
-                    ? 'border-[#38BDF8]/60 bg-[#38BDF8]/10 text-[#38BDF8]'
-                    : 'border-white/[0.08] bg-[#0E1116] text-[#E6E9EF]'
+                    ? 'border-[#FF0033]/60 bg-[#FF0033]/10 text-[#FF0033]'
+                    : 'border-[#292929] bg-[#0E1116] text-[#E6E9EF]'
                 }`}
               >
                 <FlipVertical2 className="h-3.5 w-3.5" />
@@ -260,7 +260,7 @@ export default function ImageEffectsTool({ tool }: Partial<ToolEngineProps>) {
             </div>
 
             <div>
-              <span className="block text-xs text-[#8A94A6] mb-1.5">Center crop aspect</span>
+              <span className="block text-xs text-[#A3A3A3] mb-1.5">Center crop aspect</span>
               <div className="grid grid-cols-5 gap-1">
                 {(['none', '1:1', '16:9', '4:3', '9:16'] as const).map((ratio) => (
                   <button
@@ -269,8 +269,8 @@ export default function ImageEffectsTool({ tool }: Partial<ToolEngineProps>) {
                     onClick={() => setEffects((prev) => ({ ...prev, cropRatio: ratio }))}
                     className={`rounded-md py-1.5 text-xs font-mono border ${
                       effects.cropRatio === ratio
-                        ? 'border-[#38BDF8]/60 bg-[#38BDF8]/10 text-[#F8FAFC]'
-                        : 'border-white/[0.08] bg-[#0E1116] text-[#8A94A6]'
+                        ? 'border-[#FF0033]/60 bg-[#FF0033]/10 text-[#F5F5F5]'
+                        : 'border-[#292929] bg-[#0E1116] text-[#A3A3A3]'
                     }`}
                   >
                     {ratio === 'none' ? 'Full' : ratio}
@@ -290,7 +290,7 @@ export default function ImageEffectsTool({ tool }: Partial<ToolEngineProps>) {
             ].map((slider) => (
               <div key={slider.key}>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="text-[#94A3B8]">{slider.label}</span>
+                  <span className="text-[#A3A3A3]">{slider.label}</span>
                   <span className="font-mono tabular-nums text-[#E6E9EF]">
                     {effects[slider.key]}{slider.unit}
                   </span>
@@ -303,20 +303,20 @@ export default function ImageEffectsTool({ tool }: Partial<ToolEngineProps>) {
                   onChange={(e) =>
                     setEffects((prev) => ({ ...prev, [slider.key]: Number(e.target.value) }))
                   }
-                  className="w-full accent-[#38BDF8] cursor-pointer"
+                  className="w-full accent-[#FF0033] cursor-pointer"
                 />
               </div>
             ))}
 
-            <div className="pt-3 border-t border-white/[0.08] space-y-3">
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[#0E1116] border border-white/[0.06]">
+            <div className="pt-3 border-t border-[#292929] space-y-3">
+              <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[#0E1116] border border-[#292929]">
                 {(['image/png', 'image/jpeg', 'image/webp'] as ImageOutputFormat[]).map((fmt) => (
                   <button
                     key={fmt}
                     type="button"
                     onClick={() => setFormat(fmt)}
                     className={`py-1.5 text-xs font-medium rounded-md ${
-                      format === fmt ? 'bg-[#1E2530] text-[#F8FAFC]' : 'text-[#8A94A6]'
+                      format === fmt ? 'bg-[#1E2530] text-[#F5F5F5]' : 'text-[#A3A3A3]'
                     }`}
                   >
                     {FORMAT_META[fmt].label}
@@ -327,7 +327,7 @@ export default function ImageEffectsTool({ tool }: Partial<ToolEngineProps>) {
                 type="button"
                 onClick={handleDownload}
                 disabled={!outputBlob}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#38BDF8] px-4 py-2.5 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF0033] px-4 py-2.5 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] disabled:opacity-50"
               >
                 <Download className="h-4 w-4" />
                 Download {FORMAT_META[format].label}
@@ -336,14 +336,14 @@ export default function ImageEffectsTool({ tool }: Partial<ToolEngineProps>) {
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-xl bg-[#14181F] border border-white/[0.08] p-5">
+          <div className="lg:col-span-7 rounded-xl bg-[#141414] border border-[#292929] p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-medium text-[#94A3B8]">Edited preview</h3>
-              <span className="font-mono text-xs tabular-nums text-[#8A94A6]">
+              <h3 className="text-xs font-medium text-[#A3A3A3]">Edited preview</h3>
+              <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
                 {outputDims ? `${outputDims.width} × ${outputDims.height} px` : ''}
               </span>
             </div>
-            <div className="flex items-center justify-center min-h-[320px] max-h-[500px] overflow-hidden rounded-lg bg-[#0B0D10] border border-white/[0.06] p-4">
+            <div className="flex items-center justify-center min-h-[320px] max-h-[500px] overflow-hidden rounded-lg bg-[#090B0E] border border-[#292929] p-4">
               {previewUrl && (
                 <img
                   src={previewUrl}

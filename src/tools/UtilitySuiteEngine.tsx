@@ -3,11 +3,11 @@ import type { MouseEvent } from 'react';
 import type { ToolEngineProps } from '@/src/types/tool';
 
 type DiffLine = { kind: 'same' | 'added' | 'removed'; text: string };
-const panel = 'rounded-xl bg-[#14181F] border border-white/[0.08] p-4 sm:p-5 space-y-3';
-const field = 'w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3 py-2 text-sm text-[#E6E9EF] placeholder-[#64748B] focus:border-[#38BDF8] focus:outline-none';
-const action = 'rounded-lg bg-[#38BDF8] px-3.5 py-2 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] disabled:opacity-40';
-const secondary = 'rounded-lg border border-white/[0.1] bg-[#1A2029] px-3 py-2 text-xs font-medium text-[#CBD5E1] hover:border-white/25';
-const label = 'block text-xs font-medium text-[#94A3B8] mb-1.5';
+const panel = 'rounded-xl bg-[#141414] border border-[#292929] p-4 sm:p-5 space-y-3';
+const field = 'w-full rounded-lg bg-[#0E1116] border border-[#292929] px-3 py-2 text-sm text-[#E6E9EF] placeholder-[#64748B] focus:border-[#FF0033] focus:outline-none';
+const action = 'rounded-lg bg-[#FF0033] px-3.5 py-2 text-xs font-semibold text-[#081018] hover:bg-[#7DD3FC] disabled:opacity-40';
+const secondary = 'rounded-lg border border-[#292929] bg-[#1B1B20] px-3 py-2 text-xs font-medium text-[#F5F5F5] hover:border-white/25';
+const label = 'block text-xs font-medium text-[#A3A3A3] mb-1.5';
 
 function saveBlob(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
@@ -112,7 +112,7 @@ function ExamPhotoCompressor() {
   };
 
   return <div className={panel}>
-    <div><h2 className="text-sm font-semibold text-white">Exam photo & signature compressor</h2><p className="text-xs text-[#8A94A6] mt-1">Set the exact dimensions and file-size ceiling from the current recruitment notification. Output is JPEG.</p></div>
+    <div><h2 className="text-sm font-semibold text-white">Exam photo & signature compressor</h2><p className="text-xs text-[#A3A3A3] mt-1">Set the exact dimensions and file-size ceiling from the current recruitment notification. Output is JPEG.</p></div>
     <div><label className={label}>Photo / signature / thumb image</label><input className={field} type="file" accept="image/*" onChange={e => { setFile(e.target.files?.[0] ?? null); setResult(old => { if(old?.url) URL.revokeObjectURL(old.url); return null; }); }} /></div>
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
       <div><label className={label}>Width (px)</label><input className={field} type="number" min="1" max="5000" value={width} onChange={e=>setWidth(Number(e.target.value)||1)} /></div>
@@ -124,9 +124,9 @@ function ExamPhotoCompressor() {
       {[['Photo 200×230 · 50 KB',200,230,50],['Photo 100×120 · 20 KB',100,120,20],['Signature 140×60 · 20 KB',140,60,20],['Thumb 240×240 · 50 KB',240,240,50]].map(([name,w,h,kb])=><button key={String(name)} className={secondary} onClick={()=>{setWidth(Number(w));setHeight(Number(h));setMaxKb(Number(kb));}}>{name}</button>)}
     </div>
     <button className={action} disabled={!file || busy} onClick={exportImage}>{busy ? 'Processing…' : 'Resize & compress'}</button>
-    {message && <p role="status" className="text-xs text-[#CBD5E1]">{message}</p>}
-    {result && <div className="space-y-2 rounded-lg border border-white/10 p-3"><img src={result.url} alt="Processed exam photo preview" className="max-h-48 mx-auto object-contain" /><p className="text-xs text-[#CBD5E1]">Output: {result.width}×{result.height}px · {(result.size/1024).toFixed(1)} KB</p><a className={action+' inline-block'} href={result.url} download={(file?.name.replace(/\.[^.]+$/,'')||'exam-image')+'-ready.jpg'}>Download JPEG</a></div>}
-    <p className="text-[11px] text-[#7B8598]">Presets are examples, not official universal requirements. Always check the latest exam notice for photo size, signature dimensions, format, DPI, and background rules.</p>
+    {message && <p role="status" className="text-xs text-[#F5F5F5]">{message}</p>}
+    {result && <div className="space-y-2 rounded-lg border border-white/10 p-3"><img src={result.url} alt="Processed exam photo preview" className="max-h-48 mx-auto object-contain" /><p className="text-xs text-[#F5F5F5]">Output: {result.width}×{result.height}px · {(result.size/1024).toFixed(1)} KB</p><a className={action+' inline-block'} href={result.url} download={(file?.name.replace(/\.[^.]+$/,'')||'exam-image')+'-ready.jpg'}>Download JPEG</a></div>}
+    <p className="text-[11px] text-[#A3A3A3]">Presets are examples, not official universal requirements. Always check the latest exam notice for photo size, signature dimensions, format, DPI, and background rules.</p>
   </div>;
 }
 
@@ -186,13 +186,13 @@ function SoundCountdownTimer() {
   const display = (n: number) => String(n).padStart(2, '0');
   const shown = [Math.floor(remaining / 3600), Math.floor((remaining % 3600) / 60), remaining % 60];
   return <div className={panel}>
-    <div><h2 className="text-sm font-semibold text-white">Sound countdown timer</h2><p className="text-xs text-[#8A94A6] mt-1">A local browser timer with an audible alarm at zero.</p></div>
+    <div><h2 className="text-sm font-semibold text-white">Sound countdown timer</h2><p className="text-xs text-[#A3A3A3] mt-1">A local browser timer with an audible alarm at zero.</p></div>
     <div className="grid grid-cols-3 gap-3">
       {[['Hours',hours,setHours],['Minutes',minutes,setMinutes],['Seconds',seconds,setSeconds]].map(([name,value,setter])=><div key={String(name)}><label className={label}>{String(name)}</label><input className={field} type="number" min="0" max={name==='Hours'?99:59} disabled={running} value={Number(value)} onChange={e=>{const n=Math.max(0,Math.min(name==='Hours'?99:59,Number(e.target.value)||0)); (setter as (v:number)=>void)(n); setRemaining(Math.max(0,Number(name==='Hours'?n:hours)*3600+Number(name==='Minutes'?n:minutes)*60+Number(name==='Seconds'?n:seconds)));}} /></div>)}
     </div>
-    <div className="rounded-xl bg-[#0E1116] py-7 text-center"><div className="font-mono text-5xl sm:text-6xl font-semibold tracking-wider text-white tabular-nums">{shown.map(display).join(':')}</div><p role="status" className="mt-3 text-xs text-[#94A3B8]">{message}</p></div>
+    <div className="rounded-xl bg-[#0E1116] py-7 text-center"><div className="font-mono text-5xl sm:text-6xl font-semibold tracking-wider text-white tabular-nums">{shown.map(display).join(':')}</div><p role="status" className="mt-3 text-xs text-[#A3A3A3]">{message}</p></div>
     <div className="flex flex-wrap gap-2"><button className={action} disabled={running} onClick={()=>void start()}>{remaining>0 && remaining!==hours*3600+minutes*60+seconds?'Resume':'Start timer'}</button><button className={secondary} disabled={!running} onClick={pause}>Pause</button><button className={secondary} onClick={reset}>Reset</button></div>
-    <p className="text-[11px] text-[#7B8598]">Keep this tab open and prevent device sleep for reliable timing. Sound depends on browser permissions and device volume.</p>
+    <p className="text-[11px] text-[#A3A3A3]">Keep this tab open and prevent device sleep for reliable timing. Sound depends on browser permissions and device volume.</p>
   </div>;
 }
 
@@ -291,13 +291,13 @@ function ImageMetadataTools({ remover }: { remover: boolean }) {
     finally { setBusy(false); }
   };
   return <div className={panel}>
-    <div><h2 className="text-sm font-semibold text-white">{remover?'Remove image metadata':'Inspect image metadata'}</h2><p className="text-xs text-[#8A94A6] mt-1">{remover?'Re-encode pixels to create a new copy without source EXIF metadata.':'Inspect common JPEG EXIF fields without displaying private GPS coordinates.'}</p></div>
+    <div><h2 className="text-sm font-semibold text-white">{remover?'Remove image metadata':'Inspect image metadata'}</h2><p className="text-xs text-[#A3A3A3] mt-1">{remover?'Re-encode pixels to create a new copy without source EXIF metadata.':'Inspect common JPEG EXIF fields without displaying private GPS coordinates.'}</p></div>
     <div><label className={label}>Select image {remover?'':'(JPEG for EXIF inspection)'}</label><input className={field} type="file" accept={remover?'image/*':'image/jpeg,.jpg,.jpeg'} onChange={e=>void inspect(e.target.files?.[0]??null)} /></div>
-    {!remover && rows.length>0 && <div className="divide-y divide-white/[0.08] rounded-lg border border-white/10">{rows.map(([k,v])=><div key={k} className="flex flex-wrap justify-between gap-2 px-3 py-2 text-xs"><span className="text-[#94A3B8]">{k}</span><span className="text-right text-[#E2E8F0]">{v}</span></div>)}</div>}
+    {!remover && rows.length>0 && <div className="divide-y divide-white/[0.08] rounded-lg border border-white/10">{rows.map(([k,v])=><div key={k} className="flex flex-wrap justify-between gap-2 px-3 py-2 text-xs"><span className="text-[#A3A3A3]">{k}</span><span className="text-right text-[#E2E8F0]">{v}</span></div>)}</div>}
     {remover && <div className="grid grid-cols-2 gap-3"><div><label className={label}>Output format</label><select className={field} value={format} onChange={e=>setFormat(e.target.value as 'image/jpeg'|'image/png')}><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></div><div><label className={label}>JPEG quality · {Math.round(quality*100)}%</label><input className={field} type="range" min="0.5" max="1" step="0.05" value={quality} disabled={format==='image/png'} onChange={e=>setQuality(Number(e.target.value))}/></div></div>}
     {remover && <button className={action} disabled={!file||busy} onClick={()=>void clean()}>{busy?'Exporting…':'Create metadata-free copy'}</button>}
-    {message && <p role="status" className="text-xs text-[#CBD5E1]">{message}</p>}
-    <p className="text-[11px] text-[#7B8598]">Processing stays in this browser. Exporting may alter compression, color profiles, animation, and transparency; verify the output before sharing.</p>
+    {message && <p role="status" className="text-xs text-[#F5F5F5]">{message}</p>}
+    <p className="text-[11px] text-[#A3A3A3]">Processing stays in this browser. Exporting may alter compression, color profiles, animation, and transparency; verify the output before sharing.</p>
   </div>;
 }
 
@@ -342,11 +342,11 @@ function BrowserAudioRecorder() {
   const time=(n:number)=>String(n).padStart(2,'0');
   const filename='arnzo-audio-recording.'+(mime.includes('ogg')?'ogg':mime.includes('mp4')?'mp4':'webm');
   return <div className={panel}>
-    <div><h2 className="text-sm font-semibold text-white">Browser audio recorder</h2><p className="text-xs text-[#8A94A6] mt-1">Record from your microphone and download the browser-supported audio format.</p></div>
-    <div className="rounded-xl bg-[#0E1116] py-7 text-center"><div className="font-mono text-5xl font-semibold tabular-nums text-white">{time(Math.floor(elapsed/60))}:{time(elapsed%60)}</div><p role="status" className="mt-3 text-xs text-[#94A3B8]">{message}</p></div>
+    <div><h2 className="text-sm font-semibold text-white">Browser audio recorder</h2><p className="text-xs text-[#A3A3A3] mt-1">Record from your microphone and download the browser-supported audio format.</p></div>
+    <div className="rounded-xl bg-[#0E1116] py-7 text-center"><div className="font-mono text-5xl font-semibold tabular-nums text-white">{time(Math.floor(elapsed/60))}:{time(elapsed%60)}</div><p role="status" className="mt-3 text-xs text-[#A3A3A3]">{message}</p></div>
     <div className="flex flex-wrap gap-2"><button className={action} disabled={recording||busy} onClick={()=>void start()}>{busy?'Requesting…':'Start recording'}</button><button className={secondary} disabled={!recording} onClick={stop}>Stop recording</button><button className={secondary} disabled={!url||recording} onClick={()=>{if(url)URL.revokeObjectURL(url);setUrl('');setElapsed(0);setMessage('Ready for a new recording.');}}>Discard</button></div>
-    {url&&<div className="space-y-2 rounded-lg border border-white/10 p-3"><audio controls src={url} className="w-full"/><a className={action+' inline-block'} href={url} download={filename}>Download recording</a><p className="text-[11px] text-[#7B8598]">Detected MIME type: {mime||'browser default'}</p></div>}
-    <p className="text-[11px] text-[#7B8598]">Use HTTPS, allow microphone permission, and keep this page open. Audio is not uploaded; it remains in this tab until discarded or closed.</p>
+    {url&&<div className="space-y-2 rounded-lg border border-white/10 p-3"><audio controls src={url} className="w-full"/><a className={action+' inline-block'} href={url} download={filename}>Download recording</a><p className="text-[11px] text-[#A3A3A3]">Detected MIME type: {mime||'browser default'}</p></div>}
+    <p className="text-[11px] text-[#A3A3A3]">Use HTTPS, allow microphone permission, and keep this page open. Audio is not uploaded; it remains in this tab until discarded or closed.</p>
   </div>;
 }
 
@@ -405,19 +405,19 @@ function ImageQuickUtility({ mode }: { mode: 'dimensions'|'picker'|'watermark'|'
  };
  const title=mode==='dimensions'?'Image dimensions inspector':mode==='picker'?'Image color picker':mode==='watermark'?'Text watermark editor':'Image border maker';
  return <div className={panel}>
-  <div><h2 className="text-sm font-semibold text-white">{title}</h2><p className="text-xs text-[#8A94A6] mt-1">All image work happens locally in this browser.</p></div>
+  <div><h2 className="text-sm font-semibold text-white">{title}</h2><p className="text-xs text-[#A3A3A3] mt-1">All image work happens locally in this browser.</p></div>
   <div><label className={label}>Choose image</label><input className={field} type="file" accept="image/*" onChange={e=>void load(e.target.files?.[0]??null)}/></div>
   {url&&<img src={url} alt="Selected image preview" onClick={mode==='picker'?pick:undefined} className={'max-h-72 max-w-full mx-auto rounded-lg object-contain '+(mode==='picker'?'cursor-crosshair':'')}/>}
-  {mode==='dimensions'&&dims&&<div className="grid grid-cols-2 gap-3 text-xs">{[['Width',dims.w+' px'],['Height',dims.h+' px'],['Aspect ratio',dims.ratio],['File size',(file!.size/1024).toFixed(1)+' KB'],['MIME type',file!.type||'Unknown'],['Last modified',new Date(file!.lastModified).toLocaleDateString()]].map(([k,v])=><div key={k} className="rounded-lg bg-[#0E1116] p-3"><p className="text-[#94A3B8]">{k}</p><p className="mt-1 break-all text-white">{v}</p></div>)}</div>}
-  {mode==='picker'&&<>{sample&&<div className="flex items-center gap-3 rounded-lg bg-[#0E1116] p-3"><span className="h-10 w-10 rounded" style={{background:sample.hex}}/><div className="text-xs text-white"><p>{sample.hex}</p><p className="text-[#94A3B8]">{sample.rgb}</p></div><button className={secondary} onClick={()=>void navigator.clipboard.writeText(sample.hex)}>Copy HEX</button></div>}<p className="text-[11px] text-[#7B8598]">Click a point on the image to sample its pixel color.</p></>}
+  {mode==='dimensions'&&dims&&<div className="grid grid-cols-2 gap-3 text-xs">{[['Width',dims.w+' px'],['Height',dims.h+' px'],['Aspect ratio',dims.ratio],['File size',(file!.size/1024).toFixed(1)+' KB'],['MIME type',file!.type||'Unknown'],['Last modified',new Date(file!.lastModified).toLocaleDateString()]].map(([k,v])=><div key={k} className="rounded-lg bg-[#0E1116] p-3"><p className="text-[#A3A3A3]">{k}</p><p className="mt-1 break-all text-white">{v}</p></div>)}</div>}
+  {mode==='picker'&&<>{sample&&<div className="flex items-center gap-3 rounded-lg bg-[#0E1116] p-3"><span className="h-10 w-10 rounded" style={{background:sample.hex}}/><div className="text-xs text-white"><p>{sample.hex}</p><p className="text-[#A3A3A3]">{sample.rgb}</p></div><button className={secondary} onClick={()=>void navigator.clipboard.writeText(sample.hex)}>Copy HEX</button></div>}<p className="text-[11px] text-[#A3A3A3]">Click a point on the image to sample its pixel color.</p></>}
   {(mode==='watermark'||mode==='border')&&<div className="grid grid-cols-2 gap-3">
    {mode==='watermark'?<><div className="col-span-2"><label className={label}>Watermark text</label><input className={field} value={text} onChange={e=>setText(e.target.value)} maxLength={80}/></div><div><label className={label}>Font size · {size}px</label><input className={field} type="range" min="12" max="120" value={size} onChange={e=>setSize(Number(e.target.value))}/></div><div><label className={label}>Opacity · {Math.round(opacity*100)}%</label><input className={field} type="range" min="0.1" max="1" step="0.05" value={opacity} onChange={e=>setOpacity(Number(e.target.value))}/></div></>:<div><label className={label}>Border thickness · {thickness}px</label><input className={field} type="number" min="1" max="500" value={thickness} onChange={e=>setThickness(Math.max(1,Math.min(500,Number(e.target.value)||1)))}/></div>}
    <div><label className={label}>Color</label><input className="h-10 w-full" type="color" value={color} onChange={e=>setColor(e.target.value)}/></div>
    <div><label className={label}>Output format</label><select className={field} value={format} onChange={e=>setFormat(e.target.value as 'image/png'|'image/jpeg')}><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option></select></div>
   </div>}
   {(mode==='watermark'||mode==='border')&&<button className={action} disabled={!file||busy} onClick={()=>void exportImage()}>{busy?'Exporting…':'Export image'}</button>}
-  {message&&<p role="status" className="text-xs text-[#CBD5E1]">{message}</p>}
-  <p className="text-[11px] text-[#7B8598]">The original image is never overwritten. Browser memory limits may affect very large images.</p>
+  {message&&<p role="status" className="text-xs text-[#F5F5F5]">{message}</p>}
+  <p className="text-[11px] text-[#A3A3A3]">The original image is never overwritten. Browser memory limits may affect very large images.</p>
  </div>;
 }
 
@@ -427,14 +427,14 @@ function ImageBase64Converter() {
  const encode=async(file?:File)=>{if(!file)return;setName(file.name);setMessage('Encoding locally…');try{const data=await new Promise<string>((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result??''));r.onerror=()=>reject(new Error('Could not read this file.'));r.readAsDataURL(file);});setValue(data);setMessage('Encoded '+(file.size/1024).toFixed(1)+' KB file.');}catch(e){setMessage(e instanceof Error?e.message:'Encoding failed.');}};
  const output=mode==='raw'?value.split(',').slice(1).join(','):value;
  return <div className={panel}>
-  <div><h2 className="text-sm font-semibold text-white">Image to Base64 converter</h2><p className="text-xs text-[#8A94A6] mt-1">Convert a local image to a data URL or raw Base64 text.</p></div>
+  <div><h2 className="text-sm font-semibold text-white">Image to Base64 converter</h2><p className="text-xs text-[#A3A3A3] mt-1">Convert a local image to a data URL or raw Base64 text.</p></div>
   <div><label className={label}>Select image file</label><input className={field} type="file" accept="image/*" onChange={e=>void encode(e.target.files?.[0])}/></div>
-  {name&&<p className="text-xs text-[#94A3B8]">Source: {name}</p>}
+  {name&&<p className="text-xs text-[#A3A3A3]">Source: {name}</p>}
   <div><label className={label}>Output type</label><select className={field} value={mode} onChange={e=>setMode(e.target.value as 'data'|'raw')}><option value="data">Data URL (MIME prefix included)</option><option value="raw">Raw Base64 only</option></select></div>
   <textarea className={field+' min-h-[220px] font-mono text-xs'} readOnly value={output} placeholder="Encoded Base64 output appears here…"/>
   <div className="flex flex-wrap gap-2"><button className={action} disabled={!output} onClick={()=>void navigator.clipboard.writeText(output).then(()=>setMessage('Copied to clipboard.')).catch(()=>setMessage('Clipboard permission unavailable.'))}>Copy output</button><button className={secondary} disabled={!output} onClick={()=>saveBlob(new Blob([output],{type:'text/plain'}),(name||'image')+'.base64.txt')}>Download .txt</button></div>
-  {message&&<p role="status" className="text-xs text-[#CBD5E1]">{message}</p>}
-  <p className="text-[11px] text-[#7B8598]">Base64 is larger than the source file. Avoid embedding very large images into HTML, CSS, or API payloads.</p>
+  {message&&<p role="status" className="text-xs text-[#F5F5F5]">{message}</p>}
+  <p className="text-[11px] text-[#A3A3A3]">Base64 is larger than the source file. Avoid embedding very large images into HTML, CSS, or API payloads.</p>
  </div>;
 }
 
@@ -543,17 +543,17 @@ export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
 
   if (key === 'batch-aspect-ratio-resizer') return (
     <div className={panel}>
-      <div><h2 className="text-sm font-semibold text-white">Batch image resizing</h2><p className="text-xs text-[#8A94A6] mt-1">Apply one consistent frame to multiple images. Exports are JPEG files.</p></div>
-      <div><label className={label}>Choose images</label><input className={field} type="file" accept="image/*" multiple onChange={(e) => setFiles(Array.from(e.target.files ?? []))} /><p className="text-[11px] text-[#7B8598] mt-1">{files.length} file(s) selected</p></div>
+      <div><h2 className="text-sm font-semibold text-white">Batch image resizing</h2><p className="text-xs text-[#A3A3A3] mt-1">Apply one consistent frame to multiple images. Exports are JPEG files.</p></div>
+      <div><label className={label}>Choose images</label><input className={field} type="file" accept="image/*" multiple onChange={(e) => setFiles(Array.from(e.target.files ?? []))} /><p className="text-[11px] text-[#A3A3A3] mt-1">{files.length} file(s) selected</p></div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div><label className={label}>Aspect ratio</label><select className={field} value={ratio} onChange={(e) => setRatio(e.target.value)}><option>16:9</option><option>1:1</option><option>4:5</option><option>9:16</option><option>4:3</option><option>3:2</option></select></div>
         <div><label className={label}>Output width (px)</label><input className={field} type="number" min="100" max="8000" value={width} onChange={(e) => setWidth(Math.max(100, Math.min(8000, Number(e.target.value) || 100)))} /></div>
         <div><label className={label}>Frame fit</label><select className={field} value={fit} onChange={(e) => setFit(e.target.value as 'contain' | 'cover')}><option value="contain">Contain — show full image</option><option value="cover">Cover — crop overflow</option></select></div>
       </div>
-      <div><label className={label}>JPEG quality · {Math.round(quality * 100)}%</label><input className="w-full accent-[#38BDF8]" type="range" min="0.5" max="1" step="0.05" value={quality} onChange={(e) => setQuality(Number(e.target.value))} /></div>
+      <div><label className={label}>JPEG quality · {Math.round(quality * 100)}%</label><input className="w-full accent-[#FF0033]" type="range" min="0.5" max="1" step="0.05" value={quality} onChange={(e) => setQuality(Number(e.target.value))} /></div>
       <button className={action} disabled={!files.length} onClick={processBatch}>Process & download batch</button>
-      {notice && <p role="status" className="text-xs text-[#CBD5E1]">{notice}</p>}
-      <p className="text-[11px] text-[#7B8598]">Contain uses a white canvas background. Cover fills the target ratio and crops edges. Large batches depend on device memory.</p>
+      {notice && <p role="status" className="text-xs text-[#F5F5F5]">{notice}</p>}
+      <p className="text-[11px] text-[#A3A3A3]">Contain uses a white canvas background. Cover fills the target ratio and crops edges. Large batches depend on device memory.</p>
     </div>
   );
 
@@ -564,27 +564,27 @@ export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
         {imageUrl && <img src={imageUrl} alt="Uploaded image palette source" className="max-h-48 max-w-full object-contain rounded-lg mt-2" />}
         {palette.length > 0 && <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">{palette.map((color) => <button key={color} onClick={() => copy(color)} className="overflow-hidden rounded-lg border border-white/10 text-left"><span className="block h-12" style={{ backgroundColor: color }} /><span className="block bg-[#0E1116] px-2 py-1.5 font-mono text-xs text-white">{color}</span></button>)}</div>}
       </div>
-      <div className={panel}><h2 className="text-sm font-semibold text-white">WCAG contrast checker</h2><div className="grid grid-cols-2 gap-3"><div><label className={label}>Text color</label><input className="w-full h-10 bg-transparent" type="color" value={fg} onChange={(e) => setFg(e.target.value)} /><span className="font-mono text-xs text-[#CBD5E1]">{fg}</span></div><div><label className={label}>Background color</label><input className="w-full h-10 bg-transparent" type="color" value={bg} onChange={(e) => setBg(e.target.value)} /><span className="font-mono text-xs text-[#CBD5E1]">{bg}</span></div></div><div className="rounded-lg p-5 text-center" style={{ color: fg, backgroundColor: bg }}><p className="text-xl font-semibold">Sample text preview</p><p className="text-xs mt-1">The quick brown fox jumps over the lazy dog.</p></div><div className="flex items-center justify-between"><span className="text-sm text-[#CBD5E1]">Contrast ratio</span><strong className="font-mono text-xl text-white">{ratioValue.toFixed(2)}:1</strong></div><div className="flex flex-wrap gap-2 text-xs"><span className={ratioValue >= 4.5 ? 'text-emerald-400' : 'text-rose-400'}>AA normal: {ratioValue >= 4.5 ? 'Pass' : 'Fail'}</span><span className={ratioValue >= 3 ? 'text-emerald-400' : 'text-rose-400'}>AA large: {ratioValue >= 3 ? 'Pass' : 'Fail'}</span><span className={ratioValue >= 7 ? 'text-emerald-400' : 'text-rose-400'}>AAA normal: {ratioValue >= 7 ? 'Pass' : 'Fail'}</span></div></div>
-      {notice && <p role="status" className="text-xs text-[#CBD5E1]">{notice}</p>}
+      <div className={panel}><h2 className="text-sm font-semibold text-white">WCAG contrast checker</h2><div className="grid grid-cols-2 gap-3"><div><label className={label}>Text color</label><input className="w-full h-10 bg-transparent" type="color" value={fg} onChange={(e) => setFg(e.target.value)} /><span className="font-mono text-xs text-[#F5F5F5]">{fg}</span></div><div><label className={label}>Background color</label><input className="w-full h-10 bg-transparent" type="color" value={bg} onChange={(e) => setBg(e.target.value)} /><span className="font-mono text-xs text-[#F5F5F5]">{bg}</span></div></div><div className="rounded-lg p-5 text-center" style={{ color: fg, backgroundColor: bg }}><p className="text-xl font-semibold">Sample text preview</p><p className="text-xs mt-1">The quick brown fox jumps over the lazy dog.</p></div><div className="flex items-center justify-between"><span className="text-sm text-[#F5F5F5]">Contrast ratio</span><strong className="font-mono text-xl text-white">{ratioValue.toFixed(2)}:1</strong></div><div className="flex flex-wrap gap-2 text-xs"><span className={ratioValue >= 4.5 ? 'text-emerald-400' : 'text-rose-400'}>AA normal: {ratioValue >= 4.5 ? 'Pass' : 'Fail'}</span><span className={ratioValue >= 3 ? 'text-emerald-400' : 'text-rose-400'}>AA large: {ratioValue >= 3 ? 'Pass' : 'Fail'}</span><span className={ratioValue >= 7 ? 'text-emerald-400' : 'text-rose-400'}>AAA normal: {ratioValue >= 7 ? 'Pass' : 'Fail'}</span></div></div>
+      {notice && <p role="status" className="text-xs text-[#F5F5F5]">{notice}</p>}
     </div>;
   }
 
   if (key === 'slug-serp-snippet-previewer') return (
     <div className="space-y-4">
-      <div className={panel}><div><label className={label}>Page title</label><input className={field} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} /></div><div><label className={label}>URL path or keyword (optional)</label><input className={field} value={path} onChange={(e) => setPath(e.target.value)} placeholder="Leave blank to use page title" /></div><div className="flex justify-between items-center"><span className="text-xs text-[#94A3B8]">Generated slug</span><button className={secondary} onClick={() => copy(snippetSlug)}>Copy slug</button></div><code className="block break-all rounded-lg bg-[#0E1116] p-3 text-sm text-[#38BDF8]">/{snippetSlug || 'your-page-slug'}/</code><div><label className={label}>Meta description</label><textarea className={field} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={320} /><div className="text-right text-[11px] text-[#7B8598]">{description.length} characters</div></div></div>
-      <div className={panel}><h2 className="text-xs font-semibold text-[#94A3B8]">Search result preview · illustrative</h2><div className="rounded-lg bg-white p-4 text-[#202124]"><div className="text-xs text-[#5F6368]">arnzo.com › {snippetSlug || 'your-page-slug'}</div><div className="mt-1 text-xl text-[#1A0DAB]">{title || 'Page title'}</div><p className="mt-1 text-sm text-[#4D5156]">{description || 'Add a concise description for this page.'}</p></div><p className="text-[11px] text-[#7B8598]">Search engines can rewrite titles and snippets. This is a visual drafting preview, not a live Google result.</p></div>
+      <div className={panel}><div><label className={label}>Page title</label><input className={field} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} /></div><div><label className={label}>URL path or keyword (optional)</label><input className={field} value={path} onChange={(e) => setPath(e.target.value)} placeholder="Leave blank to use page title" /></div><div className="flex justify-between items-center"><span className="text-xs text-[#A3A3A3]">Generated slug</span><button className={secondary} onClick={() => copy(snippetSlug)}>Copy slug</button></div><code className="block break-all rounded-lg bg-[#0E1116] p-3 text-sm text-[#FF0033]">/{snippetSlug || 'your-page-slug'}/</code><div><label className={label}>Meta description</label><textarea className={field} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={320} /><div className="text-right text-[11px] text-[#A3A3A3]">{description.length} characters</div></div></div>
+      <div className={panel}><h2 className="text-xs font-semibold text-[#A3A3A3]">Search result preview · illustrative</h2><div className="rounded-lg bg-white p-4 text-[#202124]"><div className="text-xs text-[#5F6368]">arnzo.com › {snippetSlug || 'your-page-slug'}</div><div className="mt-1 text-xl text-[#1A0DAB]">{title || 'Page title'}</div><p className="mt-1 text-sm text-[#4D5156]">{description || 'Add a concise description for this page.'}</p></div><p className="text-[11px] text-[#A3A3A3]">Search engines can rewrite titles and snippets. This is a visual drafting preview, not a live Google result.</p></div>
     </div>
   );
 
   if (key === 'markdown-toc-generator') {
     const toc = headings.map((h) => `${'  '.repeat(h.level - 1)}- [${h.text}](#${h.slug})`).join('\n');
-    return <div className="grid grid-cols-1 lg:grid-cols-2 gap-4"><div className={panel}><label className={label}>Markdown document</label><textarea className={field + ' min-h-[300px] font-mono'} value={markdown} onChange={(e) => setMarkdown(e.target.value)} /><p className="text-[11px] text-[#7B8598]">{headings.length} headings detected</p></div><div className={panel}><div className="flex items-center justify-between"><h2 className="text-sm font-semibold text-white">Generated table of contents</h2><button className={secondary} onClick={() => copy(toc)}>Copy TOC</button></div><pre className="whitespace-pre-wrap break-words rounded-lg bg-[#0E1116] p-3 text-xs leading-6 text-[#CBD5E1] min-h-48">{toc || 'No Markdown headings found yet.'}</pre><div className="border-t border-white/[0.08] pt-3"><h3 className="text-xs font-semibold text-[#94A3B8] mb-2">Heading outline</h3>{headings.map((h, i) => <div key={i} style={{ paddingLeft: (h.level - 1) * 12 }} className="text-xs text-[#CBD5E1] py-1">H{h.level} · {h.text}</div>)}</div></div></div>;
+    return <div className="grid grid-cols-1 lg:grid-cols-2 gap-4"><div className={panel}><label className={label}>Markdown document</label><textarea className={field + ' min-h-[300px] font-mono'} value={markdown} onChange={(e) => setMarkdown(e.target.value)} /><p className="text-[11px] text-[#A3A3A3]">{headings.length} headings detected</p></div><div className={panel}><div className="flex items-center justify-between"><h2 className="text-sm font-semibold text-white">Generated table of contents</h2><button className={secondary} onClick={() => copy(toc)}>Copy TOC</button></div><pre className="whitespace-pre-wrap break-words rounded-lg bg-[#0E1116] p-3 text-xs leading-6 text-[#F5F5F5] min-h-48">{toc || 'No Markdown headings found yet.'}</pre><div className="border-t border-[#292929] pt-3"><h3 className="text-xs font-semibold text-[#A3A3A3] mb-2">Heading outline</h3>{headings.map((h, i) => <div key={i} style={{ paddingLeft: (h.level - 1) * 12 }} className="text-xs text-[#F5F5F5] py-1">H{h.level} · {h.text}</div>)}</div></div></div>;
   }
 
   if (key === 'side-by-side-text-diff') {
-    const lineClass = (kind: DiffLine['kind']) => kind === 'added' ? 'bg-emerald-500/15 text-emerald-200' : kind === 'removed' ? 'bg-rose-500/15 text-rose-200' : 'text-[#CBD5E1]';
-    return <div className="space-y-4"><div className="grid grid-cols-1 lg:grid-cols-2 gap-4">{[{ name: 'Original text', value: leftText, setter: setLeftText }, { name: 'Revised text', value: rightText, setter: setRightText }].map((item) => <div key={item.name} className={panel}><label className={label}>{item.name}</label><textarea className={field + ' min-h-[220px] font-mono'} value={item.value} onChange={(e) => item.setter(e.target.value)} /></div>)}</div><div className={panel}><div className="flex flex-wrap gap-4 text-xs"><span className="text-emerald-300">+ Added lines</span><span className="text-rose-300">− Removed lines</span><span className="text-[#94A3B8]">Unchanged lines</span></div><div className="grid grid-cols-1 lg:grid-cols-2 gap-3"><div><h3 className="text-xs text-[#94A3B8] mb-2">Original</h3><pre className="overflow-auto rounded-lg bg-[#0E1116] p-2 text-xs leading-6">{diff.left.map((line, i) => <div key={i} className={lineClass(line.kind)}><span className="inline-block w-6 text-right mr-3 opacity-50">{i + 1}</span>{line.kind === 'removed' ? '− ' : '  '}{line.text || ' '}</div>)}</pre></div><div><h3 className="text-xs text-[#94A3B8] mb-2">Revised</h3><pre className="overflow-auto rounded-lg bg-[#0E1116] p-2 text-xs leading-6">{diff.right.map((line, i) => <div key={i} className={lineClass(line.kind)}><span className="inline-block w-6 text-right mr-3 opacity-50">{i + 1}</span>{line.kind === 'added' ? '+ ' : '  '}{line.text || ' '}</div>)}</pre></div></div></div></div>;
+    const lineClass = (kind: DiffLine['kind']) => kind === 'added' ? 'bg-emerald-500/15 text-emerald-200' : kind === 'removed' ? 'bg-rose-500/15 text-rose-200' : 'text-[#F5F5F5]';
+    return <div className="space-y-4"><div className="grid grid-cols-1 lg:grid-cols-2 gap-4">{[{ name: 'Original text', value: leftText, setter: setLeftText }, { name: 'Revised text', value: rightText, setter: setRightText }].map((item) => <div key={item.name} className={panel}><label className={label}>{item.name}</label><textarea className={field + ' min-h-[220px] font-mono'} value={item.value} onChange={(e) => item.setter(e.target.value)} /></div>)}</div><div className={panel}><div className="flex flex-wrap gap-4 text-xs"><span className="text-emerald-300">+ Added lines</span><span className="text-rose-300">− Removed lines</span><span className="text-[#A3A3A3]">Unchanged lines</span></div><div className="grid grid-cols-1 lg:grid-cols-2 gap-3"><div><h3 className="text-xs text-[#A3A3A3] mb-2">Original</h3><pre className="overflow-auto rounded-lg bg-[#0E1116] p-2 text-xs leading-6">{diff.left.map((line, i) => <div key={i} className={lineClass(line.kind)}><span className="inline-block w-6 text-right mr-3 opacity-50">{i + 1}</span>{line.kind === 'removed' ? '− ' : '  '}{line.text || ' '}</div>)}</pre></div><div><h3 className="text-xs text-[#A3A3A3] mb-2">Revised</h3><pre className="overflow-auto rounded-lg bg-[#0E1116] p-2 text-xs leading-6">{diff.right.map((line, i) => <div key={i} className={lineClass(line.kind)}><span className="inline-block w-6 text-right mr-3 opacity-50">{i + 1}</span>{line.kind === 'added' ? '+ ' : '  '}{line.text || ' '}</div>)}</pre></div></div></div></div>;
   }
 
-  return <div className={panel}><p className="text-sm text-[#CBD5E1]">This utility is not configured.</p></div>;
+  return <div className={panel}><p className="text-sm text-[#F5F5F5]">This utility is not configured.</p></div>;
 }

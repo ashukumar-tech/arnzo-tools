@@ -20,7 +20,7 @@ interface ToolWorkspaceProps {
 
 function WorkspaceSkeleton() {
   return (
-    <div className="rounded-xl bg-[#14181F] border border-white/[0.08] p-6 space-y-4">
+    <div className="rounded-xl bg-[#141414] border border-[#292929] p-6 space-y-4">
       <div className="h-5 w-48 rounded bg-[#1E2530]" />
       <div className="h-44 w-full rounded-lg bg-[#0E1116]" />
       <div className="h-10 w-36 rounded-lg bg-[#1E2530]" />
@@ -30,9 +30,9 @@ function WorkspaceSkeleton() {
 
 function BelowFoldSkeleton() {
   return (
-    <div className="pt-8 border-t border-white/[0.08] space-y-4">
+    <div className="pt-8 border-t border-[#292929] space-y-4">
       <div className="h-4 w-56 rounded bg-[#1E2530]" />
-      <div className="h-24 w-full rounded-xl bg-[#14181F]" />
+      <div className="h-24 w-full rounded-xl bg-[#141414]" />
     </div>
   );
 }
@@ -50,9 +50,9 @@ export function ToolWorkspace({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-3.5 pb-5 border-b border-white/[0.08]">
+      <div className="flex flex-col gap-3.5 pb-5 border-b border-[#292929]">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#8A94A6] truncate">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#A3A3A3] truncate">
             <a
               href="/"
               onClick={(e) => {
@@ -61,7 +61,7 @@ export function ToolWorkspace({
                   onBackToHub();
                 }
               }}
-              className="hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#FF0033] transition-colors whitespace-nowrap shrink-0"
             >
               {BRAND_INFO.platformName}
             </a>
@@ -74,12 +74,12 @@ export function ToolWorkspace({
                   onSelectCategory(tool.category);
                 }
               }}
-              className="hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#FF0033] transition-colors whitespace-nowrap shrink-0"
             >
               {tool.category}
             </a>
             <span aria-hidden="true">/</span>
-            <span className="text-[#CBD5E1] truncate">{tool.name}</span>
+            <span className="text-[#F5F5F5] truncate">{tool.name}</span>
           </nav>
 
           <a
@@ -90,7 +90,7 @@ export function ToolWorkspace({
                 onBackToHub();
               }
             }}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A3A3A3] hover:text-[#FF0033] transition-colors whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All tools
@@ -98,19 +98,19 @@ export function ToolWorkspace({
         </div>
 
         <div className="flex items-start gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#14181F] border border-white/[0.09] text-[#38BDF8]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#141414] border border-white/[0.09] text-[#FF0033]">
             <ToolIcon icon={tool.icon} className="h-5 w-5" />
           </div>
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <h1 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+              <h1 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#F5F5F5]">
                 {tool.name}
               </h1>
-              <span className="text-xs text-[#7B8598]">
+              <span className="text-xs text-[#A3A3A3]">
                 {tool.category} · {tool.subcategory} · {PROCESSING_MODE_LABELS[tool.processingMode]}
               </span>
             </div>
-            <p className="text-sm text-[#94A3B8] max-w-2xl leading-relaxed">
+            <p className="text-sm text-[#A3A3A3] max-w-2xl leading-relaxed">
               {usageNote}
             </p>
           </div>

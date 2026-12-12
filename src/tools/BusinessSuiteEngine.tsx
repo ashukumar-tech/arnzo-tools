@@ -70,13 +70,13 @@ export default function BusinessSuiteEngine({ tool }: ToolEngineProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Left: Inputs Panel */}
-      <div className="lg:col-span-5 rounded-xl bg-[#14181F] border border-white/[0.08] p-5 sm:p-6 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
-          <h2 className="text-xs font-semibold text-[#CBD5E1]">Scenario inputs</h2>
+      <div className="lg:col-span-5 rounded-xl bg-[#141414] border border-[#292929] p-5 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#292929]">
+          <h2 className="text-xs font-semibold text-[#F5F5F5]">Scenario inputs</h2>
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 text-xs text-[#8A94A6] hover:text-[#F8FAFC] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors"
           >
             <RotateCcw className="h-3 w-3" />
             <span>Reset</span>
@@ -88,7 +88,7 @@ export default function BusinessSuiteEngine({ tool }: ToolEngineProps) {
             const inputId = `biz-${tool.id}-${field.key}`;
             return (
               <div key={field.key} className="space-y-1.5">
-                <label htmlFor={inputId} className="block text-xs font-medium text-[#94A3B8]">
+                <label htmlFor={inputId} className="block text-xs font-medium text-[#A3A3A3]">
                   {field.label}
                 </label>
 
@@ -99,7 +99,7 @@ export default function BusinessSuiteEngine({ tool }: ToolEngineProps) {
                     onChange={(e) =>
                       setInputs((prev) => ({ ...prev, [field.key]: e.target.value }))
                     }
-                    className="w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3.5 py-2.5 text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+                    className="w-full rounded-lg bg-[#0E1116] border border-[#292929] px-3.5 py-2.5 text-sm text-[#F5F5F5] focus:border-[#FF0033] focus:outline-none"
                   >
                     {field.options.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -116,7 +116,7 @@ export default function BusinessSuiteEngine({ tool }: ToolEngineProps) {
                       setInputs((prev) => ({ ...prev, [field.key]: e.target.value }))
                     }
                     placeholder={field.placeholder}
-                    className="w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#38BDF8] focus:outline-none"
+                    className="w-full rounded-lg bg-[#0E1116] border border-[#292929] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#64748B] focus:border-[#FF0033] focus:outline-none"
                   />
                 ) : (
                   <input
@@ -128,7 +128,7 @@ export default function BusinessSuiteEngine({ tool }: ToolEngineProps) {
                     onChange={(e) =>
                       setInputs((prev) => ({ ...prev, [field.key]: e.target.value }))
                     }
-                    className="w-full rounded-lg bg-[#0E1116] border border-white/[0.1] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none"
+                    className="w-full rounded-lg bg-[#0E1116] border border-[#292929] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#F5F5F5] focus:border-[#FF0033] focus:outline-none"
                   />
                 )}
               </div>
@@ -139,13 +139,13 @@ export default function BusinessSuiteEngine({ tool }: ToolEngineProps) {
 
       {/* Right: Results & Warnings Panel */}
       <div className="lg:col-span-7 space-y-4">
-        <div className="rounded-xl bg-[#14181F] border border-white/[0.08] overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-white/[0.06] flex items-center justify-between gap-3">
-            <span className="text-xs font-semibold text-[#CBD5E1]">Calculated breakdown</span>
+        <div className="rounded-xl bg-[#141414] border border-[#292929] overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-[#292929] flex items-center justify-between gap-3">
+            <span className="text-xs font-semibold text-[#F5F5F5]">Calculated breakdown</span>
             <button
               type="button"
               onClick={handleDownloadSummary}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#0E1116] px-2.5 py-1 text-xs text-[#CBD5E1] hover:border-[#38BDF8]/40 hover:text-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#292929] bg-[#0E1116] px-2.5 py-1 text-xs text-[#F5F5F5] hover:border-[#FF0033]/40 hover:text-white transition-colors whitespace-nowrap"
             >
               <Download className="h-3 w-3" />
               <span>Export TXT</span>
@@ -173,14 +173,14 @@ export default function BusinessSuiteEngine({ tool }: ToolEngineProps) {
                     ? 'text-emerald-400'
                     : row.tone === 'warning'
                     ? 'text-amber-300'
-                    : 'text-[#38BDF8]'
+                    : 'text-[#FF0033]'
                   : row.tone === 'danger'
                   ? 'text-rose-400'
                   : row.tone === 'positive'
                   ? 'text-emerald-400'
                   : row.tone === 'warning'
                   ? 'text-amber-300'
-                  : 'text-[#F8FAFC]';
+                  : 'text-[#F5F5F5]';
 
                 return (
                   <div
@@ -189,7 +189,7 @@ export default function BusinessSuiteEngine({ tool }: ToolEngineProps) {
                       row.highlight ? 'bg-[#171C24]' : ''
                     }`}
                   >
-                    <span className="text-xs sm:text-sm text-[#94A3B8]">{row.label}</span>
+                    <span className="text-xs sm:text-sm text-[#A3A3A3]">{row.label}</span>
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
                         className={`font-mono tabular-nums text-sm sm:text-base font-semibold truncate ${valueColor}`}
@@ -214,22 +214,22 @@ export default function BusinessSuiteEngine({ tool }: ToolEngineProps) {
               })}
             </div>
           ) : (
-            <div className="px-5 py-8 text-center text-xs text-[#8A94A6]">
+            <div className="px-5 py-8 text-center text-xs text-[#A3A3A3]">
               Adjust inputs to satisfy calculation constraints above.
             </div>
           )}
         </div>
 
         {result.codeOutput && (
-          <div className="rounded-xl bg-[#14181F] border border-white/[0.08] overflow-hidden">
-            <div className="px-5 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
-              <span className="text-xs font-semibold text-[#CBD5E1]">
+          <div className="rounded-xl bg-[#141414] border border-[#292929] overflow-hidden">
+            <div className="px-5 py-3 border-b border-[#292929] flex items-center justify-between gap-3">
+              <span className="text-xs font-semibold text-[#F5F5F5]">
                 {result.codeLabel ?? 'Generated output'}
               </span>
               <button
                 type="button"
                 onClick={() => handleCopy('code-output', result.codeOutput ?? '')}
-                className="inline-flex items-center gap-1.5 text-xs text-[#38BDF8] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs text-[#FF0033] hover:underline"
               >
                 {copiedKey === 'code-output' ? (
                   <>
@@ -244,7 +244,7 @@ export default function BusinessSuiteEngine({ tool }: ToolEngineProps) {
                 )}
               </button>
             </div>
-            <pre className="p-4 overflow-x-auto font-mono text-xs text-[#CBD5E1] leading-relaxed">
+            <pre className="p-4 overflow-x-auto font-mono text-xs text-[#F5F5F5] leading-relaxed">
               <code>{result.codeOutput}</code>
             </pre>
           </div>
