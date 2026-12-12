@@ -26,7 +26,8 @@
     "express": "^4.21.2",
     "dotenv": "^17.2.3",
     "motion": "^12.23.24",
-    "@mintplex-labs/piper-tts-web": "^1.0.5"
+    "@mintplex-labs/piper-tts-web": "^1.0.5",
+    "onnxruntime-web": "^1.31.1"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
