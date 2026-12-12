@@ -10,11 +10,11 @@ type PiperModule = {
 };
 
 const VOICES = [
-  { id: 'hi_IN-pratham-medium', label: 'Hindi · Pratham (Male)', size: '~65 MB' },
-  { id: 'hi_IN-priyamvada-medium', label: 'Hindi · Priyamvada (Female)', size: '~65 MB' },
-  { id: 'hi_IN-rohan-medium', label: 'Hindi · Rohan (Male)', size: '~65 MB' },
-  { id: 'en_US-hfc_female-medium', label: 'English · HFC (Female)', size: '~65 MB' },
-  { id: 'en_US-lessac-medium', label: 'English · Lessac (Female)', size: '~65 MB' },
+  { id: 'hi_IN-pratham-medium', label: 'Hindi · Pratham (Male)', size: 'size varies' },
+  { id: 'hi_IN-priyamvada-medium', label: 'Hindi · Priyamvada (Female)', size: 'size varies' },
+  { id: 'hi_IN-rohan-medium', label: 'Hindi · Rohan (Male)', size: 'size varies' },
+  { id: 'en_US-hfc_female-medium', label: 'English · HFC (Female)', size: 'size varies' },
+  { id: 'en_US-lessac-medium', label: 'English · Lessac (Female)', size: 'size varies' },
 ];
 
 const MODEL_PATHS: Record<string, string> = {
@@ -81,7 +81,7 @@ export default function LocalTtsEngine({ tool }: ToolEngineProps) {
       const piper = await import('@mintplex-labs/piper-tts-web') as unknown as PiperModule;
       configureOfficialVoiceModels(piper);
       await piper.download(voiceId, (update) => {
-        if (update.total > 0) {
+        if (update.total && update.total > 0 && update.loaded !== undefined) {
           const percent = Math.min(100, Math.round(update.loaded / update.total * 100));
           setProgress(percent);
           setStatus(`Downloading voice model… ${percent}%`);
