@@ -381,7 +381,7 @@ export default function App() {
       : 'hub';
 
   return (
-    <div className="min-h-screen bg-[#0B0D10] text-[#E6E9EF] flex">
+    <div className="min-h-screen bg-[#090B0E] text-[#E6E9EF] flex">
       <Sidebar
         categories={TOOL_CATEGORIES}
         categoryCounts={categoryCounts}
@@ -414,7 +414,7 @@ export default function App() {
           onTriggerSearch={handleTriggerSearch}
         />
 
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-8 w-full max-w-[1200px]">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full max-w-[1440px]">
           {activeEditorialPage !== 'hub' ? (
             <Suspense
               fallback={
