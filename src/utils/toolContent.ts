@@ -248,7 +248,57 @@ function getEngineRuntimeInfo(engine: ToolEngineId): EngineRuntimeMeta {
         tech: (name, sub, desc) =>
           `${name} is part of ARNZO's Business & Operations utility suite covering ${sub}. ${desc} Formulas run synchronously in browser JavaScript with explicit division-by-zero guards, domain boundary warnings (such as inverted LTV/CAC ratios, excessive discount erosion, or negative cash runway), and aligned tabular numerals.`,
       };
+    case 'video-suite':
+      return {
+        runtime: 'Native HTMLVideoElement media metadata, browser video decoding, and HTML Canvas frame capture',
+        privacy: 'Selected video files are opened through local browser object URLs and are never uploaded.',
+        limitations: [
+          'Supported containers and codecs depend on the browser media decoder.',
+          'Frame rate, codec profile, bitrate, and color metadata are not consistently exposed by browser APIs.',
+          'Large videos and frame extraction can consume substantial device memory.',
+        ],
+        steps: (name) => [
+          `Select a local video file in ${name}; it remains on your device.`,
+          `Review the metadata or enter the timestamp and seek to the frame you want to inspect.`,
+          `For dimension calculations, enter a width or height and choose a target aspect ratio.`,
+          `Preview the result and export a captured frame when that option is available.`,
+        ],
+        tech: (name, sub, desc) =>
+          `${name} is part of ARNZO's browser-local ${sub} suite. ${desc} Video inspection uses the native HTMLVideoElement metadata interface, while frame capture draws the decoded frame to an HTML Canvas and exports a PNG Blob. No server-side transcoding is performed.`,
+      };
+    case 'audio-suite':
+      return {
+        runtime: 'Web Audio API AudioContext decoding, PCM sample analysis, and HTML Canvas waveform rendering',
+        privacy: 'Selected audio files are decoded in local browser memory and are never uploaded.',
+        limitations: [
+          'Supported audio containers and codecs depend on the browser audio decoder.',
+          'Decoding a complete audio file can use substantial memory, especially for long or high-resolution recordings.',
+          'Peak and RMS analysis does not provide true-peak or standards-based integrated LUFS loudness measurements.',
+        ],
+        steps: (name) => [
+          `Select a local audio file in ${name}; it remains on your device.`,
+          `Wait for the browser to decode the audio and inspect the available metadata or analysis.`,
+          `Review the waveform or measured peak and RMS values, depending on the selected tool.`,
+          `Export the waveform as a PNG when the visualizer provides an export option.`,
+        ],
+        tech: (name, sub, desc) =>
+          `${name} is part of ARNZO's browser-local ${sub} suite. ${desc} Audio is decoded through the Web Audio API into PCM buffers. The analysis tools scan sample amplitudes for peak and RMS estimates, while the waveform visualizer draws a downsampled amplitude overview on HTML Canvas for PNG export. This is not a LUFS loudness meter or an audio transcoder.`,
+      };
   }
+
+  return {
+    runtime: 'Native browser APIs and deterministic client-side processing',
+    privacy: 'Inputs are processed locally in browser memory and are not uploaded.',
+    limitations: ['Feature support and resource limits depend on the browser and device.'],
+    steps: (name) => [
+      `Open ${name} and provide the input requested by the workspace.`,
+      'Review the available settings and processing options.',
+      'Inspect the result and verify it against your intended use.',
+      'Copy or download the output when an export option is available.',
+    ],
+    tech: (name, sub, desc) =>
+      `${name} is a browser-based ${sub} utility. ${desc} Processing runs in the current browser session using native APIs; available features depend on browser support.`,
+  };
 }
 
 function buildKeywords(name: string, category: string, sub: string, tags: string[]): string[] {
