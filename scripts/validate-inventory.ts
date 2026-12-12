@@ -140,9 +140,9 @@ function validateInventory() {
     '',
     '## Audit Findings & Gap Resolution',
     '',
-    '1. **All 2,016 Utilities Implemented & Published**: Expanded from 976 base utilities + 40 Batch-1 tools + 1,000 previously planned multi-sector tools (200 core sector formulas + 800 Template Generator / Audit Checklist / Sensitivity Matrix / Threshold Validator engines).',
-    '2. **Duplicate Functionality Check**: Confirmed 0 shared `engine:presetKey` bindings across all 2,016 published tools. Bidirectional unit converters (`cm-to-in` vs `in-to-cm`) remain distinct search-intent URLs.',
-    '3. **Lifecycle Governance**: `PLANNED_TOOLS` is now empty (`0` pending records); every tool in `MASTER_INVENTORY` renders with live client-side inputs, validation warnings, and unique FAQ/Schema metadata.',
+    `1. **Published vs. planned scope**: ${PUBLISHED_TOOLS.length.toLocaleString()} tools are present in the public registry; ${PLANNED_TOOLS.length.toLocaleString()} records remain roadmap-only and are not counted as published tools.`,
+    `2. **Duplicate functionality check**: ${duplicateEnginePresets.length} duplicate engine:presetKey bindings were detected among published tools.`,
+    `3. **Lifecycle governance**: Planned roadmap records are excluded from public routing, search, and sitemap generation; only READY/PUBLISHED records are exposed.`,
     '',
   ].join('\n');
 
