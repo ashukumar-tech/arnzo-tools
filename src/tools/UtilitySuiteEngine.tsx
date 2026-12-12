@@ -54,6 +54,81 @@ function makeDiff(left: string, right: string): { left: DiffLine[]; right: DiffL
   return { left: l, right: r };
 }
 
+
+function ExamPhotoCompressor() {
+  const [file, setFile] = useState<File | null>(null);
+  const [width, setWidth] = useState(200);
+  const [height, setHeight] = useState(230);
+  const [maxKb, setMaxKb] = useState(50);
+  const [fit, setFit] = useState<'cover' | 'contain'>('cover');
+  const [result, setResult] = useState<{ url: string; size: number; width: number; height: number } | null>(null);
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const exportImage = async () => {
+    if (!file) { setMessage('Choose a photo or signature first.'); return; }
+    setBusy(true); setMessage('Processing locally…');
+    try {
+      const src = URL.createObjectURL(file);
+      try {
+        const img = new Image(); img.src = src;
+        await new Promise<void>((resolve, reject) => { img.onload = () => resolve(); img.onerror = () => reject(new Error('Image could not be opened.')); });
+        const w = Math.max(1, Math.min(5000, Math.round(width)));
+        const h = Math.max(1, Math.min(5000, Math.round(height)));
+        const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas is not available.');
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+        const scale = fit === 'cover' ? Math.max(w / img.naturalWidth, h / img.naturalHeight) : Math.min(w / img.naturalWidth, h / img.naturalHeight);
+        const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        const target = Math.max(1, maxKb) * 1024;
+        let best: Blob | null = null;
+        for (let pass = 0; pass < 16; pass++) {
+          const quality = Math.max(0.12, 0.92 - pass * 0.055);
+          const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(v => v ? resolve(v) : reject(new Error('JPEG export failed.')), 'image/jpeg', quality));
+          if (!best || blob.size < best.size) best = blob;
+          if (blob.size <= target) { best = blob; break; }
+          if (pass === 7 || pass === 11) {
+            const factor = pass === 7 ? 0.85 : 0.75;
+            const nw = Math.max(1, Math.round(canvas.width * factor)), nh = Math.max(1, Math.round(canvas.height * factor));
+            const smaller = document.createElement('canvas'); smaller.width = nw; smaller.height = nh;
+            const sctx = smaller.getContext('2d'); if (!sctx) break;
+            sctx.fillStyle = '#FFFFFF'; sctx.fillRect(0, 0, nw, nh);
+            sctx.imageSmoothingEnabled = true; sctx.imageSmoothingQuality = 'high';
+            sctx.drawImage(canvas, 0, 0, nw, nh); canvas.width = nw; canvas.height = nh; ctx.drawImage(smaller, 0, 0);
+          }
+        }
+        if (!best) throw new Error('Could not encode image.');
+        if (result?.url) URL.revokeObjectURL(result.url);
+        const url = URL.createObjectURL(best);
+        setResult({ url, size: best.size, width: canvas.width, height: canvas.height });
+        setMessage(best.size <= target ? 'Target file-size limit achieved.' : 'Could not reach the requested KB limit without more aggressive resizing. Current result is shown; reduce dimensions or raise the limit.');
+      } finally { URL.revokeObjectURL(src); }
+    } catch (e) { setMessage(e instanceof Error ? e.message : 'Image processing failed.'); }
+    finally { setBusy(false); }
+  };
+
+  return <div className={panel}>
+    <div><h2 className="text-sm font-semibold text-white">Exam photo & signature compressor</h2><p className="text-xs text-[#8A94A6] mt-1">Set the exact dimensions and file-size ceiling from the current recruitment notification. Output is JPEG.</p></div>
+    <div><label className={label}>Photo / signature / thumb image</label><input className={field} type="file" accept="image/*" onChange={e => { setFile(e.target.files?.[0] ?? null); setResult(old => { if(old?.url) URL.revokeObjectURL(old.url); return null; }); }} /></div>
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div><label className={label}>Width (px)</label><input className={field} type="number" min="1" max="5000" value={width} onChange={e=>setWidth(Number(e.target.value)||1)} /></div>
+      <div><label className={label}>Height (px)</label><input className={field} type="number" min="1" max="5000" value={height} onChange={e=>setHeight(Number(e.target.value)||1)} /></div>
+      <div><label className={label}>Max size (KB)</label><input className={field} type="number" min="1" max="5000" value={maxKb} onChange={e=>setMaxKb(Number(e.target.value)||1)} /></div>
+      <div><label className={label}>Fit mode</label><select className={field} value={fit} onChange={e=>setFit(e.target.value as 'cover'|'contain')}><option value="cover">Crop to fill</option><option value="contain">Fit entire image</option></select></div>
+    </div>
+    <div className="flex flex-wrap gap-2 text-xs">
+      {[['Photo 200×230 · 50 KB',200,230,50],['Photo 100×120 · 20 KB',100,120,20],['Signature 140×60 · 20 KB',140,60,20],['Thumb 240×240 · 50 KB',240,240,50]].map(([name,w,h,kb])=><button key={String(name)} className={secondary} onClick={()=>{setWidth(Number(w));setHeight(Number(h));setMaxKb(Number(kb));}}>{name}</button>)}
+    </div>
+    <button className={action} disabled={!file || busy} onClick={exportImage}>{busy ? 'Processing…' : 'Resize & compress'}</button>
+    {message && <p role="status" className="text-xs text-[#CBD5E1]">{message}</p>}
+    {result && <div className="space-y-2 rounded-lg border border-white/10 p-3"><img src={result.url} alt="Processed exam photo preview" className="max-h-48 mx-auto object-contain" /><p className="text-xs text-[#CBD5E1]">Output: {result.width}×{result.height}px · {(result.size/1024).toFixed(1)} KB</p><a className={action+' inline-block'} href={result.url} download={(file?.name.replace(/\.[^.]+$/,'')||'exam-image')+'-ready.jpg'}>Download JPEG</a></div>}
+    <p className="text-[11px] text-[#7B8598]">Presets are examples, not official universal requirements. Always check the latest exam notice for photo size, signature dimensions, format, DPI, and background rules.</p>
+  </div>;
+}
+
 export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
   const key = tool.presetKey ?? tool.id;
   const [files, setFiles] = useState<File[]>([]);
@@ -142,6 +217,10 @@ export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
     try { await navigator.clipboard.writeText(value); setNotice('Copied to clipboard.'); }
     catch { setNotice('Clipboard access is unavailable. Select and copy the output manually.'); }
   };
+
+  if (key === 'exam-photo-signature-compressor') return (
+    <ExamPhotoCompressor />
+  );
 
   if (key === 'batch-aspect-ratio-resizer') return (
     <div className={panel}>
