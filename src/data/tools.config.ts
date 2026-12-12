@@ -30,6 +30,7 @@ export const ENGINE_COMPONENTS: Record<ToolEngineId, LazyEngineComponent> = {
   'utility-suite': lazy(() => import('@/src/tools/UtilitySuiteEngine')),
   'video-suite': lazy(() => import('@/src/tools/VideoSuiteEngine')),
   'audio-suite': lazy(() => import('@/src/tools/AudioSuiteEngine')),
+  'tts-suite': lazy(() => import('@/src/tools/LocalTtsEngine')),
 };
 
 const ALL_DECLARED_TOOLS: ToolDefinition[] = [
