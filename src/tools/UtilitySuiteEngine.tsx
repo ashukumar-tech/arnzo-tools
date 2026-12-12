@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ToolEngineProps } from '@/src/types/tool';
 
 type DiffLine = { kind: 'same' | 'added' | 'removed'; text: string };
