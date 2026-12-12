@@ -130,7 +130,6 @@ export function HubView({
             ))}
           </div>
         )}
-      </section>
 
       {showOverviewSections && (
         <>
