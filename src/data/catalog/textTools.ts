@@ -59,24 +59,6 @@ const TEXT_ITEMS: Array<[string, string, string, string, boolean?]> = [
   ['wrap-text-80', 'Word Wrap Text at 80 Columns', 'Line Utilities', 'Wrap long prose lines cleanly at 80-character boundaries.'],
 ];
 
-export const TEXT_TOOLS: ToolDefinition[] = [
-  ...TEXT_UTILITY_TOOLS,
-  ...TEXT_ITEMS.map(([id, name, sub, desc, pop]) =>
-  buildTool({
-    id,
-    name,
-    category: 'Text & Writing',
-    subcategory: sub,
-    shortDescription: desc,
-    popular: Boolean(pop),
-    tags: [sub.toLowerCase(), 'text', 'string', id],
-    icon: 'type',
-    engine: 'text-case',
-    presetKey: id,
-  }),
-];
-
-
 // Dedicated writing and developer utilities
 export const TEXT_UTILITY_TOOLS: ToolDefinition[] = [
   buildTool({
@@ -140,3 +122,22 @@ export const TEXT_UTILITY_TOOLS: ToolDefinition[] = [
     ],
   }),
 ];
+
+export const TEXT_TOOLS: ToolDefinition[] = [
+  ...TEXT_UTILITY_TOOLS,
+  ...TEXT_ITEMS.map(([id, name, sub, desc, pop]) =>
+  buildTool({
+    id,
+    name,
+    category: 'Text & Writing',
+    subcategory: sub,
+    shortDescription: desc,
+    popular: Boolean(pop),
+    tags: [sub.toLowerCase(), 'text', 'string', id],
+    icon: 'type',
+    engine: 'text-case',
+    presetKey: id,
+  }),
+];
+
+
