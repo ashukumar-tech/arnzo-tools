@@ -349,6 +349,77 @@ function BrowserAudioRecorder() {
   </div>;
 }
 
+
+function ImageQuickUtility({ mode }: { mode: 'dimensions'|'picker'|'watermark'|'border' }) {
+ const [file,setFile]=useState<File|null>(null);
+ const [url,setUrl]=useState('');
+ const [dims,setDims]=useState<{w:number;h:number;ratio:string}|null>(null);
+ const [sample,setSample]=useState<{hex:string;rgb:string}|null>(null);
+ const [text,setText]=useState('ARNZO');
+ const [size,setSize]=useState(36);
+ const [opacity,setOpacity]=useState(0.45);
+ const [thickness,setThickness]=useState(32);
+ const [color,setColor]=useState('#FFFFFF');
+ const [format,setFormat]=useState<'image/png'|'image/jpeg'>('image/png');
+ const [message,setMessage]=useState('');
+ const [busy,setBusy]=useState(false);
+ const imgRef=useMemo(()=>({current:null as HTMLImageElement|null}),[]);
+ const load=async(f:File|null)=>{
+   setFile(f);setSample(null);setDims(null);setMessage('');
+   if(url)URL.revokeObjectURL(url);
+   if(!f){setUrl('');return;}
+   const next=URL.createObjectURL(f);setUrl(next);
+   const img=new Image();img.src=next;
+   try{await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error('Image could not be decoded.'));});
+     imgRef.current=img;setDims({w:img.naturalWidth,h:img.naturalHeight,ratio:(img.naturalWidth/img.naturalHeight).toFixed(3)+':1'});
+   }catch(e){setMessage(e instanceof Error?e.message:'Could not load image.');}
+ };
+ const exportImage=async()=>{
+  if(!file||!imgRef.current)return;
+  setBusy(true);
+  try{
+   const img=imgRef.current;const pad=mode==='border'?thickness:0;
+   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth+pad*2;canvas.height=img.naturalHeight+pad*2;
+   const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas unavailable.');
+   if(mode==='border'){ctx.fillStyle=color;ctx.fillRect(0,0,canvas.width,canvas.height);}
+   ctx.drawImage(img,pad,pad);
+   if(mode==='watermark'){
+    ctx.save();ctx.globalAlpha=opacity;ctx.fillStyle=color;ctx.font='700 '+size+'px Arial, sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';
+    ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=4;ctx.fillText(text||' ',canvas.width-24,canvas.height-20);ctx.restore();
+   }
+   const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Export failed.')),format,0.92));
+   saveBlob(blob,file.name.replace(/\.[^.]+$/,'')+(mode==='watermark'?'-watermarked':'-bordered')+(format==='image/png'?'.png':'.jpg'));
+   setMessage('Export complete. Your original file was not changed.');
+  }catch(e){setMessage(e instanceof Error?e.message:'Could not export image.');}
+  finally{setBusy(false);}
+ };
+ const pick=(e:React.MouseEvent<HTMLImageElement>)=>{
+  const img=imgRef.current;if(!img)return;
+  const rect=e.currentTarget.getBoundingClientRect();const x=Math.max(0,Math.min(img.naturalWidth-1,Math.floor((e.clientX-rect.left)/rect.width*img.naturalWidth)));
+  const y=Math.max(0,Math.min(img.naturalHeight-1,Math.floor((e.clientY-rect.top)/rect.height*img.naturalHeight)));
+  const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+  const ctx=c.getContext('2d',{willReadFrequently:true});if(!ctx)return;ctx.drawImage(img,0,0);
+  const d=ctx.getImageData(x,y,1,1).data;const hex='#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join('');
+  setSample({hex,rgb:'rgb('+d[0]+', '+d[1]+', '+d[2]+')'});
+ };
+ const title=mode==='dimensions'?'Image dimensions inspector':mode==='picker'?'Image color picker':mode==='watermark'?'Text watermark editor':'Image border maker';
+ return <div className={panel}>
+  <div><h2 className="text-sm font-semibold text-white">{title}</h2><p className="text-xs text-[#8A94A6] mt-1">All image work happens locally in this browser.</p></div>
+  <div><label className={label}>Choose image</label><input className={field} type="file" accept="image/*" onChange={e=>void load(e.target.files?.[0]??null)}/></div>
+  {url&&<img src={url} alt="Selected image preview" onClick={mode==='picker'?pick:undefined} className={'max-h-72 max-w-full mx-auto rounded-lg object-contain '+(mode==='picker'?'cursor-crosshair':'')}/>}
+  {mode==='dimensions'&&dims&&<div className="grid grid-cols-2 gap-3 text-xs">{[['Width',dims.w+' px'],['Height',dims.h+' px'],['Aspect ratio',dims.ratio],['File size',(file!.size/1024).toFixed(1)+' KB'],['MIME type',file!.type||'Unknown'],['Last modified',new Date(file!.lastModified).toLocaleDateString()]].map(([k,v])=><div key={k} className="rounded-lg bg-[#0E1116] p-3"><p className="text-[#94A3B8]">{k}</p><p className="mt-1 break-all text-white">{v}</p></div>)}</div>}
+  {mode==='picker'&&<>{sample&&<div className="flex items-center gap-3 rounded-lg bg-[#0E1116] p-3"><span className="h-10 w-10 rounded" style={{background:sample.hex}}/><div className="text-xs text-white"><p>{sample.hex}</p><p className="text-[#94A3B8]">{sample.rgb}</p></div><button className={secondary} onClick={()=>void navigator.clipboard.writeText(sample.hex)}>Copy HEX</button></div>}<p className="text-[11px] text-[#7B8598]">Click a point on the image to sample its pixel color.</p></>}
+  {(mode==='watermark'||mode==='border')&&<div className="grid grid-cols-2 gap-3">
+   {mode==='watermark'?<><div className="col-span-2"><label className={label}>Watermark text</label><input className={field} value={text} onChange={e=>setText(e.target.value)} maxLength={80}/></div><div><label className={label}>Font size · {size}px</label><input className={field} type="range" min="12" max="120" value={size} onChange={e=>setSize(Number(e.target.value))}/></div><div><label className={label}>Opacity · {Math.round(opacity*100)}%</label><input className={field} type="range" min="0.1" max="1" step="0.05" value={opacity} onChange={e=>setOpacity(Number(e.target.value))}/></div></>:<div><label className={label}>Border thickness · {thickness}px</label><input className={field} type="number" min="1" max="500" value={thickness} onChange={e=>setThickness(Math.max(1,Math.min(500,Number(e.target.value)||1)))}/></div>}
+   <div><label className={label}>Color</label><input className="h-10 w-full" type="color" value={color} onChange={e=>setColor(e.target.value)}/></div>
+   <div><label className={label}>Output format</label><select className={field} value={format} onChange={e=>setFormat(e.target.value as 'image/png'|'image/jpeg')}><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option></select></div>
+  </div>}
+  {(mode==='watermark'||mode==='border')&&<button className={action} disabled={!file||busy} onClick={()=>void exportImage()}>{busy?'Exporting…':'Export image'}</button>}
+  {message&&<p role="status" className="text-xs text-[#CBD5E1]">{message}</p>}
+  <p className="text-[11px] text-[#7B8598]">The original image is never overwritten. Browser memory limits may affect very large images.</p>
+ </div>;
+}
+
 export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
   const key = tool.presetKey ?? tool.id;
   const [files, setFiles] = useState<File[]>([]);
@@ -440,6 +511,10 @@ export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
 
   if (key === 'sound-countdown-timer') return <SoundCountdownTimer />;
   if (key === 'browser-audio-recorder') return <BrowserAudioRecorder />;
+  if (key === 'image-dimensions-inspector') return <ImageQuickUtility mode="dimensions" />;
+  if (key === 'image-color-picker') return <ImageQuickUtility mode="picker" />;
+  if (key === 'image-watermark-tool') return <ImageQuickUtility mode="watermark" />;
+  if (key === 'image-border-maker') return <ImageQuickUtility mode="border" />;
   if (key === 'image-exif-metadata-viewer') return <ImageMetadataTools remover={false} />;
   if (key === 'image-exif-metadata-remover') return <ImageMetadataTools remover={true} />;
 
