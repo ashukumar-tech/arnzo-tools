@@ -94,6 +94,24 @@ function getEngineRuntimeInfo(engine: ToolEngineId): EngineRuntimeMeta {
         tech: (name, sub, desc) =>
           `${name} powers client-side ${sub} without external libraries. ${desc} The Canvas renderer computes exact source crop rectangles for 1:1, 16:9, 4:3, and 9:16 ratios, applies centered rotation and mirror scaling matrices, and evaluates hardware-accelerated ctx.filter strings before baking pixels into a clean downloadable Blob.`,
       };
+    case 'tts-suite':
+      return {
+        runtime: 'Piper neural text-to-speech with ONNX Runtime Web and WebAssembly in the browser',
+        privacy: 'Text is synthesized in the local browser runtime and is not uploaded to an ARNZO server. Voice model assets are downloaded on demand from the configured model host.',
+        limitations: [
+          'The selected voice model must be downloaded before first use and can require tens of megabytes of storage.',
+          'Synthesis speed and practical text length depend on device CPU, available memory, and browser capabilities.',
+          'Offline operation depends on the runtime assets and voice model remaining available in browser storage.',
+        ],
+        steps: (name) => [
+          `Enter or paste up to 2,500 characters into the ${name} text editor.`,
+          'Choose a Hindi or English Piper voice from the voice selector.',
+          'Generate speech; the first run downloads and caches the selected voice model.',
+          'Play the generated audio or download the WAV file.',
+        ],
+        tech: (name, sub, desc) =>
+          `${name} is part of ARNZO's ${sub} suite. ${desc} Piper neural synthesis runs client-side through ONNX Runtime Web and WebAssembly. Voice model files are fetched on demand and cached by the browser package; generated speech is returned as a WAV Blob for local playback and download.`,
+      };
     case 'json-formatter':
       return {
         runtime: 'Native ECMAScript JSON.parse / JSON.stringify AST validation',
