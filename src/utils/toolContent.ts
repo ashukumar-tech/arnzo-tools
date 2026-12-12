@@ -179,6 +179,24 @@ function getEngineRuntimeInfo(engine: ToolEngineId): EngineRuntimeMeta {
         tech: (name, sub, desc) =>
           `${name} operates inside ARNZO's ${sub} utility engine. ${desc} Binary and text codecs use UTF-8 TextEncoder/TextDecoder streams to handle international Unicode characters cleanly without legacy btoa/atob ASCII errors, while cryptographic digests leverage hardware-accelerated SubtleCrypto primitives directly inside the browser.`,
       };
+    case 'utility-suite':
+      return {
+        runtime: 'Native browser APIs, HTML Canvas pixel sampling, and deterministic local text algorithms',
+        privacy: 'Images, text, Markdown, and SEO drafts remain in local browser memory and are never uploaded.',
+        limitations: [
+          'Image output dimensions are subject to browser Canvas and available device memory limits.',
+          'SERP previews are approximations; search engines may rewrite titles and descriptions for individual queries.',
+          'Line-based text diffs do not perform syntax-aware or semantic code analysis.',
+        ],
+        steps: (name) => [
+          `Open ${name} and enter or select the local image or text content required by the workspace.`,
+          `Adjust the available format, dimensions, colors, headings, or comparison options.`,
+          `Review the generated output and verify it against your intended use.`,
+          `Copy or download the result; all processing stays in the current browser tab.`,
+        ],
+        tech: (name, sub, desc) =>
+          `${name} is an in-browser ${sub} utility. ${desc} It uses native JavaScript and browser APIs without a server processing round-trip. Inputs remain in volatile page memory, and outputs are generated locally for immediate copying or download.`,
+      };
     case 'calculator':
       return {
         runtime: 'Deterministic JavaScript / BigInt mathematical & date calculation engine',
