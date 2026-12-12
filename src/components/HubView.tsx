@@ -95,16 +95,16 @@ export function HubView({
 
   return (
     <div className="space-y-10">
-      {/* Enterprise Hero Header */}
-      <section className="relative overflow-hidden rounded-xl border border-[#292929] bg-[#090B0E] p-5 sm:p-8 space-y-5">
+      {/* Enterprise Hero Header (full-bleed, no box) */}
+      <section className="relative overflow-hidden -mx-4 sm:-mx-6 lg:-mx-8 -mt-6 sm:-mt-8 px-4 sm:px-6 lg:px-8 pt-8 pb-7 border-b border-[#292929] bg-[#090B0E] space-y-5">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-55"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-50"
           style={{ backgroundImage: "url('/hero-bg.jpg')" }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#090B0E]/92 via-[#090B0E]/75 to-[#090B0E]/50"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#090B0E]/60 via-[#090B0E]/75 to-[#090B0E]"
         />
         <div className="relative z-10 space-y-5">
         <div className="space-y-2 max-w-3xl">
