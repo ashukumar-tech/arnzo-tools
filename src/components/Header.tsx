@@ -81,6 +81,7 @@ export function Header({
               onNavigateHome();
             }
           }}
+          aria-current={activeSection === 'hub' ? 'page' : undefined}
           className={navLinkClass(activeSection === 'hub')}
         >
           Home
@@ -93,6 +94,7 @@ export function Header({
               onNavigateAllTools();
             }
           }}
+          aria-current={activeSection === 'tool' ? 'page' : undefined}
           className={navLinkClass(activeSection === 'tool')}
         >
           All Tools
@@ -105,6 +107,7 @@ export function Header({
               onNavigateCategories();
             }
           }}
+          aria-current={activeSection === 'category' ? 'page' : undefined}
           className={navLinkClass(activeSection === 'category')}
         >
           Categories
@@ -117,6 +120,7 @@ export function Header({
               onNavigatePage('about');
             }
           }}
+          aria-current={activeSection === 'about' ? 'page' : undefined}
           className={navLinkClass(activeSection === 'about')}
         >
           About

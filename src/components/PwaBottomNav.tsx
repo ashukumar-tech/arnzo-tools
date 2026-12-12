@@ -100,11 +100,11 @@ export function PwaBottomNav({
         className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#292929] bg-[#090B0E]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-5">
-          <button type="button" onClick={onNavigateHome} className={itemClass(activeSection === 'hub')}>
+          <button type="button" onClick={onNavigateHome} aria-current={activeSection === 'hub' ? 'page' : undefined} className={itemClass(activeSection === 'hub')}>
             <Home className="h-4 w-4" />
             <span>Home</span>
           </button>
-          <button type="button" onClick={onNavigateAllTools} className={itemClass(activeSection === 'tool')}>
+          <button type="button" onClick={onNavigateAllTools} aria-current={activeSection === 'tool' ? 'page' : undefined} className={itemClass(activeSection === 'tool')}>
             <Grid3X3 className="h-4 w-4" />
             <span>All Tools</span>
           </button>
@@ -112,7 +112,7 @@ export function PwaBottomNav({
             <Search className="h-4 w-4" />
             <span>Search</span>
           </button>
-          <button type="button" onClick={onNavigateCategories} className={itemClass(activeSection === 'category')}>
+          <button type="button" onClick={onNavigateCategories} aria-current={activeSection === 'category' ? 'page' : undefined} className={itemClass(activeSection === 'category')}>
             <Compass className="h-4 w-4" />
             <span>Categories</span>
           </button>
