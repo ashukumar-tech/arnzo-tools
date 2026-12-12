@@ -93,7 +93,8 @@ const CALC_ITEMS: Array<[string, string, string, string, boolean?]> = [
   ['server-uptime-sla', 'SLA Uptime & Downtime Calculator', 'Date & Everyday', 'Convert SLA percentages (99.9%, 99.99%) into allowed monthly/yearly downtime.'],
 ];
 
-export const CALCULATOR_TOOLS: ToolDefinition[] = CALC_ITEMS.map(([id, name, sub, desc, pop]) =>
+export const CALCULATOR_TOOLS: ToolDefinition[] = [
+  ...CALC_ITEMS.map(([id, name, sub, desc, pop]) =>
   buildTool({
     id,
     name,
@@ -106,4 +107,27 @@ export const CALCULATOR_TOOLS: ToolDefinition[] = CALC_ITEMS.map(([id, name, sub
     engine: 'calculator',
     presetKey: id,
   }),
-);
+  ),
+
+  buildTool({
+    id: 'sound-countdown-timer',
+    name: 'Sound Countdown Timer',
+    category: 'Calculators',
+    subcategory: 'Time & Productivity',
+    shortDescription: 'Set a countdown with an audible browser alarm, pause, resume, and reset controls. No account or server timer is required.',
+    usageNote: 'Enter hours, minutes, and seconds, start the countdown, and keep this browser tab open for the audible alarm. Browser audio may require one user interaction to unlock playback.',
+    quickAnswer: 'ARNZO Sound Countdown Timer runs a countdown in your browser and plays an audible alarm when it reaches zero. You can pause, resume, and reset the timer.',
+    geoSummary: 'The countdown is executed locally in the browser. No timer data is sent to ARNZO servers.',
+    tags: ['countdown timer', 'sound timer', 'alarm', 'stopwatch', 'productivity'],
+    icon: 'timer',
+    engine: 'utility-suite',
+    presetKey: 'sound-countdown-timer',
+    limitations: ['Keep the browser tab open; background throttling and device sleep can affect timer precision.', 'Sound playback depends on browser audio permissions and device volume.'],
+    faqs: [
+      { question: 'Does the countdown timer play a sound?', answer: 'Yes. When the countdown reaches zero, the browser generates a short audible alarm using Web Audio. Your device volume must be on.' },
+      { question: 'Can I pause and resume the timer?', answer: 'Yes. Pause preserves the remaining time, Resume continues it, and Reset returns to the configured duration.' },
+      { question: 'Does the timer work if I close the tab?', answer: 'No. Keep this page open. Browser throttling, sleep, or closing the tab can delay or stop the alarm.' },
+      { question: 'Is my timer data uploaded?', answer: 'No. The countdown and sound generation run locally in your browser.' },
+    ],
+  }),
+];
