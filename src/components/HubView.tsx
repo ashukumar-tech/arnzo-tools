@@ -228,6 +228,25 @@ export function HubView({
                 </a>
               ))}
             </div>
+          <section className="grid gap-4 xl:grid-cols-2">
+            <div className="overflow-hidden rounded-2xl border border-white/[0.12] bg-[#101014]">
+              <div className="flex items-center gap-3 border-b border-white/[0.08] px-5 py-4"><span className="text-2xl text-[#FF2348]">◇</span><h2 className="font-display text-lg font-bold text-white">Core Rules</h2></div>
+              <ul className="space-y-3 p-5 text-sm text-[#E5E5E8]">
+                <li className="flex gap-3"><span className="text-[#FF2348]">✓</span>No Login / No Signup</li>
+                <li className="flex gap-3"><span className="text-[#FF2348]">✓</span>Browser-first processing wherever supported</li>
+                <li className="flex gap-3"><span className="text-[#FF2348]">✓</span>Tool inputs stay local for client-side utilities</li>
+                <li className="flex gap-3"><span className="text-[#FF2348]">✓</span>Installable PWA experience</li>
+                <li className="flex gap-3"><span className="text-[#FF2348]">✓</span>One consistent design across devices</li>
+              </ul>
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-white/[0.12] bg-[#101014]">
+              <div className="flex items-center gap-3 border-b border-white/[0.08] px-5 py-4"><span className="text-2xl text-[#FF2348]">✉</span><h2 className="font-display text-lg font-bold text-white">Contact &amp; Business</h2></div>
+              <div className="space-y-4 p-5">
+                <p className="text-sm leading-relaxed text-[#B8B8BE]">Suggestions, feedback, tool requests, partnerships or promotions:</p>
+                <a href="mailto:contact@arnzo.com" className="flex items-center justify-between gap-3 rounded-xl border border-[#FF334F] bg-[#FF0033]/[0.08] px-4 py-3 text-sm font-semibold text-white shadow-[0_0_22px_rgba(255,0,51,0.10)] hover:bg-[#FF0033]/[0.14]"><span className="truncate">✉ contact@arnzo.com</span><span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </section>
           </section>
         </>
       )}
