@@ -122,6 +122,59 @@ export const IMAGE_UTILITY_TOOLS: ToolDefinition[] = [
 ];
 
 export const IMAGE_TOOLS: ToolDefinition[] = [
+  buildTool({
+    id: 'image-dimensions-inspector', name: 'Image Dimensions & File Inspector', category: 'Image', subcategory: 'Image Analysis',
+    shortDescription: 'Inspect an image's natural pixel dimensions, aspect ratio, file size, and browser-decoded format locally.', usageNote: 'Select an image to read its dimensions, aspect ratio, file size, and MIME type. No upload is performed.', quickAnswer: 'The inspector reads browser image dimensions and file metadata locally. It does not alter the source file.',
+    geoSummary: 'ARNZO Image Dimensions & File Inspector runs in the browser using local image processing. Files are not uploaded to ARNZO servers.',
+    tags: ['image dimensions checker', 'image utility', 'browser tool', 'client-side'], icon: 'type', engine: 'utility-suite', presetKey: 'image-dimensions-inspector',
+    limitations: ['Large images may require substantial browser memory.', 'Exported image files are newly encoded; original files are left unchanged.'],
+    faqs: [
+      { question: 'Are images uploaded to ARNZO?', answer: 'No. Image decoding and processing run locally in your browser.' },
+      { question: 'Does the tool change my original image?', answer: 'No. It creates a separate result or reads image properties without modifying the source file.' },
+      { question: 'Which image formats are supported?', answer: 'The tool accepts formats that your current browser can decode through its image element and Canvas APIs.' },
+      { question: 'Can very large images fail?', answer: 'Yes. Browser memory and Canvas dimension limits vary by device. Try a smaller source image if processing fails.' },
+    ],
+  }),
+  buildTool({
+    id: 'image-color-picker', name: 'Image Color Picker & HEX Extractor', category: 'Image', subcategory: 'Color & Analysis',
+    shortDescription: 'Pick a pixel from an uploaded image and copy its HEX and RGB color values.', usageNote: 'Upload an image and click its preview to sample a pixel. Copy the HEX or RGB value for your design workflow.', quickAnswer: 'Pixel sampling is performed locally in browser memory. Uploaded images are not sent to ARNZO.',
+    geoSummary: 'ARNZO Image Color Picker & HEX Extractor runs in the browser using local image processing. Files are not uploaded to ARNZO servers.',
+    tags: ['image color picker', 'image utility', 'browser tool', 'client-side'], icon: 'type', engine: 'utility-suite', presetKey: 'image-color-picker',
+    limitations: ['Large images may require substantial browser memory.', 'Exported image files are newly encoded; original files are left unchanged.'],
+    faqs: [
+      { question: 'Are images uploaded to ARNZO?', answer: 'No. Image decoding and processing run locally in your browser.' },
+      { question: 'Does the tool change my original image?', answer: 'No. It creates a separate result or reads image properties without modifying the source file.' },
+      { question: 'Which image formats are supported?', answer: 'The tool accepts formats that your current browser can decode through its image element and Canvas APIs.' },
+      { question: 'Can very large images fail?', answer: 'Yes. Browser memory and Canvas dimension limits vary by device. Try a smaller source image if processing fails.' },
+    ],
+  }),
+  buildTool({
+    id: 'image-watermark-tool', name: 'Image Text Watermark Tool', category: 'Image', subcategory: 'Editing & Effects',
+    shortDescription: 'Add a customizable text watermark to an image and export a new JPEG or PNG copy.', usageNote: 'Upload an image, enter watermark text, adjust size and opacity, then export a watermarked copy.', quickAnswer: 'Watermark rendering runs locally with HTML Canvas. The original image remains unchanged.',
+    geoSummary: 'ARNZO Image Text Watermark Tool runs in the browser using local image processing. Files are not uploaded to ARNZO servers.',
+    tags: ['add text watermark to image', 'image utility', 'browser tool', 'client-side'], icon: 'type', engine: 'utility-suite', presetKey: 'image-watermark-tool',
+    limitations: ['Large images may require substantial browser memory.', 'Exported image files are newly encoded; original files are left unchanged.'],
+    faqs: [
+      { question: 'Are images uploaded to ARNZO?', answer: 'No. Image decoding and processing run locally in your browser.' },
+      { question: 'Does the tool change my original image?', answer: 'No. It creates a separate result or reads image properties without modifying the source file.' },
+      { question: 'Which image formats are supported?', answer: 'The tool accepts formats that your current browser can decode through its image element and Canvas APIs.' },
+      { question: 'Can very large images fail?', answer: 'Yes. Browser memory and Canvas dimension limits vary by device. Try a smaller source image if processing fails.' },
+    ],
+  }),
+  buildTool({
+    id: 'image-border-maker', name: 'Image Border & Padding Maker', category: 'Image', subcategory: 'Editing & Effects',
+    shortDescription: 'Add a solid-color border or padding around an image with adjustable thickness and export dimensions.', usageNote: 'Upload an image, set border thickness and color, choose JPEG or PNG, and download the framed result.', quickAnswer: 'Border rendering runs locally in the browser. The original file is not modified.',
+    geoSummary: 'ARNZO Image Border & Padding Maker runs in the browser using local image processing. Files are not uploaded to ARNZO servers.',
+    tags: ['image border maker', 'image utility', 'browser tool', 'client-side'], icon: 'type', engine: 'utility-suite', presetKey: 'image-border-maker',
+    limitations: ['Large images may require substantial browser memory.', 'Exported image files are newly encoded; original files are left unchanged.'],
+    faqs: [
+      { question: 'Are images uploaded to ARNZO?', answer: 'No. Image decoding and processing run locally in your browser.' },
+      { question: 'Does the tool change my original image?', answer: 'No. It creates a separate result or reads image properties without modifying the source file.' },
+      { question: 'Which image formats are supported?', answer: 'The tool accepts formats that your current browser can decode through its image element and Canvas APIs.' },
+      { question: 'Can very large images fail?', answer: 'Yes. Browser memory and Canvas dimension limits vary by device. Try a smaller source image if processing fails.' },
+    ],
+  }),
+
 
   buildTool({
     id: 'image-exif-metadata-viewer',
