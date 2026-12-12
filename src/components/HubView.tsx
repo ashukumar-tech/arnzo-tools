@@ -96,7 +96,17 @@ export function HubView({
   return (
     <div className="space-y-10">
       {/* Enterprise Hero Header */}
-      <section className="border-b border-[#292929] pb-7 space-y-5">
+      <section className="relative overflow-hidden rounded-xl border border-[#292929] bg-[#090B0E] p-5 sm:p-8 space-y-5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-55"
+          style={{ backgroundImage: "url('/hero-bg.jpg')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#090B0E]/92 via-[#090B0E]/75 to-[#090B0E]/50"
+        />
+        <div className="relative z-10 space-y-5">
         <div className="space-y-2 max-w-3xl">
           <div className="text-[11px] font-mono uppercase tracking-wider text-[#A3A3A3]">
             ARNZO Tools <span className="text-[#FF0033]">/</span> {totalCount.toLocaleString()}+ Client-Side Utilities
@@ -220,6 +230,7 @@ export function HubView({
             ))}
           </div>
         )}
+        </div>
       </section>
 
       {showOverviewSections && (
