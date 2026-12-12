@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import type { MouseEvent } from 'react';
 import type { ToolEngineProps } from '@/src/types/tool';
 
 type DiffLine = { kind: 'same' | 'added' | 'removed'; text: string };
@@ -393,7 +394,7 @@ function ImageQuickUtility({ mode }: { mode: 'dimensions'|'picker'|'watermark'|'
   }catch(e){setMessage(e instanceof Error?e.message:'Could not export image.');}
   finally{setBusy(false);}
  };
- const pick=(e:React.MouseEvent<HTMLImageElement>)=>{
+ const pick=(e:MouseEvent<HTMLImageElement>)=>{
   const img=imgRef.current;if(!img)return;
   const rect=e.currentTarget.getBoundingClientRect();const x=Math.max(0,Math.min(img.naturalWidth-1,Math.floor((e.clientX-rect.left)/rect.width*img.naturalWidth)));
   const y=Math.max(0,Math.min(img.naturalHeight-1,Math.floor((e.clientY-rect.top)/rect.height*img.naturalHeight)));
