@@ -464,6 +464,7 @@ export default function App() {
               onSelectSubcategory={setSelectedSubcategory}
               subcategories={subcategories}
               searchQuery={searchQuery}
+              onSearchChange={handleSearchChange}
               sortMode={sortMode}
               onSortModeChange={setSortMode}
               onSelectTool={handleSelectTool}
