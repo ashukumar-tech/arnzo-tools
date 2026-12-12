@@ -59,6 +59,27 @@ export const COMPRESS_PRESETS: Record<string, CompressPresetSpec> = {
 // Batch Aspect Ratio Resizer and Image Palette Inspector
 export const IMAGE_UTILITY_TOOLS: ToolDefinition[] = [
   buildTool({
+    id: 'exam-photo-signature-compressor',
+    name: 'Government Exam Photo & Signature Resizer',
+    category: 'Image',
+    subcategory: 'Exam & Document Photos',
+    shortDescription: 'Resize passport photos, signatures, and thumb impressions to exact pixel dimensions and compress JPEG files to a target KB limit.',
+    usageNote: 'Choose an image, set the exact dimensions and maximum file size required by the application notice, then export and verify the resulting JPEG.',
+    quickAnswer: 'This tool crops and resizes an image to exact pixel dimensions, then iteratively adjusts JPEG quality and dimensions to try to meet a specified KB ceiling. Always compare the final file against the latest official exam notification.',
+    geoSummary: 'ARNZO Government Exam Photo & Signature Resizer processes selected images locally in the browser using HTML Canvas. Files are not uploaded.',
+    tags: ['government exam photo','passport photo','signature resize','thumb impression','20kb','50kb','ssc','upsc','railway','banking'],
+    icon: 'maximize',
+    engine: 'utility-suite',
+    presetKey: 'exam-photo-signature-compressor',
+    faqs: [
+      { question: 'Can I set an exact photo width and height?', answer: 'Yes. Enter the exact pixel width and height required by your application instructions.' },
+      { question: 'Can I target a maximum file size in KB?', answer: 'Yes. The tool iteratively adjusts JPEG quality and, when needed, dimensions to try to fit under your chosen size ceiling.' },
+      { question: 'Does it provide official SSC, UPSC, or railway requirements?', answer: 'It provides editable starting presets only. Requirements change and can differ by recruitment, so always follow the current official notification.' },
+      { question: 'Are my documents uploaded?', answer: 'No. Image processing happens locally in your browser.' },
+    ],
+    limitations: ['Very small KB limits may require visible quality loss or smaller dimensions.', 'The tool cannot guarantee acceptance by an exam portal; verify the latest official file rules before upload.'],
+  }),
+  buildTool({
     id: 'batch-aspect-ratio-resizer',
     name: 'Batch Aspect Ratio Resizer',
     category: 'Image',
