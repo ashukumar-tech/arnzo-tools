@@ -195,6 +195,111 @@ function SoundCountdownTimer() {
   </div>;
 }
 
+
+function readExifSummary(file: File): Promise<Array<[string, string]>> {
+  return file.arrayBuffer().then((buffer) => {
+    const view = new DataView(buffer);
+    const bytes = new Uint8Array(buffer);
+    const read16 = (o: number, le: boolean) => view.getUint16(o, le);
+    const read32 = (o: number, le: boolean) => view.getUint32(o, le);
+    const decode = (offset: number, length: number) => new TextDecoder().decode(bytes.slice(offset, offset + length)).replace(/\0+$/g, '').trim();
+    let exif = -1;
+    if (view.byteLength < 4 || view.getUint16(0, false) !== 0xffd8) throw new Error('Choose a JPEG file with EXIF metadata.');
+    let pos = 2;
+    while (pos + 4 < view.byteLength) {
+      if (view.getUint8(pos) !== 0xff) break;
+      const marker = view.getUint8(pos + 1);
+      const size = view.getUint16(pos + 2, false);
+      if (marker === 0xe1 && decode(pos + 4, 6) === 'Exif\0\0') { exif = pos + 10; break; }
+      if (size < 2) break;
+      pos += 2 + size;
+    }
+    if (exif < 0) return [['Metadata', 'No EXIF block found']];
+    const le = decode(exif, 2) === 'II';
+    if (!le && decode(exif, 2) !== 'MM') throw new Error('Unsupported EXIF byte order.');
+    if (read16(exif + 2, le) !== 42) throw new Error('Invalid TIFF header.');
+    const base = exif;
+    const ifd0 = base + read32(base + 4, le);
+    const count = read16(ifd0, le);
+    const tags = new Map<number, string>();
+    const typeSize: Record<number, number> = {1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};
+    for (let i = 0; i < count; i++) {
+      const p = ifd0 + 2 + i * 12;
+      if (p + 12 > view.byteLength) break;
+      const tag = read16(p, le), type = read16(p + 2, le), n = read32(p + 4, le);
+      const bytesLen = (typeSize[type] ?? 0) * n;
+      const dataAt = bytesLen <= 4 ? p + 8 : base + read32(p + 8, le);
+      if (tag === 0x010f || tag === 0x0110 || tag === 0x0132) {
+        if (type === 2 && bytesLen > 0 && bytesLen < 512 && dataAt + bytesLen <= view.byteLength) tags.set(tag, decode(dataAt, bytesLen));
+      }
+      if (tag === 0x0112) tags.set(tag, String(read16(dataAt, le)));
+      if (tag === 0x8769) tags.set(0x8769, String(base + read32(p + 8, le)));
+      if (tag === 0x8825) tags.set(0x8825, 'present');
+    }
+    const sub = Number(tags.get(0x8769) ?? 0);
+    if (sub > 0 && sub + 2 < view.byteLength) {
+      const n = read16(sub, le);
+      for (let i = 0; i < n; i++) {
+        const p = sub + 2 + i * 12;
+        if (p + 12 > view.byteLength) break;
+        const tag = read16(p, le), type = read16(p + 2, le), len = read32(p + 4, le);
+        const size = (typeSize[type] ?? 0) * len;
+        const at = size <= 4 ? p + 8 : base + read32(p + 8, le);
+        if (tag === 0x9003 && type === 2 && size > 0 && size < 128 && at + size <= view.byteLength) tags.set(tag, decode(at, size));
+      }
+    }
+    const orientation: Record<string,string> = {'1':'Normal','2':'Mirrored horizontally','3':'Rotated 180°','4':'Mirrored vertically','5':'Mirrored + rotated 90°','6':'Rotated 90° clockwise','7':'Mirrored + rotated 270°','8':'Rotated 270° clockwise'};
+    return [
+      ['Camera make', tags.get(0x010f) ?? 'Not recorded'],
+      ['Camera model', tags.get(0x0110) ?? 'Not recorded'],
+      ['Date / time', tags.get(0x9003) ?? tags.get(0x0132) ?? 'Not recorded'],
+      ['Orientation', orientation[tags.get(0x0112) ?? ''] ?? 'Not recorded'],
+      ['GPS metadata', tags.has(0x8825) ? 'Present (coordinates hidden)' : 'Not present'],
+    ];
+  });
+}
+function ImageMetadataTools({ remover }: { remover: boolean }) {
+  const [file, setFile] = useState<File | null>(null);
+  const [rows, setRows] = useState<Array<[string,string]>>([]);
+  const [message, setMessage] = useState('');
+  const [format, setFormat] = useState<'image/jpeg'|'image/png'>('image/jpeg');
+  const [quality, setQuality] = useState(0.9);
+  const [busy, setBusy] = useState(false);
+  const inspect = async (next: File | null) => {
+    setFile(next); setRows([]); setMessage('');
+    if (!next || remover) return;
+    try { setRows(await readExifSummary(next)); } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not inspect this image.'); }
+  };
+  const clean = async () => {
+    if (!file) return;
+    setBusy(true); setMessage('Creating a clean copy locally…');
+    try {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image(); img.src = url;
+        await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error('Image could not be decoded.'));});
+        const canvas=document.createElement('canvas'); canvas.width=img.naturalWidth; canvas.height=img.naturalHeight;
+        const ctx=canvas.getContext('2d'); if(!ctx) throw new Error('Canvas is unavailable.');
+        if(format==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);}
+        ctx.drawImage(img,0,0);
+        const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(v=>v?resolve(v):reject(new Error('Could not export image.')),format,quality));
+        saveBlob(blob, file.name.replace(/\.[^.]+$/,'')+(remover?'-metadata-removed':'')+(format==='image/png'?'.png':'.jpg'));
+        setMessage('Clean copy exported. Original file remains unchanged.');
+      } finally { URL.revokeObjectURL(url); }
+    } catch(e) { setMessage(e instanceof Error?e.message:'Export failed.'); }
+    finally { setBusy(false); }
+  };
+  return <div className={panel}>
+    <div><h2 className="text-sm font-semibold text-white">{remover?'Remove image metadata':'Inspect image metadata'}</h2><p className="text-xs text-[#8A94A6] mt-1">{remover?'Re-encode pixels to create a new copy without source EXIF metadata.':'Inspect common JPEG EXIF fields without displaying private GPS coordinates.'}</p></div>
+    <div><label className={label}>Select image {remover?'':'(JPEG for EXIF inspection)'}</label><input className={field} type="file" accept={remover?'image/*':'image/jpeg,.jpg,.jpeg'} onChange={e=>void inspect(e.target.files?.[0]??null)} /></div>
+    {!remover && rows.length>0 && <div className="divide-y divide-white/[0.08] rounded-lg border border-white/10">{rows.map(([k,v])=><div key={k} className="flex flex-wrap justify-between gap-2 px-3 py-2 text-xs"><span className="text-[#94A3B8]">{k}</span><span className="text-right text-[#E2E8F0]">{v}</span></div>)}</div>}
+    {remover && <div className="grid grid-cols-2 gap-3"><div><label className={label}>Output format</label><select className={field} value={format} onChange={e=>setFormat(e.target.value as 'image/jpeg'|'image/png')}><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></div><div><label className={label}>JPEG quality · {Math.round(quality*100)}%</label><input className={field} type="range" min="0.5" max="1" step="0.05" value={quality} disabled={format==='image/png'} onChange={e=>setQuality(Number(e.target.value))}/></div></div>}
+    {remover && <button className={action} disabled={!file||busy} onClick={()=>void clean()}>{busy?'Exporting…':'Create metadata-free copy'}</button>}
+    {message && <p role="status" className="text-xs text-[#CBD5E1]">{message}</p>}
+    <p className="text-[11px] text-[#7B8598]">Processing stays in this browser. Exporting may alter compression, color profiles, animation, and transparency; verify the output before sharing.</p>
+  </div>;
+}
+
 export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
   const key = tool.presetKey ?? tool.id;
   const [files, setFiles] = useState<File[]>([]);
@@ -285,6 +390,8 @@ export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
   };
 
   if (key === 'sound-countdown-timer') return <SoundCountdownTimer />;
+  if (key === 'image-exif-metadata-viewer') return <ImageMetadataTools remover={false} />;
+  if (key === 'image-exif-metadata-remover') return <ImageMetadataTools remover={true} />;
 
   if (key === 'exam-photo-signature-compressor') return (
     <ExamPhotoCompressor />
