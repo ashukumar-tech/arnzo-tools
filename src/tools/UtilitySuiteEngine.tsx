@@ -420,6 +420,23 @@ function ImageQuickUtility({ mode }: { mode: 'dimensions'|'picker'|'watermark'|'
  </div>;
 }
 
+
+function ImageBase64Converter() {
+ const [value,setValue]=useState('');const [name,setName]=useState('');const [mode,setMode]=useState<'data'|'raw'>('data');const [message,setMessage]=useState('');
+ const encode=async(file?:File)=>{if(!file)return;setName(file.name);setMessage('Encoding locally…');try{const data=await new Promise<string>((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result??''));r.onerror=()=>reject(new Error('Could not read this file.'));r.readAsDataURL(file);});setValue(data);setMessage('Encoded '+(file.size/1024).toFixed(1)+' KB file.');}catch(e){setMessage(e instanceof Error?e.message:'Encoding failed.');}};
+ const output=mode==='raw'?value.split(',').slice(1).join(','):value;
+ return <div className={panel}>
+  <div><h2 className="text-sm font-semibold text-white">Image to Base64 converter</h2><p className="text-xs text-[#8A94A6] mt-1">Convert a local image to a data URL or raw Base64 text.</p></div>
+  <div><label className={label}>Select image file</label><input className={field} type="file" accept="image/*" onChange={e=>void encode(e.target.files?.[0])}/></div>
+  {name&&<p className="text-xs text-[#94A3B8]">Source: {name}</p>}
+  <div><label className={label}>Output type</label><select className={field} value={mode} onChange={e=>setMode(e.target.value as 'data'|'raw')}><option value="data">Data URL (MIME prefix included)</option><option value="raw">Raw Base64 only</option></select></div>
+  <textarea className={field+' min-h-[220px] font-mono text-xs'} readOnly value={output} placeholder="Encoded Base64 output appears here…"/>
+  <div className="flex flex-wrap gap-2"><button className={action} disabled={!output} onClick={()=>void navigator.clipboard.writeText(output).then(()=>setMessage('Copied to clipboard.')).catch(()=>setMessage('Clipboard permission unavailable.'))}>Copy output</button><button className={secondary} disabled={!output} onClick={()=>saveBlob(new Blob([output],{type:'text/plain'}),(name||'image')+'.base64.txt')}>Download .txt</button></div>
+  {message&&<p role="status" className="text-xs text-[#CBD5E1]">{message}</p>}
+  <p className="text-[11px] text-[#7B8598]">Base64 is larger than the source file. Avoid embedding very large images into HTML, CSS, or API payloads.</p>
+ </div>;
+}
+
 export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
   const key = tool.presetKey ?? tool.id;
   const [files, setFiles] = useState<File[]>([]);
@@ -511,6 +528,7 @@ export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
 
   if (key === 'sound-countdown-timer') return <SoundCountdownTimer />;
   if (key === 'browser-audio-recorder') return <BrowserAudioRecorder />;
+  if (key === 'image-to-base64-converter') return <ImageBase64Converter />;
   if (key === 'image-dimensions-inspector') return <ImageQuickUtility mode="dimensions" />;
   if (key === 'image-color-picker') return <ImageQuickUtility mode="picker" />;
   if (key === 'image-watermark-tool') return <ImageQuickUtility mode="watermark" />;
