@@ -479,6 +479,13 @@ export default function App() {
           onNavigateCategories={handleNavigateCategories}
           onNavigatePage={handleNavigatePage}
         />
+        <nav className="pwa-bottom-nav" aria-label="PWA navigation">
+          <button type="button" onClick={handleNavigateHome}><span aria-hidden="true">⌂</span><span>Home</span></button>
+          <button type="button" onClick={handleNavigateAllTools}><span aria-hidden="true">▦</span><span>All Tools</span></button>
+          <button type="button" onClick={handleTriggerSearch}><span aria-hidden="true">⌕</span><span>Search</span></button>
+          <button type="button" onClick={handleNavigateCategories}><span aria-hidden="true">◇</span><span>Categories</span></button>
+          <button type="button" onClick={() => handleNavigatePage('contact')}><span aria-hidden="true">•••</span><span>More</span></button>
+        </nav>
       </div>
     </div>
   );
