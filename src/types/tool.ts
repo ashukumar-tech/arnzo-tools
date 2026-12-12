@@ -50,7 +50,8 @@ export type ToolEngineId =
   | 'color-css'
   | 'business-suite'
   | 'utility-suite'
-  | 'video-suite';
+  | 'video-suite'
+  | 'audio-suite';
 
 export type ToolProcessingMode =
   | 'client-side'
