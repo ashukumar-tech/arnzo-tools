@@ -381,7 +381,7 @@ export default function App() {
       : 'hub';
 
   return (
-    <div className="min-h-screen bg-[#0B0D10] text-[#E6E9EF] flex">
+    <div className="min-h-screen bg-[#090B0E] text-[#E6E9EF] flex">
       <Sidebar
         categories={TOOL_CATEGORIES}
         categoryCounts={categoryCounts}
@@ -414,7 +414,7 @@ export default function App() {
           onTriggerSearch={handleTriggerSearch}
         />
 
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-8 w-full max-w-[1200px]">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full max-w-[1440px]">
           {activeEditorialPage !== 'hub' ? (
             <Suspense
               fallback={
@@ -464,6 +464,7 @@ export default function App() {
               onSelectSubcategory={setSelectedSubcategory}
               subcategories={subcategories}
               searchQuery={searchQuery}
+              onSearchChange={handleSearchChange}
               sortMode={sortMode}
               onSortModeChange={setSortMode}
               onSelectTool={handleSelectTool}
@@ -478,6 +479,13 @@ export default function App() {
           onNavigateCategories={handleNavigateCategories}
           onNavigatePage={handleNavigatePage}
         />
+        <nav className="pwa-bottom-nav" aria-label="PWA navigation">
+          <button type="button" onClick={handleNavigateHome}><span aria-hidden="true">⌂</span><span>Home</span></button>
+          <button type="button" onClick={handleNavigateAllTools}><span aria-hidden="true">▦</span><span>All Tools</span></button>
+          <button type="button" onClick={handleTriggerSearch}><span aria-hidden="true">⌕</span><span>Search</span></button>
+          <button type="button" onClick={handleNavigateCategories}><span aria-hidden="true">◇</span><span>Categories</span></button>
+          <button type="button" onClick={() => handleNavigatePage('contact')}><span aria-hidden="true">•••</span><span>More</span></button>
+        </nav>
       </div>
     </div>
   );
