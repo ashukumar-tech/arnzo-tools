@@ -127,12 +127,12 @@ export const IMAGE_TOOLS: ToolDefinition[] = [
   // Format conversion suite (13)
   buildTool({
     id: 'image-format-converter',
-    name: 'Image Format Converter',
+    name: 'WebP & AVIF Image Converter',
     category: 'Image',
     subcategory: 'Format Conversion',
-    shortDescription: 'Convert images seamlessly between PNG, JPEG, and WebP with transparency matte options.',
+    shortDescription: 'Convert PNG, JPEG, WebP, and browser-decodable AVIF images to WebP or AVIF with adjustable quality. AVIF export requires browser encoder support.',
     popular: true,
-    tags: ['convert', 'png', 'jpeg', 'webp'],
+    tags: ['convert', 'png', 'jpeg', 'webp', 'avif', 'image format'],
     icon: 'refresh',
     engine: 'image-converter',
   }),
