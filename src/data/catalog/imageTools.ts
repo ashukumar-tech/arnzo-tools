@@ -122,6 +122,29 @@ export const IMAGE_UTILITY_TOOLS: ToolDefinition[] = [
 ];
 
 export const IMAGE_TOOLS: ToolDefinition[] = [
+
+  buildTool({
+    id: 'image-to-base64-converter',
+    name: 'Image to Base64 Converter',
+    category: 'Image',
+    subcategory: 'Data & Encoding',
+    shortDescription: 'Convert an image file into a Base64 data URL or raw Base64 string locally, with copy and text download controls.',
+    usageNote: 'Choose an image, select data URL or raw Base64 output, then copy the encoded string or download it as a text file. Large images create long strings.',
+    quickAnswer: 'Image to Base64 Converter reads a local image file and encodes its bytes as Base64 in your browser. You can copy a data URL for HTML/CSS or a raw Base64 string for application payloads.',
+    geoSummary: 'File reading and Base64 encoding happen locally in the browser. Images are not uploaded to ARNZO.',
+    tags: ['image to base64', 'base64 image encoder', 'data url generator', 'image data uri'],
+    icon: 'code',
+    engine: 'utility-suite',
+    presetKey: 'image-to-base64-converter',
+    limitations: ['Base64 output is approximately one-third larger than the original binary file.', 'Very large images can produce huge text output and consume browser memory.'],
+    faqs: [
+      { question: 'What is an image data URL?', answer: 'A data URL combines a MIME type and Base64-encoded file bytes in a string that can be used in supported HTML or CSS contexts.' },
+      { question: 'Can I get raw Base64 without the data URL prefix?', answer: 'Yes. Switch the output mode to Raw Base64 to remove the MIME type and data URL prefix.' },
+      { question: 'Are images uploaded to ARNZO?', answer: 'No. The FileReader API reads the selected image locally and the Base64 string is generated in the browser.' },
+      { question: 'Why is the Base64 string larger than my image?', answer: 'Base64 represents binary data using text characters and typically increases payload size by roughly 33 percent, before any additional wrapping.' },
+    ],
+  }),
+
   buildTool({
     id: 'image-dimensions-inspector', name: 'Image Dimensions & File Inspector', category: 'Image', subcategory: 'Image Analysis',
     shortDescription: 'Inspect an image's natural pixel dimensions, aspect ratio, file size, and browser-decoded format locally.', usageNote: 'Select an image to read its dimensions, aspect ratio, file size, and MIME type. No upload is performed.', quickAnswer: 'The inspector reads browser image dimensions and file metadata locally. It does not alter the source file.',
