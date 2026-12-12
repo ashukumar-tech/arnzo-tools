@@ -51,7 +51,8 @@ export type ToolEngineId =
   | 'business-suite'
   | 'utility-suite'
   | 'video-suite'
-  | 'audio-suite';
+  | 'audio-suite'
+  | 'tts-suite';
 
 export type ToolProcessingMode =
   | 'client-side'
