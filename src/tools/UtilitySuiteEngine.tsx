@@ -129,6 +129,72 @@ function ExamPhotoCompressor() {
   </div>;
 }
 
+
+function SoundCountdownTimer() {
+  const [hours, setHours] = useState(0);
+  const [minutes, setMinutes] = useState(5);
+  const [seconds, setSeconds] = useState(0);
+  const [remaining, setRemaining] = useState(300);
+  const [running, setRunning] = useState(false);
+  const [message, setMessage] = useState('Ready');
+  const deadline = useMemo(() => ({ current: 0 }), []);
+  const audioRef = useMemo(() => ({ current: null as AudioContext | null }), []);
+  const intervalRef = useMemo(() => ({ current: 0 as number }), []);
+
+  const clearTick = () => { if (intervalRef.current) window.clearInterval(intervalRef.current); intervalRef.current = 0; };
+  const playAlarm = async () => {
+    try {
+      const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioContextClass) { setMessage('Timer finished. This browser does not support Web Audio.'); return; }
+      const audio = audioRef.current ?? new AudioContextClass();
+      audioRef.current = audio;
+      if (audio.state === 'suspended') await audio.resume();
+      [0, 0.22, 0.44].forEach((offset) => {
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.value = 880;
+        gain.gain.setValueAtTime(0.0001, audio.currentTime + offset);
+        gain.gain.exponentialRampToValueAtTime(0.18, audio.currentTime + offset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + offset + 0.18);
+        oscillator.connect(gain); gain.connect(audio.destination);
+        oscillator.start(audio.currentTime + offset); oscillator.stop(audio.currentTime + offset + 0.2);
+      });
+      setMessage('Time is up!');
+    } catch { setMessage('Timer finished, but sound playback was blocked by the browser.'); }
+  };
+  const start = async () => {
+    const total = remaining > 0 && !running ? remaining : Math.max(0, hours * 3600 + minutes * 60 + seconds);
+    if (total <= 0) { setMessage('Set a duration greater than zero.'); return; }
+    try {
+      const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (AudioContextClass) { audioRef.current ??= new AudioContextClass(); if (audioRef.current.state === 'suspended') await audioRef.current.resume(); }
+    } catch { /* countdown remains usable without sound */ }
+    setRemaining(total); setRunning(true); setMessage('Counting down…');
+    deadline.current = Date.now() + total * 1000;
+    clearTick();
+    intervalRef.current = window.setInterval(() => {
+      const next = Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000));
+      setRemaining(next);
+      if (next <= 0) { clearTick(); setRunning(false); void playAlarm(); }
+    }, 200);
+  };
+  const pause = () => { clearTick(); setRunning(false); setMessage('Paused'); };
+  const reset = () => { clearTick(); setRunning(false); const total = Math.max(0, hours * 3600 + minutes * 60 + seconds); setRemaining(total); setMessage('Ready'); };
+  useEffect(() => () => { clearTick(); void audioRef.current?.close(); }, []);
+  const display = (n: number) => String(n).padStart(2, '0');
+  const shown = [Math.floor(remaining / 3600), Math.floor((remaining % 3600) / 60), remaining % 60];
+  return <div className={panel}>
+    <div><h2 className="text-sm font-semibold text-white">Sound countdown timer</h2><p className="text-xs text-[#8A94A6] mt-1">A local browser timer with an audible alarm at zero.</p></div>
+    <div className="grid grid-cols-3 gap-3">
+      {[['Hours',hours,setHours],['Minutes',minutes,setMinutes],['Seconds',seconds,setSeconds]].map(([name,value,setter])=><div key={String(name)}><label className={label}>{String(name)}</label><input className={field} type="number" min="0" max={name==='Hours'?99:59} disabled={running} value={Number(value)} onChange={e=>{const n=Math.max(0,Math.min(name==='Hours'?99:59,Number(e.target.value)||0)); (setter as (v:number)=>void)(n); setRemaining(Math.max(0,Number(name==='Hours'?n:hours)*3600+Number(name==='Minutes'?n:minutes)*60+Number(name==='Seconds'?n:seconds)));}} /></div>)}
+    </div>
+    <div className="rounded-xl bg-[#0E1116] py-7 text-center"><div className="font-mono text-5xl sm:text-6xl font-semibold tracking-wider text-white tabular-nums">{shown.map(display).join(':')}</div><p role="status" className="mt-3 text-xs text-[#94A3B8]">{message}</p></div>
+    <div className="flex flex-wrap gap-2"><button className={action} disabled={running} onClick={()=>void start()}>{remaining>0 && remaining!==hours*3600+minutes*60+seconds?'Resume':'Start timer'}</button><button className={secondary} disabled={!running} onClick={pause}>Pause</button><button className={secondary} onClick={reset}>Reset</button></div>
+    <p className="text-[11px] text-[#7B8598]">Keep this tab open and prevent device sleep for reliable timing. Sound depends on browser permissions and device volume.</p>
+  </div>;
+}
+
 export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
   const key = tool.presetKey ?? tool.id;
   const [files, setFiles] = useState<File[]>([]);
@@ -217,6 +283,8 @@ export default function UtilitySuiteEngine({ tool }: ToolEngineProps) {
     try { await navigator.clipboard.writeText(value); setNotice('Copied to clipboard.'); }
     catch { setNotice('Clipboard access is unavailable. Select and copy the output manually.'); }
   };
+
+  if (key === 'sound-countdown-timer') return <SoundCountdownTimer />;
 
   if (key === 'exam-photo-signature-compressor') return (
     <ExamPhotoCompressor />
