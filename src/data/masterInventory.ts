@@ -32,9 +32,9 @@ interface SectorExpansionSpec {
 }
 
 /**
- * Master blueprint of all 20 sectors (1,000 expansion tools). Because all 1,000 tools
- * are now implemented in BusinessSuiteEngine (`PUBLISHED`), `PLANNED_TOOLS` filters out
- * already-published IDs and resolves cleanly to 0 pending blueprints.
+ * Master blueprint of proposed sector expansions (up to 1,000 roadmap records).
+ * These records remain PLANNED until each has a real implementation and passes release validation.
+ * They must never be counted as published tools or included in public routing/sitemaps.
  */
 const EXPANSION_SPECS: SectorExpansionSpec[] = [
   {

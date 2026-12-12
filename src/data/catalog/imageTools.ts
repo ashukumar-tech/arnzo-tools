@@ -59,6 +59,27 @@ export const COMPRESS_PRESETS: Record<string, CompressPresetSpec> = {
 // Batch Aspect Ratio Resizer and Image Palette Inspector
 export const IMAGE_UTILITY_TOOLS: ToolDefinition[] = [
   buildTool({
+    id: 'exam-photo-signature-compressor',
+    name: 'Government Exam Photo & Signature Resizer',
+    category: 'Image',
+    subcategory: 'Exam & Document Photos',
+    shortDescription: 'Resize passport photos, signatures, and thumb impressions to exact pixel dimensions and compress JPEG files to a target KB limit.',
+    usageNote: 'Choose an image, set the exact dimensions and maximum file size required by the application notice, then export and verify the resulting JPEG.',
+    quickAnswer: 'This tool crops and resizes an image to exact pixel dimensions, then iteratively adjusts JPEG quality and dimensions to try to meet a specified KB ceiling. Always compare the final file against the latest official exam notification.',
+    geoSummary: 'ARNZO Government Exam Photo & Signature Resizer processes selected images locally in the browser using HTML Canvas. Files are not uploaded.',
+    tags: ['government exam photo','passport photo','signature resize','thumb impression','20kb','50kb','ssc','upsc','railway','banking'],
+    icon: 'maximize',
+    engine: 'utility-suite',
+    presetKey: 'exam-photo-signature-compressor',
+    faqs: [
+      { question: 'Can I set an exact photo width and height?', answer: 'Yes. Enter the exact pixel width and height required by your application instructions.' },
+      { question: 'Can I target a maximum file size in KB?', answer: 'Yes. The tool iteratively adjusts JPEG quality and, when needed, dimensions to try to fit under your chosen size ceiling.' },
+      { question: 'Does it provide official SSC, UPSC, or railway requirements?', answer: 'It provides editable starting presets only. Requirements change and can differ by recruitment, so always follow the current official notification.' },
+      { question: 'Are my documents uploaded?', answer: 'No. Image processing happens locally in your browser.' },
+    ],
+    limitations: ['Very small KB limits may require visible quality loss or smaller dimensions.', 'The tool cannot guarantee acceptance by an exam portal; verify the latest official file rules before upload.'],
+  }),
+  buildTool({
     id: 'batch-aspect-ratio-resizer',
     name: 'Batch Aspect Ratio Resizer',
     category: 'Image',
@@ -101,6 +122,126 @@ export const IMAGE_UTILITY_TOOLS: ToolDefinition[] = [
 ];
 
 export const IMAGE_TOOLS: ToolDefinition[] = [
+
+  buildTool({
+    id: 'image-to-base64-converter',
+    name: 'Image to Base64 Converter',
+    category: 'Image',
+    subcategory: 'Data & Encoding',
+    shortDescription: 'Convert an image file into a Base64 data URL or raw Base64 string locally, with copy and text download controls.',
+    usageNote: 'Choose an image, select data URL or raw Base64 output, then copy the encoded string or download it as a text file. Large images create long strings.',
+    quickAnswer: 'Image to Base64 Converter reads a local image file and encodes its bytes as Base64 in your browser. You can copy a data URL for HTML/CSS or a raw Base64 string for application payloads.',
+    geoSummary: 'File reading and Base64 encoding happen locally in the browser. Images are not uploaded to ARNZO.',
+    tags: ['image to base64', 'base64 image encoder', 'data url generator', 'image data uri'],
+    icon: 'code',
+    engine: 'utility-suite',
+    presetKey: 'image-to-base64-converter',
+    limitations: ['Base64 output is approximately one-third larger than the original binary file.', 'Very large images can produce huge text output and consume browser memory.'],
+    faqs: [
+      { question: 'What is an image data URL?', answer: 'A data URL combines a MIME type and Base64-encoded file bytes in a string that can be used in supported HTML or CSS contexts.' },
+      { question: 'Can I get raw Base64 without the data URL prefix?', answer: 'Yes. Switch the output mode to Raw Base64 to remove the MIME type and data URL prefix.' },
+      { question: 'Are images uploaded to ARNZO?', answer: 'No. The FileReader API reads the selected image locally and the Base64 string is generated in the browser.' },
+      { question: 'Why is the Base64 string larger than my image?', answer: 'Base64 represents binary data using text characters and typically increases payload size by roughly 33 percent, before any additional wrapping.' },
+    ],
+  }),
+
+  buildTool({
+    id: 'image-dimensions-inspector', name: 'Image Dimensions & File Inspector', category: 'Image', subcategory: 'Image Analysis',
+    shortDescription: 'Inspect an image\'s natural pixel dimensions, aspect ratio, file size, and browser-decoded format locally.', usageNote: 'Select an image to read its dimensions, aspect ratio, file size, and MIME type. No upload is performed.', quickAnswer: 'The inspector reads browser image dimensions and file metadata locally. It does not alter the source file.',
+    geoSummary: 'ARNZO Image Dimensions & File Inspector runs in the browser using local image processing. Files are not uploaded to ARNZO servers.',
+    tags: ['image dimensions checker', 'image utility', 'browser tool', 'client-side'], icon: 'type', engine: 'utility-suite', presetKey: 'image-dimensions-inspector',
+    limitations: ['Large images may require substantial browser memory.', 'Exported image files are newly encoded; original files are left unchanged.'],
+    faqs: [
+      { question: 'Are images uploaded to ARNZO?', answer: 'No. Image decoding and processing run locally in your browser.' },
+      { question: 'Does the tool change my original image?', answer: 'No. It creates a separate result or reads image properties without modifying the source file.' },
+      { question: 'Which image formats are supported?', answer: 'The tool accepts formats that your current browser can decode through its image element and Canvas APIs.' },
+      { question: 'Can very large images fail?', answer: 'Yes. Browser memory and Canvas dimension limits vary by device. Try a smaller source image if processing fails.' },
+    ],
+  }),
+  buildTool({
+    id: 'image-color-picker', name: 'Image Color Picker & HEX Extractor', category: 'Image', subcategory: 'Color & Analysis',
+    shortDescription: 'Pick a pixel from an uploaded image and copy its HEX and RGB color values.', usageNote: 'Upload an image and click its preview to sample a pixel. Copy the HEX or RGB value for your design workflow.', quickAnswer: 'Pixel sampling is performed locally in browser memory. Uploaded images are not sent to ARNZO.',
+    geoSummary: 'ARNZO Image Color Picker & HEX Extractor runs in the browser using local image processing. Files are not uploaded to ARNZO servers.',
+    tags: ['image color picker', 'image utility', 'browser tool', 'client-side'], icon: 'type', engine: 'utility-suite', presetKey: 'image-color-picker',
+    limitations: ['Large images may require substantial browser memory.', 'Exported image files are newly encoded; original files are left unchanged.'],
+    faqs: [
+      { question: 'Are images uploaded to ARNZO?', answer: 'No. Image decoding and processing run locally in your browser.' },
+      { question: 'Does the tool change my original image?', answer: 'No. It creates a separate result or reads image properties without modifying the source file.' },
+      { question: 'Which image formats are supported?', answer: 'The tool accepts formats that your current browser can decode through its image element and Canvas APIs.' },
+      { question: 'Can very large images fail?', answer: 'Yes. Browser memory and Canvas dimension limits vary by device. Try a smaller source image if processing fails.' },
+    ],
+  }),
+  buildTool({
+    id: 'image-watermark-tool', name: 'Image Text Watermark Tool', category: 'Image', subcategory: 'Editing & Effects',
+    shortDescription: 'Add a customizable text watermark to an image and export a new JPEG or PNG copy.', usageNote: 'Upload an image, enter watermark text, adjust size and opacity, then export a watermarked copy.', quickAnswer: 'Watermark rendering runs locally with HTML Canvas. The original image remains unchanged.',
+    geoSummary: 'ARNZO Image Text Watermark Tool runs in the browser using local image processing. Files are not uploaded to ARNZO servers.',
+    tags: ['add text watermark to image', 'image utility', 'browser tool', 'client-side'], icon: 'type', engine: 'utility-suite', presetKey: 'image-watermark-tool',
+    limitations: ['Large images may require substantial browser memory.', 'Exported image files are newly encoded; original files are left unchanged.'],
+    faqs: [
+      { question: 'Are images uploaded to ARNZO?', answer: 'No. Image decoding and processing run locally in your browser.' },
+      { question: 'Does the tool change my original image?', answer: 'No. It creates a separate result or reads image properties without modifying the source file.' },
+      { question: 'Which image formats are supported?', answer: 'The tool accepts formats that your current browser can decode through its image element and Canvas APIs.' },
+      { question: 'Can very large images fail?', answer: 'Yes. Browser memory and Canvas dimension limits vary by device. Try a smaller source image if processing fails.' },
+    ],
+  }),
+  buildTool({
+    id: 'image-border-maker', name: 'Image Border & Padding Maker', category: 'Image', subcategory: 'Editing & Effects',
+    shortDescription: 'Add a solid-color border or padding around an image with adjustable thickness and export dimensions.', usageNote: 'Upload an image, set border thickness and color, choose JPEG or PNG, and download the framed result.', quickAnswer: 'Border rendering runs locally in the browser. The original file is not modified.',
+    geoSummary: 'ARNZO Image Border & Padding Maker runs in the browser using local image processing. Files are not uploaded to ARNZO servers.',
+    tags: ['image border maker', 'image utility', 'browser tool', 'client-side'], icon: 'type', engine: 'utility-suite', presetKey: 'image-border-maker',
+    limitations: ['Large images may require substantial browser memory.', 'Exported image files are newly encoded; original files are left unchanged.'],
+    faqs: [
+      { question: 'Are images uploaded to ARNZO?', answer: 'No. Image decoding and processing run locally in your browser.' },
+      { question: 'Does the tool change my original image?', answer: 'No. It creates a separate result or reads image properties without modifying the source file.' },
+      { question: 'Which image formats are supported?', answer: 'The tool accepts formats that your current browser can decode through its image element and Canvas APIs.' },
+      { question: 'Can very large images fail?', answer: 'Yes. Browser memory and Canvas dimension limits vary by device. Try a smaller source image if processing fails.' },
+    ],
+  }),
+
+
+  buildTool({
+    id: 'image-exif-metadata-viewer',
+    name: 'Image EXIF & Metadata Viewer',
+    category: 'Image',
+    subcategory: 'Metadata & Privacy',
+    shortDescription: 'Inspect common JPEG EXIF fields such as camera make, model, capture date, orientation, and GPS metadata presence locally.',
+    usageNote: 'Choose a JPEG image to inspect supported EXIF tags. The tool reports whether GPS metadata exists but does not expose exact coordinates.',
+    quickAnswer: 'The Image EXIF & Metadata Viewer reads common EXIF fields from JPEG files in your browser, including camera details, capture time, orientation, and whether location metadata is present.',
+    geoSummary: 'EXIF parsing happens locally in the browser. The selected image is not uploaded to ARNZO.',
+    tags: ['exif viewer','image metadata','photo metadata','camera information','gps metadata'],
+    icon: 'type',
+    engine: 'utility-suite',
+    presetKey: 'image-exif-metadata-viewer',
+    limitations: ['This lightweight viewer supports common EXIF tags in JPEG files; it is not a complete parser for every vendor-specific MakerNote.', 'GPS coordinates are not displayed. Only the presence of a GPS metadata block is reported.'],
+    faqs: [
+      { question: 'Which image metadata can this tool read?', answer: 'It reads common JPEG EXIF fields including camera make, camera model, original capture date, orientation, and GPS metadata presence when those tags exist.' },
+      { question: 'Does it show my exact GPS location?', answer: 'No. For privacy, the tool only reports whether GPS metadata is present and does not display coordinates.' },
+      { question: 'Are my photos uploaded?', answer: 'No. The JPEG file is inspected locally in your browser.' },
+      { question: 'Why are some fields missing?', answer: 'Many images have metadata removed by messaging apps or editors, and some cameras store information in vendor-specific tags that this viewer does not decode.' },
+    ],
+  }),
+  buildTool({
+    id: 'image-exif-metadata-remover',
+    name: 'Image EXIF Metadata Remover',
+    category: 'Image',
+    subcategory: 'Metadata & Privacy',
+    shortDescription: 'Re-export an image in your browser to strip embedded EXIF and other source metadata before sharing.',
+    usageNote: 'Select an image and export a fresh JPEG or PNG copy. Canvas re-encoding removes the original file container metadata; inspect the output before sharing.',
+    quickAnswer: 'Image EXIF Metadata Remover decodes a selected image and re-exports its pixels to a new JPEG or PNG file in the browser, removing the original embedded metadata from the output.',
+    geoSummary: 'Metadata removal and image export run locally in the browser. Files are not sent to ARNZO servers.',
+    tags: ['remove exif','strip image metadata','photo privacy','remove gps metadata'],
+    icon: 'shield',
+    engine: 'utility-suite',
+    presetKey: 'image-exif-metadata-remover',
+    limitations: ['Re-exporting can change image quality, file size, color profiles, animation, and transparency depending on the chosen output format.', 'The tool removes metadata from the exported copy; it does not modify the original file.'],
+    faqs: [
+      { question: 'Does this remove GPS location from a photo?', answer: 'The exported copy is newly encoded from decoded pixels, so original EXIF GPS metadata is not carried into the output.' },
+      { question: 'Will the original photo be changed?', answer: 'No. The tool creates a separate cleaned copy and leaves your original file untouched.' },
+      { question: 'Can I keep transparency?', answer: 'Choose PNG to preserve transparency where the browser decoder and Canvas pipeline support it. JPEG output uses a white background.' },
+      { question: 'Are images uploaded to a server?', answer: 'No. Decoding and export happen locally in your browser.' },
+    ],
+  }),
+
   ...IMAGE_UTILITY_TOOLS,
   // Compression suite (13)
   buildTool({

@@ -2,6 +2,7 @@ import type { ComponentType, LazyExoticComponent } from 'react';
 
 export type ToolCategory =
   | 'Image'
+  | 'Audio & Video'
   | 'Developer & Code'
   | 'Converters'
   | 'Calculators'

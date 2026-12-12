@@ -21,6 +21,16 @@ export function categoryToSlug(category: ToolCategory): string {
 
 export const CATEGORY_DIRECTORY: CategoryMetadata[] = [
   {
+    id: 'Audio & Video',
+    slug: 'audio-and-video',
+    name: 'Audio & Video',
+    headline: 'Record audio and use browser-based media utilities without uploading files.',
+    description: 'Capture microphone audio and run supported media tasks locally in your browser. Device permissions and browser codec support apply.',
+    audience: 'Creators, students, podcasters, and everyday users',
+    featuredSectors: ['Audio Recording', 'Media Utilities'],
+    relatedCategories: ['Image', 'Developer & Code', 'Converters'],
+  },
+  {
     id: 'Business & Operations',
     slug: 'business-and-operations',
     name: 'Business & Operations',
