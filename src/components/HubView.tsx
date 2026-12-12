@@ -19,6 +19,7 @@ interface HubViewProps {
   onSelectSubcategory: (sub: string) => void;
   subcategories: string[];
   searchQuery: string;
+  onSearchChange: (value: string) => void;
   sortMode: SortFilterMode;
   onSortModeChange: (mode: SortFilterMode) => void;
   onSelectTool: (tool: ToolDefinition) => void;
@@ -46,6 +47,7 @@ export function HubView({
   onSelectSubcategory,
   subcategories,
   searchQuery,
+  onSearchChange,
   sortMode,
   onSortModeChange,
   onSelectTool,
@@ -73,22 +75,41 @@ export function HubView({
   return (
     <div className="space-y-12">
       {/* Intro Hero Header */}
-      <section className="space-y-2.5 max-w-3xl">
-        <div className="text-xs text-[#8A94A6]">
-          <span>ARNZO Tools</span>
-          <span aria-hidden="true" className="mx-2">·</span>
-          <span>A product by ARNZO</span>
+      <section className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111114] px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#FF0033]/10 blur-3xl" />
+        <div className="relative max-w-4xl space-y-5">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-wide">
+            <span className="rounded-full border border-[#FF0033]/30 bg-[#FF0033]/10 px-3 py-1.5 text-[#FF647F]">⚡ 100% Browser Utilities</span>
+            <span className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-3 py-1.5 text-emerald-300">◇ Privacy First</span>
+            <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[#A3A3A3]">No Login Required</span>
+          </div>
+          <div className="space-y-3">
+            <div className="text-xs font-medium text-[#A3A3A3]">ARNZO TOOLS <span className="mx-2 text-[#FF0033]">/</span> BY ARNZO</div>
+            <h1 className="max-w-3xl font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-tight text-[#F5F5F5] text-balance">
+              {activeCategoryMeta
+                ? `${activeCategoryMeta.name} Utilities`
+                : <>Browser Utilities for Work, Business &amp; <span className="text-[#FF335C]">Development</span></>}
+            </h1>
+            <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[#A3A3A3]">
+              {activeCategoryMeta
+                ? activeCategoryMeta.description
+                : 'Free, fast and privacy-friendly browser utilities for engineering, conversion, finance, media and productivity.'}
+            </p>
+          </div>
+          {!activeCategoryMeta && <label className="flex max-w-3xl items-center gap-3 rounded-xl border border-[#FF0033]/50 bg-[#090B0E] px-4 py-3 shadow-[0_0_24px_rgba(255,0,51,0.10)] focus-within:border-[#FF335C]">
+            <span className="text-lg text-[#A3A3A3]" aria-hidden="true">⌕</span>
+            <input value={searchQuery} onChange={(event) => onSearchChange(event.target.value)} placeholder='Search tools, e.g. "image compressor", "GST calculator"...' aria-label="Search all utilities" className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-[#666]" />
+            {searchQuery && <button type="button" onClick={() => onSearchChange('')} className="text-xs text-[#FF647F]">Clear</button>}
+            <kbd className="hidden rounded bg-white/[0.07] px-2 py-1 font-mono text-[10px] text-[#A3A3A3] sm:block">Ctrl K</kbd>
+          </label>}
+          <div className="grid max-w-3xl grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="rounded-xl border border-white/[0.08] bg-white/[0.035] p-3"><div className="text-xl font-bold text-white">{totalCount.toLocaleString('en-IN')}+</div><div className="text-[11px] text-[#A3A3A3]">Published tools</div></div>
+            <div className="rounded-xl border border-white/[0.08] bg-white/[0.035] p-3"><div className="text-xl font-bold text-white">{CATEGORY_DIRECTORY.length}</div><div className="text-[11px] text-[#A3A3A3]">Categories</div></div>
+            <div className="rounded-xl border border-white/[0.08] bg-white/[0.035] p-3"><div className="text-xl font-bold text-white">{popularTools.length}+</div><div className="text-[11px] text-[#A3A3A3]">Popular utilities</div></div>
+            <div className="rounded-xl border border-white/[0.08] bg-white/[0.035] p-3"><div className="text-xl font-bold text-[#FF335C]">100%</div><div className="text-[11px] text-[#A3A3A3]">No account needed</div></div>
+          </div>
         </div>
-        <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F8FAFC] text-balance">
-          {activeCategoryMeta
-            ? `${activeCategoryMeta.name} Utilities — ${activeCategoryMeta.headline}`
-            : `${totalCount}+ browser utilities built for instant client-side speed.`}
-        </h1>
-        <p className="text-sm leading-relaxed text-[#94A3B8]">
-          {activeCategoryMeta
-            ? activeCategoryMeta.description
-            : 'Focused everyday engineering, conversion, tax, finance, and productivity utilities by ARNZO running locally inside your browser with dedicated documentation and zero uploads.'}
-        </p>
+      </section>
         {activeCategoryMeta && (
           <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#7B8598]">
             <span>Related categories:</span>
