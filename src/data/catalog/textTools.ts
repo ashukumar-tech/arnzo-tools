@@ -138,6 +138,7 @@ export const TEXT_TOOLS: ToolDefinition[] = [
     engine: 'text-case',
     presetKey: id,
   }),
+  ),
 ];
 
 
