@@ -56,6 +56,50 @@ export const COMPRESS_PRESETS: Record<string, CompressPresetSpec> = {
   'email-image-compressor': { format: 'image/jpeg', quality: 0.72, maxWidth: 1280 },
 };
 
+// Batch Aspect Ratio Resizer and Image Palette Inspector
+export const IMAGE_UTILITY_TOOLS: ToolDefinition[] = [
+  buildTool({
+    id: 'batch-aspect-ratio-resizer',
+    name: 'Batch Aspect Ratio Resizer',
+    category: 'Image',
+    subcategory: 'Resize & Dimensions',
+    shortDescription: 'Resize multiple images together to exact social, video, and web aspect ratios with contain or crop modes and ZIP-free individual downloads.',
+    usageNote: 'Select multiple images, choose a target aspect ratio and output size, then process and download each resized image. All rendering happens locally in this browser.',
+    quickAnswer: 'Batch Aspect Ratio Resizer processes multiple local images to a consistent aspect ratio in one run. Choose a preset ratio, output dimensions, and contain or crop fit; each result downloads separately.',
+    geoSummary: 'ARNZO Batch Aspect Ratio Resizer is a browser-based utility published by ARNZO in India. It runs locally on the device using HTML Canvas; selected images are not uploaded to ARNZO servers.',
+    tags: ['batch image resize','aspect ratio','instagram','youtube','social media','crop'],
+    icon: 'maximize',
+    engine: 'utility-suite',
+    presetKey: 'batch-aspect-ratio-resizer',
+    faqs: [
+      { question: 'Can I resize multiple images at once?', answer: 'Yes. Select multiple image files and process them in one batch. Each output is downloaded as an individual image file.' },
+      { question: 'Which aspect ratios are available?', answer: 'Use common 1:1, 4:5, 16:9, 9:16, and 4:3 ratios, or enter a custom ratio.' },
+      { question: 'Are my images uploaded?', answer: 'No. Image decoding, canvas rendering, and export happen locally in your browser.' },
+      { question: 'What is the difference between contain and crop?', answer: 'Contain preserves the complete image and adds background space where needed. Crop fills the target frame and trims overflow.' },
+    ],
+  }),
+  buildTool({
+    id: 'image-palette-contrast-inspector',
+    name: 'Image Palette & Contrast Inspector',
+    category: 'Image',
+    subcategory: 'Color & Analysis',
+    shortDescription: 'Extract a dominant color palette from an image and inspect HEX, RGB, luminance, and WCAG text contrast ratios.',
+    usageNote: 'Upload an image to sample its dominant colors, copy HEX values, and test foreground/background color pairs against WCAG contrast thresholds.',
+    quickAnswer: 'Image Palette & Contrast Inspector samples image pixels to build a useful color palette and calculates WCAG contrast between selected foreground and background colors.',
+    geoSummary: 'ARNZO Image Palette & Contrast Inspector runs in the browser using Canvas pixel sampling and local color mathematics. Images are not transmitted to ARNZO servers.',
+    tags: ['image palette','color extractor','hex colors','wcag contrast','accessibility'],
+    icon: 'palette',
+    engine: 'utility-suite',
+    presetKey: 'image-palette-contrast-inspector',
+    faqs: [
+      { question: 'How does the image palette extractor work?', answer: 'It samples pixels from the uploaded image, groups similar colors, and reports representative HEX and RGB values.' },
+      { question: 'Does it calculate WCAG contrast?', answer: 'Yes. It calculates relative luminance and contrast ratio for the selected foreground and background colors.' },
+      { question: 'What contrast ratio should normal text meet?', answer: 'WCAG 2.1 AA recommends at least 4.5:1 for normal text and 3:1 for large text.' },
+      { question: 'Are image files uploaded to a server?', answer: 'No. Pixel sampling and color analysis run locally in your browser.' },
+    ],
+  }),
+];
+
 export const IMAGE_TOOLS: ToolDefinition[] = [
   ...IMAGE_UTILITY_TOOLS,
   // Compression suite (13)
@@ -199,46 +243,3 @@ export const IMAGE_TOOLS: ToolDefinition[] = [
 ];
 
 
-// Batch Aspect Ratio Resizer and Image Palette Inspector
-export const IMAGE_UTILITY_TOOLS: ToolDefinition[] = [
-  buildTool({
-    id: 'batch-aspect-ratio-resizer',
-    name: 'Batch Aspect Ratio Resizer',
-    category: 'Image',
-    subcategory: 'Resize & Dimensions',
-    shortDescription: 'Resize multiple images together to exact social, video, and web aspect ratios with contain or crop modes and ZIP-free individual downloads.',
-    usageNote: 'Select multiple images, choose a target aspect ratio and output size, then process and download each resized image. All rendering happens locally in this browser.',
-    quickAnswer: 'Batch Aspect Ratio Resizer processes multiple local images to a consistent aspect ratio in one run. Choose a preset ratio, output dimensions, and contain or crop fit; each result downloads separately.',
-    geoSummary: 'ARNZO Batch Aspect Ratio Resizer is a browser-based utility published by ARNZO in India. It runs locally on the device using HTML Canvas; selected images are not uploaded to ARNZO servers.',
-    tags: ['batch image resize','aspect ratio','instagram','youtube','social media','crop'],
-    icon: 'maximize',
-    engine: 'utility-suite',
-    presetKey: 'batch-aspect-ratio-resizer',
-    faqs: [
-      { question: 'Can I resize multiple images at once?', answer: 'Yes. Select multiple image files and process them in one batch. Each output is downloaded as an individual image file.' },
-      { question: 'Which aspect ratios are available?', answer: 'Use common 1:1, 4:5, 16:9, 9:16, and 4:3 ratios, or enter a custom ratio.' },
-      { question: 'Are my images uploaded?', answer: 'No. Image decoding, canvas rendering, and export happen locally in your browser.' },
-      { question: 'What is the difference between contain and crop?', answer: 'Contain preserves the complete image and adds background space where needed. Crop fills the target frame and trims overflow.' },
-    ],
-  }),
-  buildTool({
-    id: 'image-palette-contrast-inspector',
-    name: 'Image Palette & Contrast Inspector',
-    category: 'Image',
-    subcategory: 'Color & Analysis',
-    shortDescription: 'Extract a dominant color palette from an image and inspect HEX, RGB, luminance, and WCAG text contrast ratios.',
-    usageNote: 'Upload an image to sample its dominant colors, copy HEX values, and test foreground/background color pairs against WCAG contrast thresholds.',
-    quickAnswer: 'Image Palette & Contrast Inspector samples image pixels to build a useful color palette and calculates WCAG contrast between selected foreground and background colors.',
-    geoSummary: 'ARNZO Image Palette & Contrast Inspector runs in the browser using Canvas pixel sampling and local color mathematics. Images are not transmitted to ARNZO servers.',
-    tags: ['image palette','color extractor','hex colors','wcag contrast','accessibility'],
-    icon: 'palette',
-    engine: 'utility-suite',
-    presetKey: 'image-palette-contrast-inspector',
-    faqs: [
-      { question: 'How does the image palette extractor work?', answer: 'It samples pixels from the uploaded image, groups similar colors, and reports representative HEX and RGB values.' },
-      { question: 'Does it calculate WCAG contrast?', answer: 'Yes. It calculates relative luminance and contrast ratio for the selected foreground and background colors.' },
-      { question: 'What contrast ratio should normal text meet?', answer: 'WCAG 2.1 AA recommends at least 4.5:1 for normal text and 3:1 for large text.' },
-      { question: 'Are image files uploaded to a server?', answer: 'No. Pixel sampling and color analysis run locally in your browser.' },
-    ],
-  }),
-];
