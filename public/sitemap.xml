@@ -5,6 +5,7 @@
   <url><loc>https://tools.arnzo.com/ecosystem/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/privacy/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/contact/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/category/audio-and-video</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://tools.arnzo.com/category/business-and-operations</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://tools.arnzo.com/category/image</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://tools.arnzo.com/category/developer-and-code</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -1053,6 +1054,16 @@
   <url><loc>https://tools.arnzo.com/tools/operations-vendor-single-source-risk-scorer-audit-checklist</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/operations-vendor-single-source-risk-scorer-sensitivity-matrix</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/operations-vendor-single-source-risk-scorer-threshold-validator</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/image-to-base64-converter</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/image-dimensions-inspector</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/image-color-picker</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/image-watermark-tool</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/image-border-maker</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/image-exif-metadata-viewer</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/image-exif-metadata-remover</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/exam-photo-signature-compressor</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/batch-aspect-ratio-resizer</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/image-palette-contrast-inspector</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/image-compressor</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://tools.arnzo.com/tools/compress-image-20kb</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/compress-image-50kb</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -1209,6 +1220,9 @@
   <url><loc>https://tools.arnzo.com/tools/robots-txt-gen</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/sitemap-url-check</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/cloudflare-redirect-gen</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/slug-serp-snippet-previewer</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/markdown-toc-generator</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/side-by-side-text-diff</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/text-case-counter</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://tools.arnzo.com/tools/uppercase-converter</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/lowercase-converter</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -1349,6 +1363,7 @@
   <url><loc>https://tools.arnzo.com/tools/css-transform-builder</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/dark-surface-delta</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/tailwind-arbitrary-color</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/browser-audio-recorder</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/percent-of-number</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://tools.arnzo.com/tools/percent-increase</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/percent-decrease</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -1429,6 +1444,7 @@
   <url><loc>https://tools.arnzo.com/tools/overtime-pay-calc</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/monthly-to-weekly-pay</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/server-uptime-sla</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/sound-countdown-timer</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/mm-to-cm-converter</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/mm-to-m-converter</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/mm-to-km-converter</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -2029,4 +2045,11 @@
   <url><loc>https://tools.arnzo.com/tools/ghz-to-hz-converter</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/ghz-to-khz-converter</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tools.arnzo.com/tools/ghz-to-mhz-converter</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/video-metadata-inspector</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/video-frame-extractor</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/video-dimension-calculator</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/audio-metadata-inspector</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/audio-waveform-visualizer</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/audio-level-analyzer</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tools.arnzo.com/tools/local-neural-text-to-speech</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

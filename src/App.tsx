@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Footer } from '@/src/components/Footer';
 import { Header, type AppSection } from '@/src/components/Header';
 import { HubView } from '@/src/components/HubView';
+import { PwaBottomNav } from '@/src/components/PwaBottomNav';
 import { Sidebar } from '@/src/components/Sidebar';
 import { ToolWorkspace } from '@/src/components/ToolWorkspace';
 import {
@@ -26,6 +27,7 @@ import {
   type EditorialPageType,
 } from '@/src/utils/seo';
 import { clearRecentTools, getRecentToolIds, recordRecentToolId } from '@/src/utils/storage';
+import { usePwa } from '@/src/utils/usePwa';
 
 const LazyAboutPage = lazy(() =>
   import('@/src/components/AboutPage').then((m) => ({ default: m.AboutPage })),
@@ -92,6 +94,7 @@ export default function App() {
   const [activeToolId, setActiveToolId] = useState<string | null>(initialLoc.toolId);
   const [recentIds, setRecentIds] = useState<string[]>(() => getRecentToolIds());
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const { isStandalone, canInstall, promptInstall } = usePwa();
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -468,6 +471,11 @@ export default function App() {
               onSortModeChange={setSortMode}
               onSelectTool={handleSelectTool}
               onResetFilters={handleResetFilters}
+              onTriggerSearch={handleTriggerSearch}
+              isStandalone={isStandalone}
+              canInstallPwa={canInstall}
+              onInstallPwa={promptInstall}
+              recentCount={recentIds.length}
             />
           )}
         </main>
@@ -478,6 +486,17 @@ export default function App() {
           onNavigateCategories={handleNavigateCategories}
           onNavigatePage={handleNavigatePage}
         />
+
+        {isStandalone && (
+          <PwaBottomNav
+            activeSection={activeSection}
+            onNavigateHome={handleNavigateHome}
+            onNavigateAllTools={handleNavigateAllTools}
+            onTriggerSearch={handleTriggerSearch}
+            onNavigateCategories={handleNavigateCategories}
+            onNavigatePage={(page) => handleNavigatePage(page)}
+          />
+        )}
       </div>
     </div>
   );

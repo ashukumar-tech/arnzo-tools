@@ -1,13 +1,13 @@
 # ARNZO Tools
 
-> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 2016 published tools across 8 categories executed locally in your browser.
+> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 2038 published tools across 9 categories executed locally in your browser.
 
 ## Parent Organization & Identity
 - Parent Brand: ARNZO (ARNZO Technologies)
 - Parent Website: https://arnzo.com/
 - Platform URL: https://tools.arnzo.com/
 - Location: New Delhi, India
-- Contact: contact@arnzo.com
+- Contact: contact@ranzo.com
 
 ## Platform Pages
 - [Home](https://tools.arnzo.com/)
@@ -17,19 +17,20 @@
 - [Contact](https://tools.arnzo.com/contact/)
 
 ## Processing Architecture & Privacy Audit
-- Audited Published Tools: 2016
-- Entirely client-side: 2016
+- Audited Published Tools: 2038
+- Entirely client-side: 2038
 - Execution APIs: HTML5 Canvas 2D, Web Crypto API, and deterministic browser JavaScript.
 - Storage & Telemetry: Stores up to 8 recent tool IDs in localStorage (`arnzo_recent_tools_v1`); optional cookieless Cloudflare Web Analytics loads only when explicitly configured via environment token.
 - External Requests on Page Load: Static font stylesheets (fonts.googleapis.com / fonts.gstatic.com) and Cloudflare Pages CDN static delivery.
 
 ## Tool Categories
+- [Audio & Video (8 tools)](https://tools.arnzo.com/category/audio-and-video)
 - [Business & Operations (1040 tools)](https://tools.arnzo.com/category/business-and-operations)
-- [Image (67 tools)](https://tools.arnzo.com/category/image)
+- [Image (77 tools)](https://tools.arnzo.com/category/image)
 - [Developer & Code (89 tools)](https://tools.arnzo.com/category/developer-and-code)
 - [Converters (600 tools)](https://tools.arnzo.com/category/converters)
-- [Calculators (80 tools)](https://tools.arnzo.com/category/calculators)
-- [Text & Writing (50 tools)](https://tools.arnzo.com/category/text-and-writing)
+- [Calculators (81 tools)](https://tools.arnzo.com/category/calculators)
+- [Text & Writing (53 tools)](https://tools.arnzo.com/category/text-and-writing)
 - [Color & CSS (50 tools)](https://tools.arnzo.com/category/color-and-css)
 - [Security (40 tools)](https://tools.arnzo.com/category/security)
 
@@ -55,7 +56,7 @@
 - [LLM API Token Spend & Prompt Cache Estimator](https://tools.arnzo.com/tools/llm-token-api-cost): LLM API Token Spend & Prompt Cache Estimator is a free, browser-native ai utility on ARNZO that helps users project daily and 30-day monthly LLM API costs from token counts, request volume, and prompt caching discounts. Everything executes locally in your browser with zero server uploads.
 - [Image Compressor](https://tools.arnzo.com/tools/image-compressor): Image Compressor is a free, browser-native compression utility on ARNZO that helps users reduce PNG, JPEG, and WebP file sizes with real-time Canvas quality and width controls. Everything executes locally in your browser with zero server uploads.
 - [Image Resizer](https://tools.arnzo.com/tools/image-resizer): Image Resizer is a free, browser-native resize & dimensions utility on ARNZO that helps users resize images to exact pixel dimensions or percentage presets with locked aspect ratio. Everything executes locally in your browser with zero server uploads.
-- [Image Format Converter](https://tools.arnzo.com/tools/image-format-converter): Image Format Converter is a free, browser-native format conversion utility on ARNZO that helps users convert images seamlessly between PNG, JPEG, and WebP with transparency matte options. Everything executes locally in your browser with zero server uploads.
+- [WebP & AVIF Image Converter](https://tools.arnzo.com/tools/image-format-converter): WebP & AVIF Image Converter is a free, browser-native format conversion utility on ARNZO that helps users convert PNG, JPEG, WebP, and browser-decodable AVIF images to WebP or AVIF with adjustable quality. AVIF export requires browser encoder support. Everything executes locally in your browser with zero server uploads.
 - [Image Filters & Adjustments](https://tools.arnzo.com/tools/image-filters-editor): Image Filters & Adjustments is a free, browser-native filters & transform utility on ARNZO that helps users apply grayscale, sepia, blur, brightness, contrast, rotation, and flip transforms locally. Everything executes locally in your browser with zero server uploads.
 - [JSON Formatter & Validator](https://tools.arnzo.com/tools/json-formatter): JSON Formatter & Validator is a free, browser-native json & data utility on ARNZO that helps users pretty-print, minify, sort keys, and validate JSON payloads with syntax line/column error reporting. Everything executes locally in your browser with zero server uploads.
 - [Base64 Encoder](https://tools.arnzo.com/tools/base64-encode): Base64 Encoder is a free, browser-native encoding utility on ARNZO that helps users encode UTF-8 text safely into standard Base64 strings in your browser. Everything executes locally in your browser with zero server uploads.

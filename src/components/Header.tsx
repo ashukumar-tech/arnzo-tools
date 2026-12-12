@@ -1,4 +1,4 @@
-import { Menu, Search } from 'lucide-react';
+import { Mail, Menu, Search } from 'lucide-react';
 import { ArnzoLogo } from '@/src/components/ArnzoLogo';
 import { BRAND_INFO } from '@/src/data/brand';
 
@@ -27,21 +27,21 @@ export function Header({
     typeof navigator !== 'undefined' && /mac/i.test(navigator.platform || navigator.userAgent);
 
   const navLinkClass = (isActive: boolean) =>
-    `text-xs font-medium py-1 transition-colors whitespace-nowrap shrink-0 border-b ${
+    `text-xs font-medium py-1 transition-colors whitespace-nowrap shrink-0 border-b-2 ${
       isActive
-        ? 'text-[#F8FAFC] border-[#38BDF8]'
-        : 'text-[#94A3B8] border-transparent hover:text-[#F8FAFC] hover:border-white/25'
+        ? 'text-[#F5F5F5] border-[#FF0033]'
+        : 'text-[#A3A3A3] border-transparent hover:text-[#F5F5F5] hover:border-[#292929]'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 h-14 bg-[#0B0D10]/95 backdrop-blur-md border-b border-white/[0.08] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8">
+    <header className="sticky top-0 z-30 h-14 bg-[#090B0E]/95 backdrop-blur-md border-b border-[#292929] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8 pt-[env(safe-area-inset-top)]">
       {/* Zone 1: Brand Lockup (ARNZO Logo + ARNZO Tools + subtle by ARNZO parent attribution) */}
       <div className="flex items-center gap-3 min-w-0 shrink-0">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="lg:hidden inline-flex items-center justify-center rounded-lg border border-white/[0.08] bg-[#14181F] h-9 w-9 text-[#CBD5E1] hover:text-white transition-colors shrink-0"
+          className="lg:hidden inline-flex items-center justify-center rounded-lg border border-[#292929] bg-[#141414] h-9 w-9 text-[#F5F5F5] hover:border-[#FF0033]/50 transition-colors shrink-0"
         >
           <Menu className="h-4 w-4" />
         </button>
@@ -55,7 +55,7 @@ export function Header({
                 onNavigateHome();
               }
             }}
-            className="inline-flex items-center gap-2.5 text-sm font-display font-semibold tracking-tight text-[#F8FAFC] hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 text-sm font-display font-semibold tracking-tight text-[#F5F5F5] hover:text-[#FF0033] transition-colors whitespace-nowrap shrink-0"
           >
             <ArnzoLogo className="h-7 w-7 shrink-0" />
             <span>{BRAND_INFO.platformName}</span>
@@ -123,19 +123,34 @@ export function Header({
         </a>
       </nav>
 
-      {/* Zone 3: Primary Search / Quick Find Action */}
-      <div className="flex items-center shrink-0">
+      {/* Zone 3: Search & Contact CTA */}
+      <div className="flex items-center gap-2.5 shrink-0">
         <button
           type="button"
           onClick={onTriggerSearch}
-          className="inline-flex items-center gap-2 rounded-lg border border-white/[0.1] bg-[#14181F] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white hover:border-white/25 transition-colors whitespace-nowrap shrink-0"
+          aria-label="Search tools"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#292929] bg-[#141414] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:border-[#FF0033]/60 transition-colors whitespace-nowrap shrink-0"
         >
-          <Search className="h-3.5 w-3.5 text-[#8A94A6]" />
-          <span>Search</span>
-          <kbd className="hidden sm:inline rounded bg-[#1A2029] px-1.5 py-0.5 font-mono text-[10px] text-[#7B8598]">
+          <Search className="h-3.5 w-3.5 text-[#A3A3A3]" />
+          <span className="hidden sm:inline">Search</span>
+          <kbd className="hidden md:inline rounded bg-[#1B1B20] px-1.5 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
             {isMac ? '⌘K' : 'Ctrl K'}
           </kbd>
         </button>
+
+        <a
+          href="/contact/"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+              e.preventDefault();
+              onNavigatePage('contact');
+            }
+          }}
+          className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#FF0033] hover:bg-[#B80024] px-3 py-1.5 text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0"
+        >
+          <Mail className="h-3.5 w-3.5" />
+          <span>Contact</span>
+        </a>
       </div>
     </header>
   );
