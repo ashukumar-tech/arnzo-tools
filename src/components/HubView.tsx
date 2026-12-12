@@ -71,7 +71,7 @@ export function HubView({
   const activeCategoryMeta = selectedCategory !== 'All' ? CATEGORY_MAP[selectedCategory] : null;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       {/* Intro Hero Header */}
       <section className="space-y-2.5 max-w-3xl">
         <div className="text-xs text-[#8A94A6]">
@@ -102,7 +102,7 @@ export function HubView({
                     onSelectCategory(relCat);
                   }
                 }}
-                className="text-[#CBD5E1] hover:text-[#38BDF8] transition-colors"
+                className="text-[#CBD5E1] hover:text-[#FF0033] transition-colors"
               >
                 {relCat}
               </a>
@@ -151,14 +151,14 @@ export function HubView({
                       onSelectCategory(cat.id);
                     }
                   }}
-                  className="rounded-xl bg-[#14181F] border border-white/[0.08] p-4 hover:border-[#38BDF8]/40 hover:bg-[#171C24] transition-colors flex flex-col justify-between gap-2"
+                  className="rounded-xl bg-[#111114] border border-white/[0.08] p-4 hover:border-[#FF0033]/40 hover:bg-[#1B1B20] transition-colors flex flex-col justify-between gap-2"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-semibold text-[#F8FAFC] truncate">
                         {cat.name}
                       </span>
-                      <span className="font-mono text-xs tabular-nums text-[#38BDF8]">
+                      <span className="font-mono text-xs tabular-nums text-[#FF0033]">
                         {categoryCounts[cat.id] ?? 0}
                       </span>
                     </div>
@@ -192,11 +192,11 @@ export function HubView({
                       onSelectTool(tool);
                     }
                   }}
-                  className="group inline-flex items-center gap-2 rounded-lg bg-[#14181F] border border-white/[0.08] px-3 py-2 text-xs font-medium text-[#E6E9EF] hover:border-[#38BDF8]/50 hover:bg-[#181E28] transition-colors whitespace-nowrap shrink-0"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-[#111114] border border-white/[0.08] px-3 py-2 text-xs font-medium text-[#E6E9EF] hover:border-[#FF0033]/50 hover:bg-[#181E28] transition-colors whitespace-nowrap shrink-0"
                 >
                   <ToolIcon
                     icon={tool.icon}
-                    className="h-3.5 w-3.5 text-[#8A94A6] group-hover:text-[#38BDF8] transition-colors"
+                    className="h-3.5 w-3.5 text-[#8A94A6] group-hover:text-[#FF0033] transition-colors"
                   />
                   <span>{tool.name}</span>
                   <ArrowRight className="h-3 w-3 text-[#64748B] group-hover:text-[#CBD5E1] group-hover:translate-x-0.5 transition-transform" />
@@ -215,8 +215,8 @@ export function HubView({
             onClick={() => onSelectSubcategory('All')}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
               selectedSubcategory === 'All'
-                ? 'border-[#38BDF8]/50 bg-[#38BDF8]/10 text-[#F8FAFC]'
-                : 'border-white/[0.08] bg-[#14181F] text-[#94A3B8] hover:text-white'
+                ? 'border-[#FF0033]/50 bg-[#FF0033]/10 text-[#F8FAFC]'
+                : 'border-white/[0.08] bg-[#111114] text-[#94A3B8] hover:text-white'
             }`}
           >
             All {selectedCategory}
@@ -228,8 +228,8 @@ export function HubView({
               onClick={() => onSelectSubcategory(sub)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
                 selectedSubcategory === sub
-                  ? 'border-[#38BDF8]/50 bg-[#38BDF8]/10 text-[#F8FAFC]'
-                  : 'border-white/[0.08] bg-[#14181F] text-[#94A3B8] hover:text-white'
+                  ? 'border-[#FF0033]/50 bg-[#FF0033]/10 text-[#F8FAFC]'
+                  : 'border-white/[0.08] bg-[#111114] text-[#94A3B8] hover:text-white'
               }`}
             >
               {sub}
@@ -259,7 +259,7 @@ export function HubView({
           <div
             role="tablist"
             aria-label="Filter and sort tools"
-            className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#14181F] border border-white/[0.08] self-start sm:self-auto"
+            className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#111114] border border-white/[0.08] self-start sm:self-auto"
           >
             {SORT_TABS.map((tab) => {
               const active = sortMode === tab.id;
@@ -302,7 +302,7 @@ export function HubView({
                       setPage((p) => Math.max(1, p - 1));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#14181F] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#111114] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white disabled:opacity-40"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Previous
@@ -317,7 +317,7 @@ export function HubView({
                       setPage((p) => Math.min(totalPages, p + 1));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#14181F] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#111114] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] hover:text-white disabled:opacity-40"
                   >
                     Next
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -327,7 +327,7 @@ export function HubView({
             )}
           </>
         ) : (
-          <div className="rounded-xl bg-[#14181F] border border-white/[0.08] px-6 py-12 text-center space-y-3">
+          <div className="rounded-xl bg-[#111114] border border-white/[0.08] px-6 py-12 text-center space-y-3">
             <p className="text-sm font-medium text-[#E6E9EF]">
               {sortMode === 'recent'
                 ? 'No recently used tools yet.'
