@@ -174,6 +174,7 @@ export default function App() {
       'Text & Writing': 0,
       'Color & CSS': 0,
       Security: 0,
+      'Audio & Video': 0,
     };
     for (const tool of PUBLISHED_TOOLS) {
       counts[tool.category] = (counts[tool.category] ?? 0) + 1;
