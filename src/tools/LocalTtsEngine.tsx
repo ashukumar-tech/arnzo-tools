@@ -80,15 +80,47 @@ export default function LocalTtsEngine({ tool }: ToolEngineProps) {
     try {
       const piper = await import('@mintplex-labs/piper-tts-web') as unknown as PiperModule;
       configureOfficialVoiceModels(piper);
-      await piper.download(voiceId, (update) => {
-        if (update.total && update.total > 0 && update.loaded !== undefined) {
-          const percent = Math.min(100, Math.round(update.loaded / update.total * 100));
-          setProgress(percent);
-          setStatus(`Downloading voice model… ${percent}%`);
-        } else {
-          setStatus('Downloading voice model from Hugging Face…');
+      // Download and persist both files ourselves. The upstream helper does not await
+      // its OPFS writes, so it can report completion before the model is actually stored.
+      const modelPath = MODEL_PATHS[voiceId];
+      const modelUrl = new URL(`../../../../rhasspy/piper-voices/resolve/main/${modelPath}`, 'https://huggingface.co/diffusionstudio/piper-voices/resolve/main/').toString();
+      const metadataUrl = `${modelUrl}.json`;
+      const opfs = await (navigator.storage as Storage & { getDirectory: () => Promise<any> }).getDirectory();
+      const directory = await opfs.getDirectoryHandle('piper', { create: true });
+
+      const saveResponse = async (url: string, reportProgress: boolean) => {
+        const response = await fetch(url);
+        if (!response.ok || !response.body) {
+          throw new Error(`Model server returned HTTP ${response.status} for ${url.split('/').pop()}`);
         }
-      });
+        const fileName = new URL(url).pathname.split('/').pop();
+        if (!fileName) throw new Error('Invalid model file name.');
+        const file = await directory.getFileHandle(fileName, { create: true });
+        const writable = await file.createWritable();
+        const reader = response.body.getReader();
+        const total = Number(response.headers.get('Content-Length') || 0);
+        let loaded = 0;
+        try {
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            await writable.write(value);
+            loaded += value.byteLength;
+            if (reportProgress && total > 0) {
+              const percent = Math.min(99, Math.round((loaded / total) * 100));
+              setProgress(percent);
+              setStatus(`Downloading voice model… ${percent}%`);
+            }
+          }
+          await writable.close();
+        } catch (error) {
+          await writable.abort().catch(() => undefined);
+          throw error;
+        }
+      };
+
+      await saveResponse(modelUrl, true);
+      await saveResponse(metadataUrl, false);
       const stored = await refreshCache(piper);
       if (!stored.includes(voiceId)) throw new Error('Download finished but model was not found in browser storage. Check available storage and retry.');
       setProgress(100);
