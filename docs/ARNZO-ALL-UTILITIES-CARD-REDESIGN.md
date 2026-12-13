@@ -173,3 +173,93 @@ Do not introduce a new backend, auth, analytics, external service, or paid desig
 - Report exact files, test results, head SHA, and PR status.
 
 **Success means:** when a visitor reaches “All utilities”, the cards feel as polished as the rest of the new ARNZO interface, but remain easy to scan, compare, star, and open.
+
+
+---
+
+## 11. Additional mandatory scope — ARNZO PDF Suite cards
+
+The supplied screenshot also shows the **Free PDF tools / ARNZO PDF Suite** section using plain generic rectangles. These must receive the same level of visual polish in this phase. Do not fix only the All utilities grid and leave PDF cards behind.
+
+### Current implementation
+
+The component is:
+`src/components/PdfToolsDirectory.tsx`
+
+It currently renders eight dedicated PDF tool links:
+- Merge PDF
+- Split PDF
+- Compress PDF
+- Rotate PDF
+- Delete PDF Pages
+- Extract PDF Pages
+- JPG to PDF
+- PDF to PNG
+
+It also links to the dedicated `https://pdf.arnzo.com/` site.
+
+### Required PDF visual redesign
+
+Build a premium **PDF action card** variant that belongs to the ARNZO card design system but has a clear document/PDF identity.
+
+Each PDF card should include:
+- A distinctive PDF/document icon tile; use appropriate Lucide icons or a restrained PDF glyph treatment.
+- A refined layered charcoal surface with a very subtle crimson document/accent highlight.
+- A fine rim/border and tasteful elevation.
+- Clear title typography and readable supporting description.
+- A small PDF context label or supported-action label only when useful.
+- A polished arrow/open affordance.
+- Consistent card sizing, padding, alignment, and spacing.
+- Smooth hover elevation, focus-visible and pressed states.
+- Strong readability without visual clutter.
+
+The PDF Suite section header should also feel intentional:
+- Keep the ARNZO PDF Suite identity and section title.
+- Improve the layout of the heading, subtitle, and “Open PDF Suite” action.
+- Make it feel like a distinct product collection inside ARNZO Tools, not a plain block of external links.
+- A tasteful header icon treatment or subtle accent panel is appropriate.
+- Do not let the section dominate the All utilities directory.
+
+### PDF functional preservation
+
+- Keep the exact eight existing PDF tool names, descriptions, and destination URLs unless a broken link is discovered and verified.
+- Keep external navigation behavior (`target="_blank"` and `rel="noopener noreferrer"`) as appropriate.
+- Keep “Open PDF Suite” linked to `https://pdf.arnzo.com/`.
+- Do not claim PDF tools process files locally, work offline, or never upload files unless each specific PDF tool's actual implementation and privacy behavior have been independently verified.
+- Do not duplicate PDF tool implementations inside ARNZO Tools. They belong to the separate PDF site.
+- Do not invent additional PDF tools or change the destination slugs.
+- Use semantic accessible links, visible keyboard focus, and adequate touch targets.
+
+### Placement and responsive design
+
+- Keep the PDF Suite section in its existing useful position in the homepage overview.
+- Desktop: four cards per row where width allows.
+- Tablet: two cards per row.
+- Mobile: one card per row (two only if text remains comfortably readable).
+- Do not create horizontal scroll or clipped descriptions.
+- Maintain a consistent visual system with All utilities cards, but distinguish PDF cards through their document-specific icon and identity.
+
+### PDF acceptance criteria
+
+- [ ] All eight PDF cards have the new premium visual treatment.
+- [ ] PDF cards look visually coherent with the upgraded All utilities cards.
+- [ ] PDF section header and Open PDF Suite action are polished.
+- [ ] All eight external destinations remain exact and functional.
+- [ ] The main PDF Suite destination remains `https://pdf.arnzo.com/`.
+- [ ] No unsupported privacy/local-processing claim is introduced.
+- [ ] Links work with mouse, keyboard, and touch.
+- [ ] Desktop, tablet, and mobile screenshots are captured.
+- [ ] No console errors, failed requests, or horizontal overflow.
+
+### Final combined deliverable
+
+This phase is not complete until BOTH are redesigned:
+1. All utilities directory ToolCards (`ToolCard.tsx` / `HubView.tsx`).
+2. ARNZO PDF Suite cards (`PdfToolsDirectory.tsx`).
+
+The final before/after screenshot set must show:
+- All utilities directory grid.
+- PDF Suite card section.
+- Mobile versions of both.
+
+Keep these as a focused visual pass. Preserve the previous Quick Actions, Favorites, Purpose Explorer, Tool Families, search, routing, SEO, and PWA work.
