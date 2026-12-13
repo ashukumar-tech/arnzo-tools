@@ -1,6 +1,6 @@
 # ARNZO Tools
 
-> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 2038 published tools across 9 categories executed locally in your browser.
+> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 1238 published tools across 9 categories executed locally in your browser.
 
 ## Parent Organization & Identity
 - Parent Brand: ARNZO (ARNZO Technologies)
@@ -17,15 +17,15 @@
 - [Contact](https://tools.arnzo.com/contact/)
 
 ## Processing Architecture & Privacy Audit
-- Audited Published Tools: 2038
-- Entirely client-side: 2038
+- Audited Published Tools: 1238
+- Entirely client-side: 1238
 - Execution APIs: HTML5 Canvas 2D, Web Crypto API, and deterministic browser JavaScript.
 - Storage & Telemetry: Stores up to 8 recent tool IDs in localStorage (`arnzo_recent_tools_v1`); optional cookieless Cloudflare Web Analytics loads only when explicitly configured via environment token.
 - External Requests on Page Load: Static font stylesheets (fonts.googleapis.com / fonts.gstatic.com) and Cloudflare Pages CDN static delivery.
 
 ## Tool Categories
 - [Audio & Video (8 tools)](https://tools.arnzo.com/category/audio-and-video)
-- [Business & Operations (1040 tools)](https://tools.arnzo.com/category/business-and-operations)
+- [Business & Operations (240 tools)](https://tools.arnzo.com/category/business-and-operations)
 - [Image (77 tools)](https://tools.arnzo.com/category/image)
 - [Developer & Code (89 tools)](https://tools.arnzo.com/category/developer-and-code)
 - [Converters (600 tools)](https://tools.arnzo.com/category/converters)

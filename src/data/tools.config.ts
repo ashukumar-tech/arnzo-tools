@@ -49,8 +49,13 @@ const ALL_DECLARED_TOOLS: ToolDefinition[] = [
 /**
  * Only READY and PUBLISHED tools are exposed in public UI, search, routing, and sitemap.
  */
+const REPETITIVE_BUSINESS_SUFFIX_RE =
+  /-(template-generator|audit-checklist|sensitivity-matrix|threshold-validator)$/;
+
 export const PUBLISHED_TOOLS: ToolDefinition[] = ALL_DECLARED_TOOLS.filter(
-  (tool) => tool.status === 'READY' || tool.status === 'PUBLISHED',
+  (tool) =>
+    (tool.status === 'READY' || tool.status === 'PUBLISHED') &&
+    !(tool.engine === 'business-suite' && REPETITIVE_BUSINESS_SUFFIX_RE.test(tool.slug)),
 );
 
 export const TOOLS_REGISTRY: ToolDefinition[] = PUBLISHED_TOOLS;
