@@ -1,13 +1,381 @@
 {
-  "generatedAt": "2026-12-13T21:30:41.326Z",
+  "generatedAt": "2026-12-13T21:38:47.837Z",
+  "auditScope": "Automated structural, uniqueness, placeholder, and claim-consistency checks across hydrated records. Does NOT constitute manual domain-expert verification.",
   "totalAudited": 3000,
   "stateCounts": {
-    "GOOD": 3000,
-    "NEEDS_IMPROVEMENT": 0,
+    "STRUCTURALLY_COMPLETE": 2999,
+    "NEEDS_IMPROVEMENT": 1,
     "THIN": 0,
     "DUPLICATED": 0,
     "INACCURATE": 0,
-    "BROKEN_OR_UNVERIFIED": 0
+    "UNVERIFIED": 0
   },
-  "sampleNonGood": []
+  "repeatedExampleSets": 4,
+  "manualVerificationStatus": {
+    "automatedChecksRun": 3000,
+    "humanExpertReviewed": 0,
+    "highRiskManualReviewQueueSize": 481
+  },
+  "highRiskReviewQueueSample": [
+    {
+      "id": "gst-cgst-sgst-igst",
+      "name": "GST Tax Split Calculator (CGST / SGST / IGST)",
+      "route": "/tools/gst-cgst-sgst-igst",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "gst-itc-net-payable",
+      "name": "GST Net Payable & ITC Offset Calculator",
+      "route": "/tools/gst-itc-net-payable",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "invoice-line-totalizer",
+      "name": "Multi-Line Invoice & Tax Totalizer",
+      "route": "/tools/invoice-line-totalizer",
+      "category": "Business & Operations",
+      "riskDomain": "Invoicing"
+    },
+    {
+      "id": "ctc-takehome-estimator",
+      "name": "Annual CTC to Monthly Take-Home Estimator",
+      "route": "/tools/ctc-takehome-estimator",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "contractor-vs-fte-cost",
+      "name": "Contractor Hourly vs. Burdened FTE Cost",
+      "route": "/tools/contractor-vs-fte-cost",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "keyspace-crack-time",
+      "name": "Keyspace Entropy & Hash Crack Time Estimator",
+      "route": "/tools/keyspace-crack-time",
+      "category": "Business & Operations",
+      "riskDomain": "Cybersecurity"
+    },
+    {
+      "id": "accounting-macrs-tax-depreciation-lookup",
+      "name": "MACRS Tax Depreciation Lookup",
+      "route": "/tools/accounting-macrs-tax-depreciation-lookup",
+      "category": "Business & Operations",
+      "riskDomain": "Accounting"
+    },
+    {
+      "id": "finance-treasury-yield-vs-t-bill-after-tax",
+      "name": "Treasury Yield vs T-Bill After-Tax",
+      "route": "/tools/finance-treasury-yield-vs-t-bill-after-tax",
+      "category": "Business & Operations",
+      "riskDomain": "Finance"
+    },
+    {
+      "id": "gst-reverse-charge-mechanism-rcm-gst",
+      "name": "Reverse Charge Mechanism (RCM) GST",
+      "route": "/tools/gst-reverse-charge-mechanism-rcm-gst",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "gst-composition-scheme-turnover-tax",
+      "name": "Composition Scheme Turnover Tax",
+      "route": "/tools/gst-composition-scheme-turnover-tax",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "gst-e-way-bill-distance-validity-helper",
+      "name": "E-Way Bill Distance Validity Helper",
+      "route": "/tools/gst-e-way-bill-distance-validity-helper",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "gst-hsn-sac-slab-verification-guide",
+      "name": "HSN / SAC Slab Verification Guide",
+      "route": "/tools/gst-hsn-sac-slab-verification-guide",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "gst-gstr-2b-itc-mismatch-reconciliation",
+      "name": "GSTR-2B ITC Mismatch Reconciliation",
+      "route": "/tools/gst-gstr-2b-itc-mismatch-reconciliation",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "gst-tcs-e-commerce-operator-deduction",
+      "name": "TCS E-Commerce Operator Deduction",
+      "route": "/tools/gst-tcs-e-commerce-operator-deduction",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "gst-gst-late-fee-interest-calculator",
+      "name": "GST Late Fee & Interest Calculator",
+      "route": "/tools/gst-gst-late-fee-interest-calculator",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "gst-export-lut-zero-rated-refund-calc",
+      "name": "Export LUT Zero-Rated Refund Calc",
+      "route": "/tools/gst-export-lut-zero-rated-refund-calc",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "gst-credit-note-taxable-value-adjuster",
+      "name": "Credit Note Taxable Value Adjuster",
+      "route": "/tools/gst-credit-note-taxable-value-adjuster",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "gst-import-igst-basic-customs-duty",
+      "name": "Import IGST & Basic Customs Duty",
+      "route": "/tools/gst-import-igst-basic-customs-duty",
+      "category": "Business & Operations",
+      "riskDomain": "GST"
+    },
+    {
+      "id": "invoicing-withholding-tds-net-receivable-calc",
+      "name": "Withholding TDS Net Receivable Calc",
+      "route": "/tools/invoicing-withholding-tds-net-receivable-calc",
+      "category": "Business & Operations",
+      "riskDomain": "Invoicing"
+    },
+    {
+      "id": "invoicing-annual-contract-tcv-vs-acv-converter",
+      "name": "Annual Contract TCV vs ACV Converter",
+      "route": "/tools/invoicing-annual-contract-tcv-vs-acv-converter",
+      "category": "Business & Operations",
+      "riskDomain": "Invoicing"
+    },
+    {
+      "id": "payroll-semi-monthly-vs-biweekly-paycheck",
+      "name": "Semi-Monthly vs Biweekly Paycheck",
+      "route": "/tools/payroll-semi-monthly-vs-biweekly-paycheck",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "payroll-gratuity-eligibility-payout-calc",
+      "name": "Gratuity Eligibility & Payout Calc",
+      "route": "/tools/payroll-gratuity-eligibility-payout-calc",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "payroll-bonus-gross-up-tax-calculator",
+      "name": "Bonus Gross-Up Tax Calculator",
+      "route": "/tools/payroll-bonus-gross-up-tax-calculator",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "payroll-prorated-first-month-salary-calc",
+      "name": "Prorated First-Month Salary Calc",
+      "route": "/tools/payroll-prorated-first-month-salary-calc",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "payroll-payroll-funding-cash-reserve-check",
+      "name": "Payroll Funding Cash Reserve Check",
+      "route": "/tools/payroll-payroll-funding-cash-reserve-check",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "payroll-shift-differential-pay-calculator",
+      "name": "Shift Differential Pay Calculator",
+      "route": "/tools/payroll-shift-differential-pay-calculator",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "payroll-expense-reimbursement-tax-split",
+      "name": "Expense Reimbursement Tax Split",
+      "route": "/tools/payroll-expense-reimbursement-tax-split",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "payroll-leave-without-pay-lwp-deduction",
+      "name": "Leave Without Pay (LWP) Deduction",
+      "route": "/tools/payroll-leave-without-pay-lwp-deduction",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "payroll-remote-multi-state-nexus-cost-check",
+      "name": "Remote Multi-State Nexus Cost Check",
+      "route": "/tools/payroll-remote-multi-state-nexus-cost-check",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "payroll-esop-vesting-schedule-shares-helper",
+      "name": "ESOP Vesting Schedule Shares Helper",
+      "route": "/tools/payroll-esop-vesting-schedule-shares-helper",
+      "category": "Business & Operations",
+      "riskDomain": "Payroll"
+    },
+    {
+      "id": "education-student-loan-grace-interest-accrual",
+      "name": "Student Loan Grace Interest Accrual",
+      "route": "/tools/education-student-loan-grace-interest-accrual",
+      "category": "Business & Operations",
+      "riskDomain": "Education"
+    },
+    {
+      "id": "sha1-hash",
+      "name": "SHA-1 Hash Generator",
+      "route": "/tools/sha1-hash",
+      "category": "Developer & Code",
+      "riskDomain": "Hashing"
+    },
+    {
+      "id": "sha256-hash",
+      "name": "SHA-256 Hash Generator",
+      "route": "/tools/sha256-hash",
+      "category": "Developer & Code",
+      "riskDomain": "Hashing"
+    },
+    {
+      "id": "sha384-hash",
+      "name": "SHA-384 Hash Generator",
+      "route": "/tools/sha384-hash",
+      "category": "Developer & Code",
+      "riskDomain": "Hashing"
+    },
+    {
+      "id": "sha512-hash",
+      "name": "SHA-512 Hash Generator",
+      "route": "/tools/sha512-hash",
+      "category": "Developer & Code",
+      "riskDomain": "Hashing"
+    },
+    {
+      "id": "sri-hash-generator",
+      "name": "Subresource Integrity (SRI) Hash",
+      "route": "/tools/sri-hash-generator",
+      "category": "Developer & Code",
+      "riskDomain": "Hashing"
+    },
+    {
+      "id": "jwt-decoder",
+      "name": "JWT Token Decoder",
+      "route": "/tools/jwt-decoder",
+      "category": "Developer & Code",
+      "riskDomain": "Web & APIs"
+    },
+    {
+      "id": "secure-password-generator",
+      "name": "Secure Password Generator",
+      "route": "/tools/secure-password-generator",
+      "category": "Security",
+      "riskDomain": "Passwords & Keys"
+    },
+    {
+      "id": "password-entropy-analyzer",
+      "name": "Password Strength & Entropy Analyzer",
+      "route": "/tools/password-entropy-analyzer",
+      "category": "Security",
+      "riskDomain": "Auditing & Privacy"
+    },
+    {
+      "id": "jwt-expiry-checker",
+      "name": "JWT Expiration (exp) Checker",
+      "route": "/tools/jwt-expiry-checker",
+      "category": "Security",
+      "riskDomain": "Auditing & Privacy"
+    },
+    {
+      "id": "sales-tax-gst",
+      "name": "Sales Tax / GST / VAT Calculator",
+      "route": "/tools/sales-tax-gst",
+      "category": "Calculators",
+      "riskDomain": "Percentage & Finance"
+    },
+    {
+      "id": "loan-emi-calculator",
+      "name": "Loan & EMI Monthly Calculator",
+      "route": "/tools/loan-emi-calculator",
+      "category": "Calculators",
+      "riskDomain": "Percentage & Finance"
+    },
+    {
+      "id": "mortgage-payment-calc",
+      "name": "Mortgage Payment Estimator",
+      "route": "/tools/mortgage-payment-calc",
+      "category": "Calculators",
+      "riskDomain": "Percentage & Finance"
+    },
+    {
+      "id": "hourly-to-salary",
+      "name": "Hourly Wage to Annual Salary",
+      "route": "/tools/hourly-to-salary",
+      "category": "Calculators",
+      "riskDomain": "Percentage & Finance"
+    },
+    {
+      "id": "salary-to-hourly",
+      "name": "Annual Salary to Hourly Rate",
+      "route": "/tools/salary-to-hourly",
+      "category": "Calculators",
+      "riskDomain": "Percentage & Finance"
+    },
+    {
+      "id": "bmi-calculator",
+      "name": "BMI (Body Mass Index) Calculator",
+      "route": "/tools/bmi-calculator",
+      "category": "Calculators",
+      "riskDomain": "Health & Everyday"
+    },
+    {
+      "id": "bmr-calculator",
+      "name": "BMR (Basal Metabolic Rate)",
+      "route": "/tools/bmr-calculator",
+      "category": "Calculators",
+      "riskDomain": "Health & Everyday"
+    },
+    {
+      "id": "ideal-weight-range",
+      "name": "Healthy BMI Weight Range",
+      "route": "/tools/ideal-weight-range",
+      "category": "Calculators",
+      "riskDomain": "Health & Everyday"
+    },
+    {
+      "id": "jwt-generator-hs256",
+      "name": "JWT HS256 Generator",
+      "route": "/tools/jwt-generator-hs256",
+      "category": "Security",
+      "riskDomain": "Tokens & Crypto"
+    },
+    {
+      "id": "file-hash-checksum-verifier",
+      "name": "File Hash & Checksum Verifier",
+      "route": "/tools/file-hash-checksum-verifier",
+      "category": "Security",
+      "riskDomain": "Hashing & Integrity"
+    }
+  ],
+  "flaggedRecords": [
+    {
+      "id": "lorem-ipsum-structured-placeholder-gen",
+      "route": "/tools/lorem-ipsum-structured-placeholder-gen",
+      "qualityState": "NEEDS_IMPROVEMENT",
+      "reasons": [
+        "placeholder-text-detected"
+      ]
+    }
+  ]
 }

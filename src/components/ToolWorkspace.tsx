@@ -21,7 +21,7 @@ interface ToolWorkspaceProps {
 
 function WorkspaceSkeleton() {
   return (
-    <div className="rounded-xl bg-[#141414] border border-[#292929] p-6 space-y-4">
+    <div className="min-h-[340px] rounded-xl bg-[#141414] border border-[#292929] p-6 space-y-4">
       <div className="h-5 w-48 rounded bg-[#1E2530]" />
       <div className="h-44 w-full rounded-lg bg-[#0E1116]" />
       <div className="h-10 w-36 rounded-lg bg-[#1E2530]" />
@@ -31,7 +31,7 @@ function WorkspaceSkeleton() {
 
 function BelowFoldSkeleton() {
   return (
-    <div className="pt-8 border-t border-[#292929] space-y-4">
+    <div className="min-h-[680px] pt-8 border-t border-[#292929] space-y-4">
       <div className="h-4 w-56 rounded bg-[#1E2530]" />
       <div className="h-24 w-full rounded-xl bg-[#141414]" />
     </div>

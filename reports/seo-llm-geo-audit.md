@@ -14,13 +14,17 @@
 
 ## 3. AI Crawler & `robots.txt` Decision Matrix
 
-| Bot / Token | Purpose | Search Visibility Impact | Training Impact | Current Status & Owner Decision |
-|---|---|---|---|---|
-| `Googlebot` | Google Search crawl & indexing | Yes (core Search) | Separate from `Google-Extended` | **Allowed** (`User-agent: * Allow: /`) |
-| `Google-Extended` | Google Gemini/Vertex AI training & grounding controls | Does not control Google Search inclusion | Yes | **Awaiting owner confirmation** (currently inherits `Allow: /`) |
-| `OAI-SearchBot` | ChatGPT Search discovery | Yes (ChatGPT Search) | No direct GPT training control | **Awaiting owner confirmation** |
-| `GPTBot` | OpenAI model training crawl | Not the Search crawler | Yes | **Awaiting owner confirmation** |
-| `Bingbot` | Bing Search & Copilot indexing | Yes | Standard Bing Search | **Allowed** (`User-agent: * Allow: /`) |
+`public/robots.txt` currently uses `User-agent: *` with `Allow: /` and `Sitemap: https://tools.arnzo.com/sitemap.xml`. This means all crawlers listed below are **currently ALLOWED** unless explicitly disallowed.
+
+| Bot / Token | Purpose | Search Visibility Impact | Training Impact | Current Behavior (`robots.txt`) | Desired Policy |
+|---|---|---|---|---|---|
+| `Googlebot` | Google Search crawl & indexing | Yes (core Search) | Separate from `Google-Extended` | **Allowed** (via `*`) | Keep **Allowed** |
+| `Google-Extended` | Google Gemini/Vertex AI training & grounding controls | Does not control Google Search inclusion | Yes | **Allowed** (via `*`) | **Awaiting owner confirmation** (allow vs disallow training) |
+| `OAI-SearchBot` | ChatGPT Search discovery | Yes (ChatGPT Search) | No direct GPT training control | **Allowed** (via `*`) | **Awaiting owner confirmation** |
+| `GPTBot` | OpenAI model training crawl | Not the Search crawler | Yes | **Allowed** (via `*`) | **Awaiting owner confirmation** (allow vs disallow training) |
+| `Bingbot` | Bing Search & Copilot indexing | Yes | Standard Bing Search | **Allowed** (via `*`) | Keep **Allowed** |
+
+> No training-related disallow rules have been added without explicit owner approval.
 
 ## 4. Brand & Contact Confirmation Checklist (Owner Action Required)
 - **Email Mismatch:** `index.html` JSON-LD uses `contact@arnzo.com`, while `src/data/brand.ts` defaults to `contact@ranzo.com`. Owner must confirm the authoritative monitored email so all files can be aligned.

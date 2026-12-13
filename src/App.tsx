@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Footer } from '@/src/components/Footer';
 import { Header, type AppSection } from '@/src/components/Header';
 import { HubView } from '@/src/components/HubView';
@@ -116,6 +116,10 @@ export default function App() {
   const { isStandalone, canInstall, promptInstall } = usePwa();
 
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useLayoutEffect(() => {
+    window.dispatchEvent(new CustomEvent('arnzo-app-ready'));
+  }, []);
 
   useEffect(() => {
     const syncFromUrl = () => {
