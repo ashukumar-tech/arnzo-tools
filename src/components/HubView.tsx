@@ -3,6 +3,7 @@ import { getFavoriteToolIds } from '@/src/utils/favorites';
 import { PUBLISHED_TOOLS } from '@/src/data/tools.config';
 import {
   ArrowRight,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -15,11 +16,17 @@ import {
   Star,
   Zap,
 } from 'lucide-react';
+import { GroupIcon, PurposeCategoryIcon, ToolFamilyIcon } from '@/src/components/DiscoveryIcons';
 import { HubFaqSection } from '@/src/components/HubFaqSection';
 import { ToolCard } from '@/src/components/ToolCard';
 import { ToolIcon } from '@/src/components/ToolIcon';
 import { CATEGORY_DIRECTORY, CATEGORY_MAP, categoryToSlug } from '@/src/data/categories';
 import type { DiscoveryCategory } from '@/src/data/discoveryCategories';
+import {
+  PURPOSE_GROUPS,
+  TOOL_FAMILY_DESCRIPTIONS,
+  type PurposeGroupId,
+} from '@/src/data/purposeGroups';
 import { PdfToolsDirectory } from '@/src/components/PdfToolsDirectory';
 import type { SortFilterMode, ToolCategory, ToolDefinition } from '@/src/types/tool';
 
@@ -90,6 +97,12 @@ export function HubView({
   const [page, setPage] = useState(1);
   const [favoriteIds, setFavoriteIds] = useState<string[]>(() => getFavoriteToolIds());
   const [showAllFavorites, setShowAllFavorites] = useState(false);
+  const [activePurposeGroup, setActivePurposeGroup] = useState<PurposeGroupId | 'all'>('all');
+
+  const browseById = useMemo(
+    () => new Map(browseCategories.map((item) => [item.id, item])),
+    [browseCategories],
+  );
 
   useEffect(() => {
     const sync = () => setFavoriteIds(getFavoriteToolIds());
@@ -402,47 +415,140 @@ export function HubView({
             </div>
           </section>
 
-          {/* Purpose-led discovery taxonomy */}
-          <section id="categories" aria-labelledby="category-dir-heading" className="space-y-3.5">
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 id="category-dir-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">
-                Explore by category
-              </h2>
-              <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
-                {browseCategories.length} categories
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {browseCategories.map((cat) => (
-                <a
-                  key={cat.id}
-                  href={`/browse/${cat.slug}`}
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                      e.preventDefault();
-                      onSelectBrowseCategory(cat.id);
-                    }
-                  }}
-                  className="rounded-xl bg-gradient-to-b from-[#161922] to-[#101218] border border-white/[0.09] p-4 hover:border-[#FF0033]/45 hover:-translate-y-0.5 shadow-[0_8px_22px_-12px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-150 flex flex-col justify-between gap-2"
+          {/* Purpose-led Grouped Bento Explorer */}
+          <section id="categories" aria-labelledby="category-dir-heading" className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div className="space-y-1">
+                <h2 id="category-dir-heading" className="font-display text-base font-semibold text-[#F8FAFC]">
+                  Find the right tool for the work
+                </h2>
+                <p className="text-xs text-[#94A3B8]">
+                  Explore {browseCategories.length} purpose-led categories across{' '}
+                  {totalCount.toLocaleString()}+ published utilities.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter purpose groups">
+                <button
+                  type="button"
+                  onClick={() => setActivePurposeGroup('all')}
+                  aria-pressed={activePurposeGroup === 'all'}
+                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                    activePurposeGroup === 'all'
+                      ? 'border-[#FF0033]/50 bg-[#FF0033]/12 text-[#F8FAFC]'
+                      : 'border-white/[0.08] bg-[#12151C] text-[#94A3B8] hover:text-[#F5F5F5]'
+                  }`}
                 >
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold text-[#F5F5F5] truncate">
-                        {cat.name}
-                      </span>
-                      <span className="font-mono text-xs tabular-nums text-[#FF0033]">
-                        {browseCategoryCounts[cat.id] ?? 0}
-                      </span>
+                  All ({browseCategories.length})
+                </button>
+                {PURPOSE_GROUPS.map((group) => (
+                  <button
+                    key={group.id}
+                    type="button"
+                    onClick={() => setActivePurposeGroup(group.id)}
+                    aria-pressed={activePurposeGroup === group.id}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                      activePurposeGroup === group.id
+                        ? 'border-[#FF0033]/50 bg-[#FF0033]/12 text-[#F8FAFC]'
+                        : 'border-white/[0.08] bg-[#12151C] text-[#94A3B8] hover:text-[#F5F5F5]'
+                    }`}
+                  >
+                    {group.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              {PURPOSE_GROUPS.filter(
+                (group) => activePurposeGroup === 'all' || activePurposeGroup === group.id,
+              ).map((group) => {
+                const items = group.categoryIds
+                  .map((id) => browseById.get(id))
+                  .filter((x): x is DiscoveryCategory => Boolean(x));
+                if (items.length === 0) return null;
+                const groupTotal = items.reduce(
+                  (sum, item) => sum + (browseCategoryCounts[item.id] ?? 0),
+                  0,
+                );
+                const sortedTopIds = new Set(
+                  [...items]
+                    .sort((a, b) => (browseCategoryCounts[b.id] ?? 0) - (browseCategoryCounts[a.id] ?? 0))
+                    .slice(0, items.length >= 6 ? 2 : 1)
+                    .map((i) => i.id),
+                );
+
+                return (
+                  <div
+                    key={group.id}
+                    className="rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#13161F]/90 to-[#0C0E13] p-4 sm:p-5 space-y-4 shadow-[0_12px_30px_-16px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.05)]"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#FF0033]/30 bg-gradient-to-b from-[#23161B] to-[#141418] text-[#FF0033]">
+                          <GroupIcon groupId={group.id} className="h-4 w-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="font-display text-sm font-semibold text-[#F8FAFC] truncate">
+                            {group.name}
+                          </h3>
+                          <p className="text-xs text-[#94A3B8] truncate">{group.description}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0 text-xs font-mono text-[#94A3B8]">
+                        <span>{items.length} categories</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-[#FF0033]">{groupTotal.toLocaleString()} tools</span>
+                      </div>
                     </div>
-                    <p className="text-xs text-[#A3A3A3] line-clamp-2 leading-relaxed">
-                      {cat.description}
-                    </p>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {items.map((cat) => {
+                        const isSpotlight = sortedTopIds.has(cat.id);
+                        return (
+                          <a
+                            key={cat.id}
+                            href={`/browse/${cat.slug}`}
+                            onClick={(e) => {
+                              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                                e.preventDefault();
+                                onSelectBrowseCategory(cat.id);
+                              }
+                            }}
+                            className={`group rounded-xl border p-4 transition-all duration-150 flex flex-col justify-between gap-3 hover:-translate-y-0.5 ${
+                              isSpotlight
+                                ? 'sm:col-span-2 bg-gradient-to-br from-[#191D28] via-[#13161F] to-[#0E1016] border-white/[0.12] hover:border-[#FF0033]/50 shadow-[0_10px_24px_-14px_rgba(225,29,72,0.22),inset_0_1px_0_rgba(255,255,255,0.07)]'
+                                : 'bg-gradient-to-b from-[#151821] to-[#101218] border-white/[0.08] hover:border-[#FF0033]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <span
+                                  className={`flex shrink-0 items-center justify-center rounded-lg border ${
+                                    isSpotlight
+                                      ? 'h-9 w-9 border-[#FF0033]/30 bg-[#FF0033]/10 text-[#FF0033]'
+                                      : 'h-8 w-8 border-white/[0.08] bg-[#1A1E29] text-[#CBD5E1] group-hover:text-[#FF0033] group-hover:border-[#FF0033]/30'
+                                  } transition-colors`}
+                                >
+                                  <PurposeCategoryIcon categoryId={cat.id} className="h-4 w-4" />
+                                </span>
+                                <span className="font-display text-sm font-semibold text-[#F8FAFC] truncate">
+                                  {cat.name}
+                                </span>
+                              </div>
+                              <span className="rounded-md border border-white/[0.08] bg-[#0B0D12] px-2 py-0.5 font-mono text-[11px] tabular-nums text-[#FF0033] shrink-0">
+                                {browseCategoryCounts[cat.id] ?? 0}
+                              </span>
+                            </div>
+                            <p className="text-xs text-[#94A3B8] line-clamp-2 leading-relaxed">
+                              {cat.description}
+                            </p>
+                          </a>
+                        );
+                      })}
+                    </div>
                   </div>
-                  <div className="text-[11px] text-[#64748B] truncate">
-                    Explore tools by task and workflow
-                  </div>
-                </a>
-              ))}
+                );
+              })}
             </div>
           </section>
 
@@ -518,9 +624,20 @@ export function HubView({
       )}
 
       {showOverviewSections && (
-        <section aria-label="Core tool families" className="space-y-2">
-          <h2 className="font-display text-sm font-semibold text-[#F5F5F5]">Core tool families</h2>
-          <div className="flex flex-wrap gap-2">
+        <section aria-labelledby="tool-families-heading" className="space-y-3.5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div className="space-y-1">
+              <h2 id="tool-families-heading" className="font-display text-sm font-semibold text-[#F8FAFC]">
+                Browse by Tool Family
+              </h2>
+              <p className="text-xs text-[#94A3B8]">
+                Grouped by utility type and underlying engine — distinct from purpose-based browsing.
+              </p>
+            </div>
+            <span className="font-mono text-xs text-[#64748B]">{CATEGORY_DIRECTORY.length} families</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {CATEGORY_DIRECTORY.map((cat) => (
               <a
                 key={cat.id}
@@ -531,9 +648,27 @@ export function HubView({
                     onSelectCategory(cat.id);
                   }
                 }}
-                className="rounded-lg border border-[#292929] bg-[#111114] px-3 py-2 text-xs text-[#A3A3A3] hover:border-[#FF0033]/40 hover:text-white"
+                className="group rounded-xl border border-white/[0.08] bg-[#0D0F14] hover:bg-[#131720] hover:border-[#FF0033]/40 p-4 transition-all duration-150 flex items-start justify-between gap-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]"
               >
-                {cat.name} <span className="font-mono text-[#FF0033]">{categoryCounts[cat.id] ?? 0}</span>
+                <div className="flex items-start gap-3 min-w-0">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#161A23] text-[#CBD5E1] group-hover:text-[#FF0033] group-hover:border-[#FF0033]/35 transition-colors">
+                    <ToolFamilyIcon category={cat.id} className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-display text-sm font-semibold text-[#F8FAFC] truncate">
+                        {cat.name}
+                      </span>
+                      <span className="rounded bg-[#191D26] px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-[#FF0033] shrink-0">
+                        {categoryCounts[cat.id] ?? 0}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#94A3B8] line-clamp-2 leading-relaxed">
+                      {TOOL_FAMILY_DESCRIPTIONS[cat.id]}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#64748B] group-hover:text-[#FF0033] transition-colors mt-0.5" />
               </a>
             ))}
           </div>
