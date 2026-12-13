@@ -9,7 +9,7 @@
 - **Content Quality Audit (`reports/content-quality-audit.json`):** Automated structural & uniqueness checks across `3,000` tools: `STRUCTURALLY_COMPLETE: 2,518`, `NEEDS_IMPROVEMENT: 1`, `THIN: 0`, `DUPLICATED: 0`, `INACCURATE: 0`, `UNVERIFIED: 481` (high-risk queue), `Human expert reviewed: 0`.
 
 ## 2. `llms.txt` vs `llms-full.txt`
-- Previously identical; now `public/llms.txt` is a concise platform index and `public/llms-full.txt` is an expanded 3,000-tool directory grouped by family with descriptions and accurate processing disclosures (`2,999 LOCAL_ONLY`, `1 CLIENT_WITH_NETWORK`).
+- Previously identical; now `public/llms.txt` is a concise platform index and `public/llms-full.txt` is an expanded 3,000-tool directory grouped by family with descriptions and accurate processing disclosures (`2,999` static-scan classified browser-local via registry metadata + static source scan, `1` `CLIENT_WITH_NETWORK` TTS tool downloading voice-model weights over HTTPS; runtime network verification performed on `2` representative tools only, with `2,998` tools not individually runtime-tested).
 - Note: Per Google's AI Search guidance, `llms.txt` is not used by Google Search as a ranking or AI visibility signal; maintained solely as a clean optional machine-readable reference.
 
 ## 3. AI Crawler & `robots.txt` Decision Matrix
