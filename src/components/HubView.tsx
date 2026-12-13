@@ -89,6 +89,7 @@ export function HubView({
 }: HubViewProps) {
   const [page, setPage] = useState(1);
   const [favoriteIds, setFavoriteIds] = useState<string[]>(() => getFavoriteToolIds());
+  const [showAllFavorites, setShowAllFavorites] = useState(false);
 
   useEffect(() => {
     const sync = () => setFavoriteIds(getFavoriteToolIds());
@@ -288,29 +289,80 @@ export function HubView({
 
       {showOverviewSections && (
         <>
-          {/* Quick Actions */}
-          <section aria-labelledby="quick-actions-heading" className="space-y-3">
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 id="quick-actions-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">Quick actions</h2>
-              <span className="text-xs text-[#64748B]">Start with a popular tool</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {popularTools.slice(0, 12).map((tool) => (
-                <a
-                  key={tool.id}
-                  href={`/tools/${tool.slug}`}
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                      e.preventDefault();
-                      onSelectTool(tool);
-                    }
-                  }}
-                  className="group inline-flex max-w-full min-w-0 items-center gap-2 rounded-lg border border-[#292929] bg-[#141414] px-3 py-2 text-xs font-medium text-[#E6E9EF] transition-colors hover:border-[#FF0033]/50 hover:bg-[#181E28]"
+          {/* Your Favorite Tools — always visible immediately below Hero */}
+          <section id="starred-tools" aria-labelledby="starred-tools-heading" className="space-y-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <h2 id="starred-tools-heading" className="font-display text-sm font-semibold text-[#F8FAFC]">
+                  Your Favorite Tools
+                </h2>
+                <span className="rounded-full border border-white/[0.1] bg-[#141414] px-2.5 py-0.5 font-mono text-[11px] tabular-nums text-[#CBD5E1]">
+                  {starredTools.length} saved
+                </span>
+              </div>
+              {starredTools.length > 6 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllFavorites((prev) => !prev)}
+                  className="text-xs font-medium text-[#FF0033] hover:underline"
                 >
-                  <ToolIcon icon={tool.icon} className="h-3.5 w-3.5 shrink-0 text-[#A3A3A3] group-hover:text-[#FF0033]" />
-                  <span className="truncate">{tool.name}</span>
-                  <ArrowRight className="h-3 w-3 shrink-0 text-[#64748B]" />
-                </a>
+                  {showAllFavorites ? 'Show less' : `View all saved tools (${starredTools.length})`}
+                </button>
+              )}
+            </div>
+
+            {starredTools.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {(showAllFavorites ? starredTools : starredTools.slice(0, 6)).map((tool) => (
+                  <ToolCard key={tool.id} tool={tool} onSelect={onSelectTool} variant="favorite" />
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-xl border border-dashed border-white/[0.12] bg-gradient-to-b from-[#13161F] to-[#0D0F14] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                <div className="flex items-start sm:items-center gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-400">
+                    <Star className="h-5 w-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
+                      Your favorite tools, one click away.
+                    </h3>
+                    <p className="text-xs text-[#94A3B8]">
+                      Tap the star on any tool card to save it here for quick access.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById('directory-heading');
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#FF0033]/40 bg-[#FF0033]/10 hover:bg-[#FF0033] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors shrink-0"
+                >
+                  <span>Browse tools</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+          </section>
+
+          {/* Quick Actions — Premium Action Cards */}
+          <section aria-labelledby="quick-actions-heading" className="space-y-3.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 id="quick-actions-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">
+                Quick actions
+              </h2>
+              <span className="text-xs text-[#64748B]">Instant-launch daily utilities</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+              {popularTools.slice(0, 8).map((tool) => (
+                <ToolCard
+                  key={tool.id}
+                  tool={tool}
+                  onSelect={onSelectTool}
+                  variant="quick-action"
+                />
               ))}
             </div>
           </section>
@@ -371,7 +423,7 @@ export function HubView({
                       onSelectBrowseCategory(cat.id);
                     }
                   }}
-                  className="rounded-xl bg-[#141414] border border-[#292929] p-4 hover:border-[#FF0033]/40 hover:bg-[#171C24] transition-colors flex flex-col justify-between gap-2"
+                  className="rounded-xl bg-gradient-to-b from-[#161922] to-[#101218] border border-white/[0.09] p-4 hover:border-[#FF0033]/45 hover:-translate-y-0.5 shadow-[0_8px_22px_-12px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-150 flex flex-col justify-between gap-2"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between gap-2">
@@ -534,22 +586,6 @@ export function HubView({
             </select>
           )}
         </div>
-      )}
-
-      {/* Starred / Favorite Tools Section */}
-      {starredTools.length > 0 && (
-        <section aria-labelledby="starred-tools-heading" className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 id="starred-tools-heading" className="font-display text-base font-semibold text-[#F8FAFC]">
-              Starred Tools ({starredTools.length})
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {starredTools.map((tool) => (
-              <ToolCard key={tool.id} tool={tool} onSelect={onSelectTool} variant="featured" />
-            ))}
-          </div>
-        </section>
       )}
 
       {/* Filterable & Sortable Directory Grid */}
