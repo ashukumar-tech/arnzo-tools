@@ -361,6 +361,8 @@ export default function App() {
     setActiveEditorialPage('hub');
     setActiveToolId(null);
     setSelectedCategory('All');
+    setSelectedBrowseCategory(null);
+    setSelectedSubcategory('All');
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', '/');
     }

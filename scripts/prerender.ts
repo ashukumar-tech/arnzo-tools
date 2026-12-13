@@ -155,7 +155,7 @@ function renderBrowseBody(categoryId: string): string {
   const list = PUBLISHED_TOOLS.filter((tool) => getDiscoveryCategoryId(tool) === category.id);
   const featuredLinks = list.slice(0, 80)
     .map((tool) => '<li><a href="/tools/' + escapeHtml(tool.slug) + '">' + escapeHtml(tool.name) + '</a> — ' + escapeHtml(tool.shortDescription) + '</li>')
-    .join('\\n          ');
+    .join('\n          ');
   return `
     <div class="min-h-screen bg-[#0B0D10] text-[#E6E9EF] px-6 py-8 max-w-5xl mx-auto">
       ${renderShellHeader()}

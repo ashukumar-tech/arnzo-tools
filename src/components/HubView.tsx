@@ -661,7 +661,9 @@ export function HubView({
         )}
       </section>
 
-      {selectedCategory === 'All' && <HubFaqSection totalTools={totalCount} />}
+      {selectedCategory === 'All' && !selectedBrowseCategory && (
+        <HubFaqSection totalTools={totalCount} />
+      )}
     </div>
   );
 }
