@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { BRAND_INFO, ECOSYSTEM_PRODUCTS } from '../src/data/brand.ts';
 import { categoryToSlug, TOOL_CATEGORIES } from '../src/data/categories.ts';
+import { getAvailableDiscoveryCategories, getDiscoveryCategoryCounts } from '../src/data/discoveryCategories.ts';
 import { PUBLISHED_TOOLS } from '../src/data/tools.config.ts';
 import { hydrateToolDetails } from '../src/utils/toolContent.ts';
 
@@ -10,6 +11,8 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 
 const EDITORIAL_PATHS = ['/about/', '/ecosystem/', '/privacy/', '/contact/'] as const;
+const BROWSE_CATEGORIES = getAvailableDiscoveryCategories(PUBLISHED_TOOLS);
+const BROWSE_COUNTS = getDiscoveryCategoryCounts(PUBLISHED_TOOLS);
 
 function escapeXml(str: string): string {
   return str
@@ -36,6 +39,10 @@ function generateSitemap(): string {
       priority: '0.9',
       changefreq: 'weekly',
     });
+  }
+
+  for (const category of BROWSE_CATEGORIES) {
+    urls.push({ loc: `${SITE_ORIGIN}/browse/${category.slug}`, priority: '0.85', changefreq: 'weekly' });
   }
 
   for (const tool of PUBLISHED_TOOLS) {
@@ -75,6 +82,10 @@ function generateLlmsTxt(): string {
     const count = PUBLISHED_TOOLS.filter((t) => t.category === cat).length;
     return `- [${cat} (${count} tools)](${SITE_ORIGIN}/category/${categoryToSlug(cat)})`;
   });
+
+  const browseCategoryLines = BROWSE_CATEGORIES.map((category) =>
+    `- [${category.name} (${BROWSE_COUNTS[category.id] ?? 0} tools)](${SITE_ORIGIN}/browse/${category.slug}): ${category.description}`,
+  );
 
   const featuredLines = PUBLISHED_TOOLS.filter((t) => t.featured || t.popular)
     .slice(0, 30)
@@ -116,6 +127,9 @@ function generateLlmsTxt(): string {
     '## Tool Categories',
     ...categoryLines,
     '',
+    '## Browse by Purpose',
+    ...browseCategoryLines,
+    '',
     '## Verified ARNZO Product Ecosystem',
     ...ecosystemLines,
     '',
@@ -128,7 +142,7 @@ function generateLlmsTxt(): string {
   ].join('\n');
 }
 
-const totalSitemapUrls = 1 + EDITORIAL_PATHS.length + TOOL_CATEGORIES.length + PUBLISHED_TOOLS.length;
+const totalSitemapUrls = 1 + EDITORIAL_PATHS.length + TOOL_CATEGORIES.length + BROWSE_CATEGORIES.length + PUBLISHED_TOOLS.length;
 
 fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), generateSitemap(), 'utf8');

@@ -4,12 +4,17 @@ import { ArnzoLogo } from '@/src/components/ArnzoLogo';
 import { ToolIcon } from '@/src/components/ToolIcon';
 import { BRAND_INFO } from '@/src/data/brand';
 import { categoryToSlug } from '@/src/data/categories';
+import type { DiscoveryCategory } from '@/src/data/discoveryCategories';
 import type { ToolCategory, ToolDefinition } from '@/src/types/tool';
 import { searchCategories, searchPublishedTools } from '@/src/utils/searchEngine';
 
 interface SidebarProps {
   categories: ToolCategory[];
   categoryCounts: Record<ToolCategory, number>;
+  browseCategories: DiscoveryCategory[];
+  browseCategoryCounts: Record<string, number>;
+  selectedBrowseCategory: string | null;
+  onSelectBrowseCategory: (categoryId: string) => void;
   allPublishedTools: ToolDefinition[];
   totalCount: number;
   selectedCategory: ToolCategory | 'All';
@@ -31,6 +36,10 @@ interface SidebarProps {
 export function Sidebar({
   categories,
   categoryCounts,
+  browseCategories,
+  browseCategoryCounts,
+  selectedBrowseCategory,
+  onSelectBrowseCategory,
   allPublishedTools,
   totalCount,
   selectedCategory,
@@ -67,6 +76,15 @@ export function Sidebar({
     const filtered = categories.filter((c) => found.has(c));
     return filtered.length > 0 ? filtered : categories;
   }, [categories, searchQuery]);
+
+  const matchingBrowseCategories = useMemo(() => {
+    if (!searchQuery.trim()) return browseCategories;
+    const query = searchQuery.toLowerCase();
+    const filtered = browseCategories.filter(
+      (item) => item.name.toLowerCase().includes(query) || item.description.toLowerCase().includes(query),
+    );
+    return filtered.length > 0 ? filtered : browseCategories;
+  }, [browseCategories, searchQuery]);
 
   const handleSearchKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Escape') {
@@ -126,9 +144,41 @@ export function Sidebar({
 
       {/* Categories & Recents */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
-        <nav aria-label="Tool categories" className="space-y-1">
+        <nav aria-label="Browse by purpose" className="space-y-1">
           <div className="px-2.5 pb-1.5 text-[11px] font-medium text-[#64748B]">
-            Categories ({categories.length})
+            Browse by purpose ({browseCategories.length})
+          </div>
+          {matchingBrowseCategories.map((item) => {
+            const isActive = isInDirectory && selectedBrowseCategory === item.id && !activeToolId;
+            return (
+              <a
+                key={item.id}
+                href={'/browse/' + item.slug}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    onSelectBrowseCategory(item.id);
+                    onCloseMobile();
+                  }
+                }}
+                className={`w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
+                  isActive
+                    ? 'bg-[#1B1B20] text-[#F5F5F5]'
+                    : 'text-[#A3A3A3] hover:bg-[#141414] hover:text-[#E6E9EF]'
+                }`}
+              >
+                <span className="truncate">{item.name}</span>
+                <span className="font-mono text-[11px] tabular-nums text-[#A3A3A3]">
+                  {browseCategoryCounts[item.id] ?? 0}
+                </span>
+              </a>
+            );
+          })}
+        </nav>
+
+        <nav aria-label="Tool families" className="space-y-1">
+          <div className="px-2.5 pb-1.5 text-[11px] font-medium text-[#64748B]">
+            Tool families ({categories.length})
           </div>
           <a
             href="/"

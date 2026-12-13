@@ -13,6 +13,13 @@ import {
   slugToCategory,
   TOOL_CATEGORIES,
 } from '@/src/data/tools.config';
+import {
+  DISCOVERY_CATEGORY_DIRECTORY,
+  getAvailableDiscoveryCategories,
+  getDiscoveryCategoryBySlug,
+  getDiscoveryCategoryCounts,
+  getDiscoveryCategoryId,
+} from '@/src/data/discoveryCategories';
 import type {
   SortFilterMode,
   ToolCategory,
@@ -24,6 +31,7 @@ import {
   applyDocumentSeo,
   buildEditorialPageSeo,
   buildHubSeo,
+  buildBrowseCategorySeo,
   buildToolSeo,
   type EditorialPageType,
 } from '@/src/utils/seo';
@@ -47,6 +55,7 @@ interface ParsedLocation {
   page: 'hub' | EditorialPageType;
   toolId: string | null;
   category: ToolCategory | 'All';
+  browseCategory: string | null;
 }
 
 function parseBrowserLocation(): ParsedLocation {
@@ -54,32 +63,40 @@ function parseBrowserLocation(): ParsedLocation {
     const { pathname, hash } = window.location;
     const cleanPath = pathname.replace(/\/+$/, '') || '/';
 
-    if (cleanPath === '/about') return { page: 'about', toolId: null, category: 'All' };
-    if (cleanPath === '/ecosystem') return { page: 'ecosystem', toolId: null, category: 'All' };
-    if (cleanPath === '/privacy') return { page: 'privacy', toolId: null, category: 'All' };
-    if (cleanPath === '/contact') return { page: 'contact', toolId: null, category: 'All' };
+    if (cleanPath === '/about') return { page: 'about', toolId: null, category: 'All', browseCategory: null };
+    if (cleanPath === '/ecosystem') return { page: 'ecosystem', toolId: null, category: 'All', browseCategory: null };
+    if (cleanPath === '/privacy') return { page: 'privacy', toolId: null, category: 'All', browseCategory: null };
+    if (cleanPath === '/contact') return { page: 'contact', toolId: null, category: 'All', browseCategory: null };
+
+    if (pathname.startsWith('/browse/')) {
+      const slug = decodeURIComponent(pathname.slice('/browse/'.length).replace(/\/+$/, ''));
+      const browseCategory = getDiscoveryCategoryBySlug(slug);
+      if (browseCategory) {
+        return { page: 'hub', toolId: null, category: 'All', browseCategory: browseCategory.id };
+      }
+    }
 
     if (pathname.startsWith('/tools/')) {
       const slug = decodeURIComponent(pathname.slice('/tools/'.length).replace(/\/+$/, ''));
       const found = getToolByIdOrSlug(slug);
-      if (found) return { page: 'hub', toolId: found.id, category: found.category };
+      if (found) return { page: 'hub', toolId: found.id, category: found.category, browseCategory: null };
     }
 
     if (pathname.startsWith('/category/')) {
       const slug = decodeURIComponent(pathname.slice('/category/'.length).replace(/\/+$/, ''));
       const cat = slugToCategory(slug);
-      if (cat) return { page: 'hub', toolId: null, category: cat };
+      if (cat) return { page: 'hub', toolId: null, category: cat, browseCategory: null };
     }
 
     if (hash.startsWith('#tool=')) {
       const slug = decodeURIComponent(hash.slice('#tool='.length));
       const found = getToolByIdOrSlug(slug);
-      if (found) return { page: 'hub', toolId: found.id, category: found.category };
+      if (found) return { page: 'hub', toolId: found.id, category: found.category, browseCategory: null };
     }
   } catch {
     // Ignore malformed URI paths
   }
-  return { page: 'hub', toolId: null, category: 'All' };
+  return { page: 'hub', toolId: null, category: 'All', browseCategory: null };
 }
 
 export default function App() {
@@ -89,6 +106,7 @@ export default function App() {
     initialLoc.page,
   );
   const [selectedCategory, setSelectedCategory] = useState<ToolCategory | 'All'>(initialLoc.category);
+  const [selectedBrowseCategory, setSelectedBrowseCategory] = useState<string | null>(initialLoc.browseCategory);
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortMode, setSortMode] = useState<SortFilterMode>('all');
@@ -104,6 +122,7 @@ export default function App() {
       const next = parseBrowserLocation();
       setActiveEditorialPage(next.page);
       setActiveToolId(next.toolId);
+      setSelectedBrowseCategory(next.browseCategory);
       if (next.page === 'hub' && !next.toolId) {
         setSelectedCategory(next.category);
         setSelectedSubcategory('All');
@@ -116,6 +135,12 @@ export default function App() {
       window.removeEventListener('hashchange', syncFromUrl);
     };
   }, []);
+
+  const browseCategoryCounts = useMemo(() => getDiscoveryCategoryCounts(PUBLISHED_TOOLS), []);
+  const availableBrowseCategories = useMemo(
+    () => getAvailableDiscoveryCategories(PUBLISHED_TOOLS),
+    [],
+  );
 
   const [searchDialogOpen, setSearchDialogOpen] = useState(false);
 
@@ -151,6 +176,11 @@ export default function App() {
           applyDocumentSeo(buildToolSeo(activeTool, hydrateToolDetails(activeTool)));
         }
       });
+    } else if (selectedBrowseCategory) {
+      const browseMeta = DISCOVERY_CATEGORY_DIRECTORY.find((item) => item.id === selectedBrowseCategory);
+      if (browseMeta) {
+        applyDocumentSeo(buildBrowseCategorySeo(browseMeta, browseCategoryCounts[selectedBrowseCategory] ?? 0));
+      }
     } else {
       applyDocumentSeo(
         buildHubSeo(
@@ -162,7 +192,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [activeEditorialPage, activeTool, selectedCategory]);
+  }, [activeEditorialPage, activeTool, selectedCategory, selectedBrowseCategory, browseCategoryCounts]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<ToolCategory, number> = {
@@ -233,7 +263,8 @@ export default function App() {
 
   const filteredTools = useMemo(() => {
     let base = PUBLISHED_TOOLS.filter((tool) => {
-      if (selectedCategory !== 'All' && tool.category !== selectedCategory) {
+      if (selectedBrowseCategory && getDiscoveryCategoryId(tool) !== selectedBrowseCategory) return false;
+      if (!selectedBrowseCategory && selectedCategory !== 'All' && tool.category !== selectedCategory) {
         return false;
       }
       if (
@@ -262,7 +293,7 @@ export default function App() {
     }
 
     return base;
-  }, [selectedCategory, selectedSubcategory, searchQuery, sortMode, recentIds]);
+  }, [selectedCategory, selectedBrowseCategory, selectedSubcategory, searchQuery, sortMode, recentIds]);
 
   const handleSelectTool = useCallback((tool: ToolDefinition) => {
     setActiveEditorialPage('hub');
@@ -279,6 +310,7 @@ export default function App() {
     setActiveEditorialPage('hub');
     setActiveToolId(null);
     setSelectedCategory('All');
+    setSelectedBrowseCategory(null);
     setSelectedSubcategory('All');
     if (window.location.pathname !== '/' || window.location.hash) {
       window.history.pushState({}, '', '/');
@@ -290,6 +322,7 @@ export default function App() {
     setActiveEditorialPage('hub');
     setActiveToolId(null);
     setSelectedCategory('All');
+    setSelectedBrowseCategory(null);
     setSelectedSubcategory('All');
     setSearchQuery('');
     setSortMode('all');
@@ -312,6 +345,7 @@ export default function App() {
     setActiveEditorialPage('hub');
     setActiveToolId(null);
     setSelectedCategory('All');
+    setSelectedBrowseCategory(null);
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', '/');
     }
@@ -342,6 +376,7 @@ export default function App() {
     setActiveEditorialPage('hub');
     setActiveToolId(null);
     setSelectedCategory('All');
+    setSelectedBrowseCategory(null);
     setSelectedSubcategory('All');
     setSearchQuery('');
     setSortMode('recent');
@@ -359,6 +394,7 @@ export default function App() {
     setActiveEditorialPage('hub');
     setActiveToolId(null);
     setSelectedCategory('All');
+    setSelectedBrowseCategory(null);
     setSelectedSubcategory('All');
     setSearchQuery('');
     setSortMode('popular');
@@ -376,6 +412,7 @@ export default function App() {
     setActiveEditorialPage('hub');
     setActiveToolId(null);
     setSelectedCategory('All');
+    setSelectedBrowseCategory(null);
     setSelectedSubcategory('All');
     setSearchQuery('');
     if (window.location.pathname !== '/') {
@@ -397,9 +434,25 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const handleSelectBrowseCategory = useCallback((categoryId: string) => {
+    const category = DISCOVERY_CATEGORY_DIRECTORY.find((item) => item.id === categoryId);
+    if (!category) return;
+    setActiveEditorialPage('hub');
+    setActiveToolId(null);
+    setSelectedCategory('All');
+    setSelectedBrowseCategory(category.id);
+    setSelectedSubcategory('All');
+    setSearchQuery('');
+    setSortMode('all');
+    const targetPath = '/browse/' + category.slug;
+    if (window.location.pathname !== targetPath) window.history.pushState({ browseCategory: category.id }, '', targetPath);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const handleSelectCategory = useCallback((category: ToolCategory | 'All') => {
     setActiveEditorialPage('hub');
     setSelectedCategory(category);
+    setSelectedBrowseCategory(null);
     setSelectedSubcategory('All');
     setActiveToolId(null);
     const targetPath = category === 'All' ? '/' : `/category/${categoryToSlug(category)}`;
@@ -412,18 +465,21 @@ export default function App() {
   const handleSearchChange = useCallback(
     (value: string) => {
       setSearchQuery(value);
-      if ((activeToolId || activeEditorialPage !== 'hub') && value.trim()) {
+      if ((activeToolId || activeEditorialPage !== 'hub' || selectedBrowseCategory) && value.trim()) {
         setActiveEditorialPage('hub');
         setActiveToolId(null);
+        setSelectedBrowseCategory(null);
+        setSelectedCategory('All');
         window.history.pushState({}, '', '/');
       }
     },
-    [activeToolId, activeEditorialPage],
+    [activeToolId, activeEditorialPage, selectedBrowseCategory],
   );
 
   const handleResetFilters = useCallback(() => {
     setActiveEditorialPage('hub');
     setSelectedCategory('All');
+    setSelectedBrowseCategory(null);
     setSelectedSubcategory('All');
     setSearchQuery('');
     setSortMode('all');
@@ -441,7 +497,7 @@ export default function App() {
       ? activeEditorialPage
       : activeTool
       ? 'tool'
-      : selectedCategory !== 'All'
+      : selectedCategory !== 'All' || selectedBrowseCategory
       ? 'category'
       : 'hub';
 
@@ -450,6 +506,10 @@ export default function App() {
       <Sidebar
         categories={TOOL_CATEGORIES}
         categoryCounts={categoryCounts}
+        browseCategories={availableBrowseCategories}
+        browseCategoryCounts={browseCategoryCounts}
+        selectedBrowseCategory={selectedBrowseCategory}
+        onSelectBrowseCategory={handleSelectBrowseCategory}
         allPublishedTools={PUBLISHED_TOOLS}
         totalCount={PUBLISHED_TOOLS.length}
         selectedCategory={selectedCategory}
@@ -520,6 +580,11 @@ export default function App() {
             <HubView
               totalCount={PUBLISHED_TOOLS.length}
               categoryCounts={categoryCounts}
+              browseCategories={availableBrowseCategories}
+              browseCategoryCounts={browseCategoryCounts}
+              selectedBrowseCategory={selectedBrowseCategory}
+              onSelectBrowseCategory={handleSelectBrowseCategory}
+              recentTools={recentTools}
               featuredTools={featuredTools}
               popularTools={popularTools}
               filteredTools={filteredTools}
@@ -573,6 +638,7 @@ export default function App() {
           setActiveEditorialPage('hub');
           setActiveToolId(null);
           setSelectedCategory('All');
+          setSelectedBrowseCategory(null);
           setSearchQuery(q);
         }}
       />

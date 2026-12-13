@@ -19,12 +19,18 @@ import { HubFaqSection } from '@/src/components/HubFaqSection';
 import { ToolCard } from '@/src/components/ToolCard';
 import { ToolIcon } from '@/src/components/ToolIcon';
 import { CATEGORY_DIRECTORY, CATEGORY_MAP, categoryToSlug } from '@/src/data/categories';
+import type { DiscoveryCategory } from '@/src/data/discoveryCategories';
 import { PdfToolsDirectory } from '@/src/components/PdfToolsDirectory';
 import type { SortFilterMode, ToolCategory, ToolDefinition } from '@/src/types/tool';
 
 interface HubViewProps {
   totalCount: number;
   categoryCounts: Record<ToolCategory, number>;
+  browseCategories: DiscoveryCategory[];
+  browseCategoryCounts: Record<string, number>;
+  selectedBrowseCategory: string | null;
+  onSelectBrowseCategory: (categoryId: string) => void;
+  recentTools: ToolDefinition[];
   featuredTools: ToolDefinition[];
   popularTools: ToolDefinition[];
   filteredTools: ToolDefinition[];
@@ -57,6 +63,11 @@ const PAGE_SIZE = 36;
 export function HubView({
   totalCount,
   categoryCounts,
+  browseCategories,
+  browseCategoryCounts,
+  selectedBrowseCategory,
+  onSelectBrowseCategory,
+  recentTools,
   featuredTools,
   popularTools,
   filteredTools,
@@ -99,7 +110,7 @@ export function HubView({
 
   useEffect(() => {
     setPage(1);
-  }, [selectedCategory, selectedSubcategory, searchQuery, sortMode]);
+  }, [selectedCategory, selectedBrowseCategory, selectedSubcategory, searchQuery, sortMode]);
 
   const totalPages = Math.max(1, Math.ceil(filteredTools.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -110,9 +121,16 @@ export function HubView({
   }, [filteredTools, safePage]);
 
   const showOverviewSections =
-    selectedCategory === 'All' && !searchQuery.trim() && sortMode === 'all' && safePage === 1;
+    selectedCategory === 'All' &&
+    !selectedBrowseCategory &&
+    !searchQuery.trim() &&
+    sortMode === 'all' &&
+    safePage === 1;
 
   const activeCategoryMeta = selectedCategory !== 'All' ? CATEGORY_MAP[selectedCategory] : null;
+  const activeBrowseMeta = selectedBrowseCategory
+    ? browseCategories.find((item) => item.id === selectedBrowseCategory) ?? null
+    : null;
 
   return (
     <div className="space-y-10">
@@ -133,19 +151,23 @@ export function HubView({
             ARNZO Tools <span className="text-[#FF0033]">/</span> {totalCount.toLocaleString()}+ Client-Side Utilities
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F5F5] text-balance">
-            {activeCategoryMeta
+            {activeBrowseMeta
+              ? activeBrowseMeta.name + ' tools'
+              : activeCategoryMeta
               ? `${activeCategoryMeta.name} — ${activeCategoryMeta.headline}`
               : `${totalCount.toLocaleString()}+ browser utilities for work, business & development.`}
           </h1>
           <p className="text-sm leading-relaxed text-[#A3A3A3]">
-            {activeCategoryMeta
+            {activeBrowseMeta
+              ? activeBrowseMeta.description
+              : activeCategoryMeta
               ? activeCategoryMeta.description
               : 'Fast, privacy-first utilities for engineering, conversion, finance, media, and productivity — running locally in your browser.'}
           </p>
         </div>
 
         {/* Global Search Trigger */}
-        {!activeCategoryMeta && onTriggerSearch && !isStandalone && (
+        {!activeCategoryMeta && !activeBrowseMeta && onTriggerSearch && !isStandalone && (
           <div className="max-w-2xl space-y-2.5">
             <button
               type="button"
@@ -169,7 +191,7 @@ export function HubView({
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#A3A3A3]">
                 <span>{totalCount.toLocaleString()}+ tools</span>
                 <span aria-hidden="true">·</span>
-                <span>{CATEGORY_DIRECTORY.length} categories</span>
+                <span>{browseCategories.length} browse categories</span>
                 <span aria-hidden="true">·</span>
                 <span>100% client-side</span>
                 <span aria-hidden="true">·</span>
@@ -193,7 +215,7 @@ export function HubView({
         )}
 
         {/* Standalone PWA Quick-Access 4-Card Grid */}
-        {!activeCategoryMeta && isStandalone && (
+        {!activeCategoryMeta && !activeBrowseMeta && isStandalone && (
           <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
@@ -210,7 +232,7 @@ export function HubView({
             >
               <Layers className="h-5 w-5 text-[#FF0033] mb-2" />
               <div className="text-xs font-semibold text-[#F5F5F5]">Categories</div>
-              <div className="text-[11px] text-[#A3A3A3]">{CATEGORY_DIRECTORY.length}</div>
+              <div className="text-[11px] text-[#A3A3A3]">{browseCategories.length}</div>
             </a>
             <button
               type="button"
@@ -230,6 +252,14 @@ export function HubView({
               <div className="text-xs font-semibold text-[#F5F5F5]">Recently Used</div>
               <div className="text-[11px] text-[#A3A3A3]">{recentCount > 0 ? `${recentCount} local` : 'Local'}</div>
             </button>
+          </div>
+        )}
+
+        {activeBrowseMeta && (
+          <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#A3A3A3]">
+            <span>Browse / {activeBrowseMeta.name}</span>
+            <span aria-hidden="true">·</span>
+            <span>{browseCategoryCounts[activeBrowseMeta.id] ?? 0} matching tools</span>
           </div>
         )}
 
@@ -258,6 +288,51 @@ export function HubView({
 
       {showOverviewSections && (
         <>
+          {/* Quick Actions */}
+          <section aria-labelledby="quick-actions-heading" className="space-y-3">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 id="quick-actions-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">Quick actions</h2>
+              <span className="text-xs text-[#64748B]">Start with a popular tool</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {popularTools.slice(0, 12).map((tool) => (
+                <a
+                  key={tool.id}
+                  href={`/tools/${tool.slug}`}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onSelectTool(tool);
+                    }
+                  }}
+                  className="group inline-flex max-w-full min-w-0 items-center gap-2 rounded-lg border border-[#292929] bg-[#141414] px-3 py-2 text-xs font-medium text-[#E6E9EF] transition-colors hover:border-[#FF0033]/50 hover:bg-[#181E28]"
+                >
+                  <ToolIcon icon={tool.icon} className="h-3.5 w-3.5 shrink-0 text-[#A3A3A3] group-hover:text-[#FF0033]" />
+                  <span className="truncate">{tool.name}</span>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-[#64748B]" />
+                </a>
+              ))}
+            </div>
+          </section>
+
+          <section aria-labelledby="recent-tools-heading" className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 id="recent-tools-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">Recent tools</h2>
+              <span className="text-xs text-[#64748B]">{recentTools.length} on this device</span>
+            </div>
+            {recentTools.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {recentTools.slice(0, 8).map((tool) => (
+                  <ToolCard key={tool.id} tool={tool} onSelect={onSelectTool} />
+                ))}
+              </div>
+            ) : (
+              <p className="rounded-xl border border-dashed border-[#292929] bg-[#111114] px-4 py-5 text-sm text-[#7B8598]">
+                Tools you open will appear here. This list stays in this browser.
+              </p>
+            )}
+          </section>
+
           {/* Featured Tools */}
           <section aria-labelledby="featured-heading" className="space-y-3.5">
             <h2 id="featured-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">
@@ -275,25 +350,25 @@ export function HubView({
             </div>
           </section>
 
-          {/* Category Directory */}
+          {/* Purpose-led discovery taxonomy */}
           <section id="categories" aria-labelledby="category-dir-heading" className="space-y-3.5">
             <div className="flex items-baseline justify-between gap-2">
               <h2 id="category-dir-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">
-                Browse by category
+                Explore by category
               </h2>
               <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
-                {CATEGORY_DIRECTORY.length} categories
+                {browseCategories.length} categories
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {CATEGORY_DIRECTORY.map((cat) => (
+              {browseCategories.map((cat) => (
                 <a
                   key={cat.id}
-                  href={`/category/${cat.slug}`}
+                  href={`/browse/${cat.slug}`}
                   onClick={(e) => {
                     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                       e.preventDefault();
-                      onSelectCategory(cat.id);
+                      onSelectBrowseCategory(cat.id);
                     }
                   }}
                   className="rounded-xl bg-[#141414] border border-[#292929] p-4 hover:border-[#FF0033]/40 hover:bg-[#171C24] transition-colors flex flex-col justify-between gap-2"
@@ -304,15 +379,15 @@ export function HubView({
                         {cat.name}
                       </span>
                       <span className="font-mono text-xs tabular-nums text-[#FF0033]">
-                        {categoryCounts[cat.id] ?? 0}
+                        {browseCategoryCounts[cat.id] ?? 0}
                       </span>
                     </div>
                     <p className="text-xs text-[#A3A3A3] line-clamp-2 leading-relaxed">
-                      {cat.headline}
+                      {cat.description}
                     </p>
                   </div>
                   <div className="text-[11px] text-[#64748B] truncate">
-                    {cat.featuredSectors.slice(0, 3).join(' · ')}
+                    Explore tools by task and workflow
                   </div>
                 </a>
               ))}
@@ -321,13 +396,14 @@ export function HubView({
 
           <PdfToolsDirectory />
 
-          {/* Popular Quick Tools */}
+          {/* Popular Tools */}
           <section aria-labelledby="popular-heading" className="space-y-3">
-            <h2 id="popular-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">
-              Popular quick tools
-            </h2>
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 id="popular-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">Popular tools</h2>
+              <span className="text-xs text-[#64748B]">Curated in the tool registry</span>
+            </div>
             <div className="flex flex-wrap gap-2">
-              {popularTools.slice(0, 14).map((tool) => (
+              {popularTools.slice(12, 24).map((tool) => (
                 <a
                   key={tool.id}
                   href={`/tools/${tool.slug}`}
@@ -351,6 +427,64 @@ export function HubView({
           </section>
         </>
       )}
+
+      {showOverviewSections && (
+        <section aria-labelledby="common-tasks-heading" className="space-y-3">
+          <h2 id="common-tasks-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">Common tasks</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {[
+              { label: 'Format JSON', match: /json formatter/i },
+              { label: 'Compress an image', match: /image compressor|compress image/i },
+              { label: 'Generate a password', match: /password generator/i },
+              { label: 'Convert units', match: /unit converter/i },
+              { label: 'Calculate GST', match: /gst.*calculator|tax split calculator/i },
+              { label: 'Count words', match: /word counter/i },
+              { label: 'Create a QR code', match: /qr code generator/i },
+              { label: 'Calculate percentage', match: /percentage calculator/i },
+            ].map((task) => {
+              const tool = PUBLISHED_TOOLS.find((item) => task.match.test(item.name));
+              if (!tool) return null;
+              return (
+                <a
+                  key={task.label}
+                  href={`/tools/${tool.slug}`}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onSelectTool(tool);
+                    }
+                  }}
+                  className="flex items-center justify-between gap-2 rounded-lg border border-[#292929] bg-[#141414] px-3 py-3 text-xs font-medium text-[#E6E9EF] transition-colors hover:border-[#FF0033]/50"
+                >
+                  <span>{task.label}</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#FF0033]" />
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      <section aria-label="Core tool families" className="space-y-2">
+        <h2 className="font-display text-sm font-semibold text-[#F5F5F5]">Core tool families</h2>
+        <div className="flex flex-wrap gap-2">
+          {CATEGORY_DIRECTORY.map((cat) => (
+            <a
+              key={cat.id}
+              href={`/category/${cat.slug}`}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onSelectCategory(cat.id);
+                }
+              }}
+              className="rounded-lg border border-[#292929] bg-[#111114] px-3 py-2 text-xs text-[#A3A3A3] hover:border-[#FF0033]/40 hover:text-white"
+            >
+              {cat.name} <span className="font-mono text-[#FF0033]">{categoryCounts[cat.id] ?? 0}</span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       {/* Subcategory / Sector Filter Bar when a category is selected */}
       {subcategories.length > 1 && (

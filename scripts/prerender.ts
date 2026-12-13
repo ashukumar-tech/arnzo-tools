@@ -6,12 +6,19 @@ import {
   PROCESSING_MODE_LABELS,
 } from '../src/data/brand.ts';
 import { CATEGORY_MAP, categoryToSlug, TOOL_CATEGORIES } from '../src/data/categories.ts';
+import {
+  DISCOVERY_CATEGORY_DIRECTORY,
+  getAvailableDiscoveryCategories,
+  getDiscoveryCategoryCounts,
+  getDiscoveryCategoryId,
+} from '../src/data/discoveryCategories.ts';
 import { getHubFaqs } from '../src/data/hubFaqs.ts';
 import { PUBLISHED_TOOLS } from '../src/data/tools.config.ts';
 import type { ToolCategory, ToolDefinition } from '../src/types/tool.ts';
 import {
   buildEditorialPageSeo,
   buildHubSeo,
+  buildBrowseCategorySeo,
   buildToolSeo,
   type EditorialPageType,
   type SeoPayload,
@@ -131,10 +138,35 @@ function renderShellFooter(): string {
 }
 
 function renderCategoryLinksHtml(): string {
-  return TOOL_CATEGORIES.map(
+  const coreLinks = TOOL_CATEGORIES.map(
     (cat) =>
       `<a href="/category/${categoryToSlug(cat)}">${escapeHtml(cat)} (${PUBLISHED_TOOLS.filter((t) => t.category === cat).length})</a>`,
-  ).join(' · ');
+  );
+  const browseCounts = getDiscoveryCategoryCounts(PUBLISHED_TOOLS);
+  const browseLinks = getAvailableDiscoveryCategories(PUBLISHED_TOOLS).map(
+    (cat) => `<a href="/browse/${cat.slug}">${escapeHtml(cat.name)} (${browseCounts[cat.id] ?? 0})</a>`,
+  );
+  return [...browseLinks, ...coreLinks].join(' · ');
+}
+
+function renderBrowseBody(categoryId: string): string {
+  const category = DISCOVERY_CATEGORY_DIRECTORY.find((item) => item.id === categoryId);
+  if (!category) throw new Error('Unknown browse category: ' + categoryId);
+  const list = PUBLISHED_TOOLS.filter((tool) => getDiscoveryCategoryId(tool) === category.id);
+  const featuredLinks = list.slice(0, 80)
+    .map((tool) => '<li><a href="/tools/' + escapeHtml(tool.slug) + '">' + escapeHtml(tool.name) + '</a> — ' + escapeHtml(tool.shortDescription) + '</li>')
+    .join('\\n          ');
+  return `
+    <div class="min-h-screen bg-[#0B0D10] text-[#E6E9EF] px-6 py-8 max-w-5xl mx-auto">
+      ${renderShellHeader()}
+      <main class="py-8 space-y-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#94A3B8]"><a href="/">Home</a> / <a href="/#categories">Browse categories</a> / ${escapeHtml(category.name)}</nav>
+        <h1 class="text-2xl font-semibold text-[#F8FAFC]">${escapeHtml(category.name)} Tools (${list.length})</h1>
+        <p class="text-sm text-[#94A3B8]">${escapeHtml(category.description)}</p>
+        <ul class="space-y-2 text-sm text-[#CBD5E1]">${featuredLinks}</ul>
+      </main>
+      ${renderShellFooter()}
+    </div>`;
 }
 
 function renderHubBody(category: ToolCategory | null): string {
@@ -353,7 +385,21 @@ function main(): void {
     generatedCount++;
   }
 
-  // 4. Pre-render all PUBLISHED Tool pages (/tools/<slug>.html for Cloudflare Pages Clean URLs)
+  // 4. Pre-render task-oriented browse category pages
+  const browseDir = path.join(DIST_DIR, 'browse');
+  fs.mkdirSync(browseDir, { recursive: true });
+  const browseCounts = getDiscoveryCategoryCounts(PUBLISHED_TOOLS);
+  for (const category of getAvailableDiscoveryCategories(PUBLISHED_TOOLS)) {
+    const categorySeo = buildBrowseCategorySeo(category, browseCounts[category.id] ?? 0, SITE_ORIGIN);
+    fs.writeFileSync(
+      path.join(browseDir, category.slug + '.html'),
+      injectHeadAndBody(templateHtml, categorySeo, renderBrowseBody(category.id)),
+      'utf8',
+    );
+    generatedCount++;
+  }
+
+  // 5. Pre-render all PUBLISHED Tool pages (/tools/<slug>.html for Cloudflare Pages Clean URLs)
   const toolsDir = path.join(DIST_DIR, 'tools');
   fs.mkdirSync(toolsDir, { recursive: true });
   for (const tool of PUBLISHED_TOOLS) {
