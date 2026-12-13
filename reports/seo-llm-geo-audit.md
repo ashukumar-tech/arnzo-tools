@@ -6,7 +6,7 @@
 ## 1. Keyword Dump Removal & Content Quality
 - **Removed:** `Common Searches & Related Topics` (`relatedKeywords.join(' · ')`) removed from both `scripts/prerender.ts` (all `3,000` pre-rendered tool HTML files) and `src/components/FaqAeoGeoSection.tsx`.
 - **Audit Fixed:** `scripts/audit-seo.ts` no longer counts `relatedKeywords` in `belowFoldText` word counts.
-- **Content Quality Audit (`reports/content-quality-audit.json`):** `3,000 / 3,000` tools pass automated uniqueness & structural completeness (`GOOD: 3000`).
+- **Content Quality Audit (`reports/content-quality-audit.json`):** Automated structural & uniqueness checks across `3,000` tools: `STRUCTURALLY_COMPLETE: 2,518`, `NEEDS_IMPROVEMENT: 1`, `THIN: 0`, `DUPLICATED: 0`, `INACCURATE: 0`, `UNVERIFIED: 481` (high-risk queue), `Human expert reviewed: 0`.
 
 ## 2. `llms.txt` vs `llms-full.txt`
 - Previously identical; now `public/llms.txt` is a concise platform index and `public/llms-full.txt` is an expanded 3,000-tool directory grouped by family with descriptions and accurate processing disclosures (`2,999 LOCAL_ONLY`, `1 CLIENT_WITH_NETWORK`).

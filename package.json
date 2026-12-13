@@ -11,6 +11,7 @@
     "validate:inventory": "tsx scripts/validate-inventory.ts",
     "test": "tsx tests/run-tests.ts",
     "test:e2e": "tsx scripts/run-functional-audit.ts --limit=16",
+    "test:route-ready": "node tests/e2e/route-ready-handoff.mjs",
     "test:functional": "tsx scripts/run-functional-audit.ts",
     "test:functional:report": "node -e \"console.log(require('fs').readFileSync('tests/reports/functional-audit-report.json','utf8'))\"",
     "build": "tsx scripts/generate-seo-files.ts && vite build && tsx scripts/prerender.ts",
