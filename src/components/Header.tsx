@@ -34,7 +34,7 @@ export function Header({
     }`;
 
   return (
-    <header className="sticky top-0 z-30 h-14 bg-[#090B0E]/95 backdrop-blur-md border-b border-[#292929] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8 pt-[env(safe-area-inset-top)]">
+    <header className="sticky top-0 z-30 h-14 bg-[#090B0E]/95 backdrop-blur-md border-b border-[#292929] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4 xl:gap-8 pt-[env(safe-area-inset-top)]">
       {/* Zone 1: Brand Lockup (ARNZO Logo + ARNZO Tools + subtle by ARNZO parent attribution) */}
       <div className="flex items-center gap-3 min-w-0 shrink-0">
         <button
@@ -72,7 +72,7 @@ export function Header({
       </div>
 
       {/* Zone 2: Clean Single-Line Navigation Links */}
-      <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
+      <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 xl:gap-6">
         <a
           href="/"
           onClick={(e) => {
