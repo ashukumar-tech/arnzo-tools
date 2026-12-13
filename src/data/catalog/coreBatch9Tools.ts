@@ -1,0 +1,41 @@
+import type { ToolDefinition } from '@/src/types/tool';
+
+const b9 = (id: string, name: string, category: ToolDefinition['category'], subcategory: string, shortDescription: string): ToolDefinition => ({
+  id, slug: id, name, category, subcategory, shortDescription,
+  tags: ['client-side', id.replace(/-/g, ' ')], icon: 'calculator', engine: 'core-batch9', presetKey: id, processingMode: 'client-side', status: 'PUBLISHED',
+});
+
+export const CORE_BATCH9_TOOLS: ToolDefinition[] = [
+  b9('series-parallel-resistor-network-calc', 'Series & Parallel Resistor Network', 'Calculators', 'Electronics', 'Compute equivalent resistance and branch currents for resistor networks.'),
+  b9('wheatstone-bridge-balance-calc', 'Wheatstone Bridge Balance Calc', 'Calculators', 'Electronics', 'Calculate unknown resistance Rx and bridge output voltage Vout.'),
+  b9('555-timer-astable-monostable-calc', '555 Timer Astable & Monostable', 'Calculators', 'Electronics', 'Compute NE555 frequency, duty cycle, and pulse durations locally.'),
+  b9('pcb-trace-width-current-ipc2221', 'PCB Trace Width (IPC-2221)', 'Calculators', 'Electronics', 'Calculate minimum PCB copper trace width per IPC-2221 standards.'),
+  b9('transformer-turns-ratio-impedance-calc', 'Transformer Turns Ratio & Impedance', 'Calculators', 'Electronics', 'Solve turns ratio Np:Ns, voltage transformation, and impedance.'),
+  b9('three-phase-ac-power-factor-calc', '3-Phase AC Power & Power Factor', 'Calculators', 'Electrical', 'Compute 3-phase kVA, kW, kVAR, and power factor correction.'),
+  b9('decibel-db-dbm-watt-voltage-conv', 'dB, dBm, Watt & Voltage Converter', 'Calculators', 'RF & Audio', 'Convert between dBm, dBW, Watts, milliwatts, dBV, and dBu.'),
+  b9('wire-gauge-awg-sqmm-voltage-drop', 'Wire Gauge AWG & Voltage Drop', 'Calculators', 'Electrical', 'Convert AWG to mm2 and calculate DC/AC cable voltage drop %.'),
+  b9('gear-ratio-speed-torque-train-calc', 'Gear Ratio, Speed & Torque Train', 'Calculators', 'Mechanical', 'Calculate compound gear train ratio, output RPM, and torque.'),
+  b9('belt-pulley-length-speed-calc', 'Belt & Pulley Length / Speed', 'Calculators', 'Mechanical', 'Compute open/crossed belt pitch length and driven pulley RPM.'),
+  b9('beam-deflection-bending-stress-calc', 'Beam Deflection & Bending Stress', 'Calculators', 'Mechanical', 'Calculate bending moment, shear force, and beam deflection.'),
+  b9('spring-constant-hookes-law-calc', "Spring Constant & Hooke's Law", 'Calculators', 'Mechanical', 'Solve spring force F = kx and elastic potential energy locally.'),
+  b9('thermal-expansion-linear-area-vol', 'Thermal Expansion Calculator', 'Calculators', 'Physics', 'Calculate linear, area, and volumetric thermal expansion.'),
+  b9('heat-transfer-conduction-uvalue-calc', 'Heat Transfer & U-Value Calc', 'Calculators', 'Engineering', 'Compute conductive heat flux Q, R-value, and overall U-value.'),
+  b9('metric-imperial-thread-tap-drill-lookup', 'Metric & UNC/UNF Tap Drill Lookup', 'Developer & Code', 'Engineering', 'Look up ISO metric (M2-M36) and UNC/UNF tap drill bit sizes.'),
+  b9('loan-amortization-schedule-generator', 'Loan Amortization Schedule', 'Business & Operations', 'Loans & EMI', 'Generate month-by-month EMI amortization schedules with CSV export.'),
+  b9('credit-card-minimum-due-payoff-calc', 'Credit Card Minimum Due Payoff', 'Calculators', 'Debt & Credit', 'Calculate months and total interest for credit card payoff.'),
+  b9('rd-recurring-deposit-interest-schedule', 'RD Interest & TDS Schedule', 'Calculators', 'Indian Banking', 'Model quarterly-compounded RD schedules with TDS checks.'),
+  b9('capital-gains-ltcg-stcg-tax-india', 'India LTCG & STCG Capital Gains', 'Calculators', 'Tax & Finance', 'Estimate Indian Short-Term and Long-Term Capital Gains tax.'),
+  b9('advance-tax-installment-planner-india', 'India Advance Tax Planner', 'Business & Operations', 'Tax & Finance', 'Split annual tax into June 15, Sept 15, Dec 15, and Mar 15 slabs.'),
+  b9('epf-pension-eps95-calculator', 'EPF & EPS-95 Pension Calculator', 'Calculators', 'Retirement', 'Estimate Employees Pension Scheme (EPS-95) monthly pension.'),
+  b9('step-down-swp-inflation-adjusted-calc', 'Inflation-Adjusted SWP Calc', 'Calculators', 'Retirement', 'Simulate SWP corpus longevity with annual inflation step-ups.'),
+  b9('lumpsum-vs-sip-wealth-comparator', 'Lumpsum vs SIP Wealth Comparator', 'Calculators', 'Finance & Investment', 'Compare one-time lumpsum growth against monthly SIP investments.'),
+  b9('chit-fund-auction-irr-calculator', 'Chit Fund Auction IRR Calculator', 'Business & Operations', 'Finance', 'Calculate internal rate of return (IRR) of a chit fund pool.'),
+  b9('invoice-gst-reverse-calculator-india', 'Reverse GST Calculator (India)', 'Business & Operations', 'Tax & Finance', 'Extract base value, CGST, SGST, and IGST from GST-inclusive MRP.'),
+  b9('rental-agreement-escalation-schedule', 'Rental Escalation Schedule', 'Business & Operations', 'Real Estate', 'Project multi-year rent schedules with annual escalation %.'),
+  b9('margin-vs-markup-pricing-matrix', 'Margin vs Markup Pricing Matrix', 'Business & Operations', 'Pricing', 'Generate side-by-side unit cost, markup %, and gross margin %.'),
+  b9('sunrise-sunset-solar-noon-calculator', 'Sunrise, Sunset & Solar Noon', 'Calculators', 'Astronomy', 'Calculate local sunrise, sunset, solar noon, and day length.'),
+  b9('moon-phase-illumination-calendar', 'Moon Phase & Illumination Calc', 'Calculators', 'Astronomy', 'Compute lunar phase name, illumination %, and lunar age.'),
+  b9('decimal-degrees-to-dms-gps-converter', 'Decimal Degrees <-> DMS GPS', 'Converters', 'Geo & Coordinates', 'Convert GPS coordinates between Decimal Degrees and DMS/DDM.'),
+  b9('compass-bearing-azimuth-midpoint-calc', 'Compass Bearing & Midpoint', 'Calculators', 'Geo & Coordinates', 'Compute forward compass bearing and geographic midpoint.'),
+  b9('unix-cron-iso8601-duration-parser', 'ISO-8601 Duration Parser', 'Developer & Code', 'Date & Time', 'Parse ISO-8601 duration strings (P1Y2M3DT4H) into seconds.'),
+];

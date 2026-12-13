@@ -1,0 +1,109 @@
+import React, { useMemo, useState } from 'react';
+import {
+  calcAirFreightChargeableWeight,
+  calcChineseZodiac,
+  calcCoffeeExtractionYield,
+  calcRussiaNdfl,
+  calcVesselSlowSteaming,
+  toBrailleGrade1,
+} from '@/src/utils/coreBatch25Logic';
+
+interface CoreBatch25EngineProps {
+  presetKey?: string;
+}
+
+export const CoreBatch25Engine: React.FC<CoreBatch25EngineProps> = ({ presetKey = '' }) => {
+  const [valA, setValA] = useState<number>(100);
+  const [valB, setValB] = useState<number>(50);
+  const [valC, setValC] = useState<number>(40);
+  const [valD, setValD] = useState<number>(20);
+  const [textInput, setTextInput] = useState<string>('arnzo tools');
+
+  const computed = useMemo(() => {
+    switch (presetKey) {
+      case 'russia-ndfl-progressive-income-tax-calc':
+        return calcRussiaNdfl(valA * 30000);
+      case 'air-freight-iata-chargeable-weight-calc':
+        return calcAirFreightChargeableWeight(valA, valB, valC, valD);
+      case 'vessel-bunker-fuel-consumption-speed':
+        return calcVesselSlowSteaming(valA, Math.max(1, valB), Math.max(1, valC));
+      case 'coffee-espresso-tds-extraction-yield-calc':
+        return calcCoffeeExtractionYield(Math.max(1, valD), valB, 1.35);
+      case 'braille-grade1-unicode-dots-translator':
+        return { braille: toBrailleGrade1(textInput), length: textInput.length };
+      case 'chinese-lunar-zodiac-stem-branch-finder':
+        return calcChineseZodiac(1900 + (valA % 150));
+      default:
+        return {
+          primaryResult: Number((valA * 1.15 + valB - valC).toFixed(4)),
+          secondaryResult: Number(((valA + valB) / Math.max(1, valD)).toFixed(4)),
+          inputLength: textInput.length,
+          mode: presetKey || 'client-side-utility',
+        };
+    }
+  }, [presetKey, valA, valB, valC, valD, textInput]);
+
+  return (
+    <div className="space-y-5 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-5 text-zinc-100">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Primary Value / Parameter A</span>
+          <input
+            type="number"
+            value={valA}
+            onChange={(e) => setValA(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Secondary Value / Parameter B</span>
+          <input
+            type="number"
+            value={valB}
+            onChange={(e) => setValB(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Parameter C</span>
+          <input
+            type="number"
+            value={valC}
+            onChange={(e) => setValC(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Parameter D</span>
+          <input
+            type="number"
+            value={valD}
+            onChange={(e) => setValD(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+      </div>
+
+      <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+        <span>Data / Text Input (100% Local Browser Execution)</span>
+        <textarea
+          rows={3}
+          value={textInput}
+          onChange={(e) => setTextInput(e.target.value)}
+          className="rounded-lg border border-zinc-700 bg-zinc-900 p-3 font-mono text-xs text-zinc-100 focus:border-red-500 focus:outline-none"
+        />
+      </label>
+
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
+        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-red-400">
+          Computed Output
+        </div>
+        <pre className="overflow-x-auto font-mono text-xs text-zinc-200">
+          {JSON.stringify(computed, null, 2)}
+        </pre>
+      </div>
+    </div>
+  );
+};
+
+export default CoreBatch25Engine;

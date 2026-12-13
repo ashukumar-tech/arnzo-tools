@@ -1,0 +1,14 @@
+{
+  "totalAudited": 3000,
+  "validSchemaCount": 3000,
+  "schemaIssuesCount": 0,
+  "uniqueIdsCount": 3000,
+  "duplicateIdsCount": 0,
+  "uniqueSlugsCount": 3000,
+  "duplicateSlugsCount": 0,
+  "uniqueNormalizedNamesCount": 3000,
+  "duplicateNormalizedNamesCount": 0,
+  "uniqueEnginePresetPairsCount": 3000,
+  "duplicateEnginePresetPairsCount": 0,
+  "deadEngineReferencesCount": 0
+}

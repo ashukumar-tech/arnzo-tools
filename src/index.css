@@ -8,15 +8,17 @@
 
 @layer base {
   :root {
-    --arnzo-bg-primary: #090b0e;
-    --arnzo-bg-secondary: #111114;
-    --arnzo-surface-card: #141414;
-    --arnzo-surface-elevated: #1b1b20;
-    --arnzo-red: #ff0033;
-    --arnzo-red-dark: #b80024;
-    --arnzo-text-primary: #f5f5f5;
-    --arnzo-text-secondary: #a3a3a3;
-    --arnzo-border: #292929;
+    --arnzo-bg-primary: #08090c;
+    --arnzo-bg-secondary: #0f1117;
+    --arnzo-surface-card: #0f1117;
+    --arnzo-surface-elevated: #141821;
+    --arnzo-red: #e11d48;
+    --arnzo-red-bright: #f43f5e;
+    --arnzo-red-dark: #be123c;
+    --arnzo-text-primary: #f8fafc;
+    --arnzo-text-secondary: #94a3b8;
+    --arnzo-text-muted: #64748b;
+    --arnzo-border: rgba(255, 255, 255, 0.08);
     --arnzo-success: #22c55e;
     --arnzo-warning: #f59e0b;
   }
@@ -24,8 +26,8 @@
   html {
     font-family: var(--font-sans);
     color-scheme: dark;
-    background-color: #090b0e;
-    color: #f5f5f5;
+    background-color: #08090c;
+    color: #f8fafc;
   }
 
   h1,

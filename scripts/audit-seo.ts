@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { BRAND_INFO } from '../src/data/brand.ts';
 import { categoryToSlug, TOOL_CATEGORIES } from '../src/data/categories.ts';
+import { getAvailableDiscoveryCategories } from '../src/data/discoveryCategories.ts';
 import { PLANNED_TOOLS } from '../src/data/masterInventory.ts';
 import { PUBLISHED_TOOLS } from '../src/data/tools.config.ts';
 import { hydrateToolDetails } from '../src/utils/toolContent.ts';
@@ -19,7 +20,8 @@ const FLUFF_FAQ_PATTERN =
 
 function runAudit() {
   const totalTools = PUBLISHED_TOOLS.length;
-  const totalRoutes = 1 + EDITORIAL_PAGES.length + TOOL_CATEGORIES.length + totalTools;
+  const browseCategories = getAvailableDiscoveryCategories(PUBLISHED_TOOLS);
+  const totalRoutes = 1 + EDITORIAL_PAGES.length + TOOL_CATEGORIES.length + browseCategories.length + totalTools;
 
   const titles = new Set<string>();
   const metas = new Set<string>();
@@ -80,7 +82,6 @@ function runAudit() {
       details.limitations.join(' '),
       details.examples.map((e) => `${e.input} ${e.output} ${e.note ?? ''}`).join(' '),
       details.faqs.map((f) => `${f.question} ${f.answer}`).join(' '),
-      details.relatedKeywords.join(' '),
     ].join(' ');
     const wc = countWords(belowFoldText);
     if (wc < minWordCount) minWordCount = wc;
@@ -114,6 +115,11 @@ function runAudit() {
         kind: 'category' as const,
       };
     }),
+    ...browseCategories.map((c) => ({
+      filePath: path.join(DIST_DIR, 'browse', `${c.slug}.html`),
+      expectedUrl: `${BRAND_INFO.platformUrl}/browse/${c.slug}`,
+      kind: 'category' as const,
+    })),
     ...PUBLISHED_TOOLS.map((t) => ({
       filePath: path.join(DIST_DIR, 'tools', `${t.slug}.html`),
       expectedUrl: `${BRAND_INFO.platformUrl}/tools/${t.slug}`,
@@ -267,7 +273,7 @@ function runAudit() {
 
   const report = {
     totalPublishedTools: totalTools,
-    totalCategories: TOOL_CATEGORIES.length,
+    totalCategories: TOOL_CATEGORIES.length + browseCategories.length,
     totalRoutes,
     uniqueSlugs: slugs.size,
     uniqueTitles: titles.size,

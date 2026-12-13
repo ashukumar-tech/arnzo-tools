@@ -1,6 +1,9 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useRouteReady } from '@/src/utils/routeReady';
 import { ArnzoLogo } from '@/src/components/ArnzoLogo';
 import { BRAND_INFO, ECOSYSTEM_PRODUCTS } from '@/src/data/brand';
+import { DISCOVERY_CATEGORY_DIRECTORY } from '@/src/data/discoveryCategories';
+import { TOOL_CATEGORIES } from '@/src/data/categories';
 
 interface AboutPageProps {
   totalTools: number;
@@ -9,6 +12,7 @@ interface AboutPageProps {
 }
 
 export function AboutPage({ totalTools, onNavigateHome, onNavigatePage }: AboutPageProps) {
+  useRouteReady();
   return (
     <article className="space-y-10 max-w-4xl">
       <header className="space-y-4 pb-6 border-b border-[#292929]">
@@ -28,117 +32,142 @@ export function AboutPage({ totalTools, onNavigateHome, onNavigatePage }: AboutP
         </p>
       </header>
 
+      {/* 1. About ARNZO & 2. Founder */}
       <section aria-labelledby="about-philosophy" className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="rounded-xl bg-[#141414] border border-[#292929] p-6 space-y-3">
           <h2 id="about-philosophy" className="font-display text-base font-semibold text-[#F5F5F5]">
-            What ARNZO builds
+            1. About ARNZO
           </h2>
           <p className="text-sm leading-relaxed text-[#A3A3A3]">
-            Based in New Delhi, India, ARNZO develops practical software across business websites, mobile applications, custom operational CRMs, SaaS platforms, and dedicated browser utilities. Rather than shipping generic templates, each build starts with the actual workflow of the people using it.
+            Based in {BRAND_INFO.location}, {BRAND_INFO.parentName} ({BRAND_INFO.organizationName}) is a software product studio building focused web utilities, SaaS products, custom CRMs, and mobile applications. Our goal is to replace cluttered, ad-heavy utility sites with fast, predictable, browser-first tools.
           </p>
         </div>
 
         <div className="rounded-xl bg-[#141414] border border-[#292929] p-6 space-y-3">
           <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
-            ARNZO Tools as a product
+            2. Founder &amp; Product Direction
           </h2>
           <p className="text-sm leading-relaxed text-[#A3A3A3]">
-            ARNZO Tools ({BRAND_INFO.platformUrl.replace('https://', '')}) brings together {totalTools} single-purpose browser utilities under one fast, static interface. Instead of burying everyday tasks behind logins, upload queues, or multi-step popups, each tool opens straight to an interactive workspace.
+            ARNZO is founded and led by <strong className="text-[#F5F5F5]">{BRAND_INFO.founderName}</strong>, focusing on practical software engineering, clear user workflows, and accessible browser utilities that work reliably without mandatory sign-up walls.
           </p>
         </div>
       </section>
 
-      <section aria-labelledby="about-principles" className="space-y-4">
-        <h2 id="about-principles" className="font-display text-lg font-semibold text-[#F5F5F5]">
-          Development philosophy and usability
-        </h2>
-        <div className="rounded-xl bg-[#141414] border border-[#292929] divide-y divide-white/[0.06]">
-          <div className="p-5 sm:p-6 space-y-1.5">
-            <h3 className="text-sm font-semibold text-[#E6E9EF]">
-              01. Practical software before decoration
-            </h3>
-            <p className="text-sm leading-relaxed text-[#A3A3A3]">
-              Every interface prioritizes the core calculation, image transform, or code codec above the fold. Navigation, keyboard search (<kbd className="font-mono text-xs text-[#F5F5F5]">Ctrl/Cmd + K</kbd>), and clear copy or download actions replace unnecessary visual noise.
-            </p>
-          </div>
-          <div className="p-5 sm:p-6 space-y-1.5">
-            <h3 className="text-sm font-semibold text-[#E6E9EF]">
-              02. Local browser execution wherever possible
-            </h3>
-            <p className="text-sm leading-relaxed text-[#A3A3A3]">
-              All {totalTools} utilities currently inside ARNZO Tools execute inside your browser using HTML5 Canvas 2D, the Web Crypto API, and deterministic JavaScript. Files stay in local browser memory, and passwords or tokens are never sent to our servers.
-            </p>
-          </div>
-          <div className="p-5 sm:p-6 space-y-1.5">
-            <h3 className="text-sm font-semibold text-[#E6E9EF]">
-              03. Honest architecture and privacy documentation
-            </h3>
-            <p className="text-sm leading-relaxed text-[#A3A3A3]">
-              Privacy claims should reflect real code paths. You can inspect how files, <span className="font-mono text-xs text-[#F5F5F5]">localStorage</span>, static fonts, and edge hosting actually behave across this platform on the{' '}
-              <a
-                href="/privacy/"
-                onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                    e.preventDefault();
-                    onNavigatePage('privacy');
-                  }
-                }}
-                className="text-[#FF0033] hover:underline"
-              >
-                Privacy Policy
-              </a>{' '}
-              page.
-            </p>
-          </div>
+      {/* 3. Company Identity & 5. ARNZO Tools Platform */}
+      <section aria-labelledby="platform-overview" className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="rounded-xl bg-[#141414] border border-[#292929] p-6 space-y-3">
+          <h2 id="platform-overview" className="font-display text-base font-semibold text-[#F5F5F5]">
+            3. Studio &amp; Platform Identity
+          </h2>
+          <ul className="space-y-2 text-sm text-[#A3A3A3]">
+            <li><strong className="text-[#F5F5F5]">Brand / Studio:</strong> {BRAND_INFO.organizationName} ({BRAND_INFO.parentName})</li>
+            <li><strong className="text-[#F5F5F5]">Platform:</strong> {BRAND_INFO.platformName} ({BRAND_INFO.platformUrl})</li>
+            <li><strong className="text-[#F5F5F5]">Location:</strong> {BRAND_INFO.location}</li>
+            <li><strong className="text-[#F5F5F5]">Official Contact:</strong> {BRAND_INFO.contactEmail}</li>
+          </ul>
+        </div>
+
+        <div className="rounded-xl bg-[#141414] border border-[#292929] p-6 space-y-3">
+          <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
+            4. ARNZO Tools Catalogue
+          </h2>
+          <p className="text-sm leading-relaxed text-[#A3A3A3]">
+            The live registry currently publishes <strong className="text-[#F5F5F5]">{totalTools.toLocaleString()}</strong> tools organized across <strong className="text-[#F5F5F5]">{TOOL_CATEGORIES.length}</strong> tool families and <strong className="text-[#F5F5F5]">{DISCOVERY_CATEGORY_DIRECTORY.length}</strong> purpose-led discovery categories, with unified global search, local Favorites, Recent Tools, PDF Suite links, and responsive PWA support.
+          </p>
         </div>
       </section>
 
+      {/* 5. Ecosystem */}
       <section aria-labelledby="about-ecosystem" className="space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 id="about-ecosystem" className="font-display text-lg font-semibold text-[#F5F5F5]">
-            Digital product ecosystem
+        <div className="flex items-center justify-between">
+          <h2 id="about-ecosystem" className="font-display text-base font-semibold text-[#F5F5F5]">
+            5. ARNZO Product Ecosystem
           </h2>
-          <a
-            href="/ecosystem/"
-            onClick={(e) => {
-              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                e.preventDefault();
-                onNavigatePage('ecosystem');
-              }
-            }}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FF0033] hover:underline"
+          <button
+            type="button"
+            onClick={() => onNavigatePage('ecosystem')}
+            className="text-xs font-medium text-[#FF0033] hover:underline"
           >
-            <span>View verified products</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </a>
+            View full ecosystem
+          </button>
         </div>
-        <p className="text-sm leading-relaxed text-[#A3A3A3]">
-          Beyond ARNZO Tools, ARNZO builds focused single-purpose subdomains such as <span className="text-[#E6E9EF]">pdf.arnzo.com</span> and <span className="text-[#E6E9EF]">json-formatter.arnzo.com</span> alongside domain software products ({ECOSYSTEM_PRODUCTS.length} verified entries in our ecosystem directory). Separating utilities onto dedicated subdomains keeps bundles small and workflows focused.
-        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {ECOSYSTEM_PRODUCTS.map((product) => (
+            <div
+              key={product.id}
+              className="rounded-xl bg-[#141414] border border-[#292929] p-5 space-y-2.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-sm font-semibold text-[#F5F5F5]">{product.name}</h3>
+                <span className="text-[11px] font-mono text-[#A3A3A3]">{product.status}</span>
+              </div>
+              <p className="text-xs text-[#A3A3A3] leading-relaxed">{product.purpose}</p>
+              <a
+                href={product.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#FF0033] hover:underline"
+              >
+                {product.domainLabel}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <div className="flex flex-wrap items-center gap-4 pt-2">
-          <a
-            href="/"
-            onClick={(e) => {
-              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                e.preventDefault();
-                onNavigateHome();
-              }
-            }}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#FF0033] px-4 py-2 text-xs font-semibold text-[#090B0E] hover:bg-[#7DD3FC] transition-colors whitespace-nowrap"
+      {/* 6. Technology Stack & 7. Engineering Approach */}
+      <section aria-labelledby="tech-stack" className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="rounded-xl bg-[#141414] border border-[#292929] p-6 space-y-3">
+          <h2 id="tech-stack" className="font-display text-base font-semibold text-[#F5F5F5]">
+            6. Technology &amp; Infrastructure
+          </h2>
+          <p className="text-sm leading-relaxed text-[#A3A3A3]">
+            Built with React 19, TypeScript, Vite, Tailwind CSS, and Lucide icons, using native browser capabilities including HTML5 Canvas 2D, Web Crypto API, Web Audio, and Service Workers. Routes are statically pre-rendered and served via Cloudflare Pages.
+          </p>
+        </div>
+
+        <div className="rounded-xl bg-[#141414] border border-[#292929] p-6 space-y-3">
+          <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
+            7. How ARNZO Builds Products
+          </h2>
+          <p className="text-sm leading-relaxed text-[#A3A3A3]">
+            Each release runs automated TypeScript checks, inventory uniqueness validation, unit tests, static pre-rendering across all routes, SEO metadata parity checks, and multi-viewport responsive verification.
+          </p>
+        </div>
+      </section>
+
+      {/* 8. Data Processing Transparency & 9. Privacy & User Control */}
+      <section aria-labelledby="processing-transparency" className="rounded-xl bg-[#141414] border border-[#292929] p-6 space-y-4">
+        <h2 id="processing-transparency" className="font-display text-base font-semibold text-[#F5F5F5]">
+          8. Data Processing Transparency &amp; User Control
+        </h2>
+        <p className="text-sm leading-relaxed text-[#A3A3A3]">
+          {BRAND_INFO.privacyStatement} Favorites and Recent Tools are stored strictly in your browser&apos;s <code className="font-mono text-xs text-[#F5F5F5]">localStorage</code> and can be cleared anytime. No account registration or login is required.
+        </p>
+        <div className="flex flex-wrap gap-3 pt-1">
+          <button
+            type="button"
+            onClick={onNavigateHome}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#FF0033] hover:bg-[#B80024] px-4 py-2 text-xs font-semibold text-white transition-colors"
           >
-            <span>Browse all {totalTools} tools</span>
+            Browse All {totalTools.toLocaleString()} Tools
             <ArrowRight className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href={BRAND_INFO.parentLinks.about}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#292929] bg-[#141414] px-4 py-2 text-xs font-medium text-[#E6E9EF] hover:border-white/25 transition-colors whitespace-nowrap"
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigatePage('privacy')}
+            className="inline-flex items-center gap-2 rounded-lg border border-[#292929] bg-[#1B1B20] px-4 py-2 text-xs font-semibold text-[#F5F5F5] hover:border-[#FF0033]/50 transition-colors"
           >
-            <span>Visit arnzo.com/about</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#A3A3A3]" />
-          </a>
+            Read Privacy Policy
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigatePage('contact')}
+            className="inline-flex items-center gap-2 rounded-lg border border-[#292929] bg-[#1B1B20] px-4 py-2 text-xs font-semibold text-[#F5F5F5] hover:border-[#FF0033]/50 transition-colors"
+          >
+            Contact &amp; Grievance
+          </button>
         </div>
       </section>
     </article>

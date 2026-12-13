@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useRouteReady } from '@/src/utils/routeReady';
 import { ArrowUpRight, Check, Copy, Mail, MapPin } from 'lucide-react';
 import { BRAND_INFO } from '@/src/data/brand';
 import { copyToClipboard } from '@/src/utils/format';
@@ -8,6 +9,7 @@ interface ContactPageProps {
 }
 
 export function ContactPage({ onNavigatePage }: ContactPageProps) {
+  useRouteReady();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {

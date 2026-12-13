@@ -34,7 +34,7 @@ export function Header({
     }`;
 
   return (
-    <header className="sticky top-0 z-30 h-14 bg-[#090B0E]/95 backdrop-blur-md border-b border-[#292929] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8 pt-[env(safe-area-inset-top)]">
+    <header className="sticky top-0 z-30 h-14 bg-[#090B0E]/95 backdrop-blur-md border-b border-[#292929] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4 xl:gap-8 pt-[env(safe-area-inset-top)]">
       {/* Zone 1: Brand Lockup (ARNZO Logo + ARNZO Tools + subtle by ARNZO parent attribution) */}
       <div className="flex items-center gap-3 min-w-0 shrink-0">
         <button
@@ -72,7 +72,7 @@ export function Header({
       </div>
 
       {/* Zone 2: Clean Single-Line Navigation Links */}
-      <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
+      <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 xl:gap-6">
         <a
           href="/"
           onClick={(e) => {
@@ -129,18 +129,20 @@ export function Header({
 
       {/* Zone 3: Search & Contact CTA */}
       <div className="flex items-center gap-2.5 shrink-0">
-        <button
-          type="button"
-          onClick={onTriggerSearch}
-          aria-label="Search tools"
-          className="inline-flex items-center gap-2 rounded-lg border border-[#292929] bg-[#141414] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:border-[#FF0033]/60 transition-colors whitespace-nowrap shrink-0"
-        >
-          <Search className="h-3.5 w-3.5 text-[#A3A3A3]" />
-          <span className="hidden sm:inline">Search</span>
-          <kbd className="hidden md:inline rounded bg-[#1B1B20] px-1.5 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
-            {isMac ? '⌘K' : 'Ctrl K'}
-          </kbd>
-        </button>
+        {activeSection !== 'hub' && (
+          <button
+            type="button"
+            onClick={onTriggerSearch}
+            aria-label="Search tools"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#292929] bg-[#141414] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:border-[#FF0033]/60 transition-colors whitespace-nowrap shrink-0"
+          >
+            <Search className="h-3.5 w-3.5 text-[#A3A3A3]" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden md:inline rounded bg-[#1B1B20] px-1.5 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
+              {isMac ? '⌘K' : 'Ctrl K'}
+            </kbd>
+          </button>
+        )}
 
         <a
           href="/contact/"

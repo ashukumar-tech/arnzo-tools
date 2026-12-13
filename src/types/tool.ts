@@ -34,7 +34,56 @@ export type ToolIconKey =
   | 'code'
   | 'palette'
   | 'shield'
-  | 'briefcase';
+  | 'briefcase'
+  | 'timer'
+  | 'repeat'
+  | 'layers'
+  | 'image'
+  | 'dollar'
+  | 'wallet'
+  | 'banknote'
+  | 'coins'
+  | 'landmark'
+  | 'receipt'
+  | 'percent'
+  | 'fileText'
+  | 'fileCheck'
+  | 'triangle'
+  | 'ruler'
+  | 'sigma'
+  | 'chart'
+  | 'database'
+  | 'terminal'
+  | 'network'
+  | 'cloud'
+  | 'bot'
+  | 'crop'
+  | 'music'
+  | 'audioWaveform'
+  | 'video'
+  | 'film'
+  | 'lock'
+  | 'fingerprint'
+  | 'calendar'
+  | 'clock'
+  | 'checklist'
+  | 'users'
+  | 'contact'
+  | 'shopping'
+  | 'package'
+  | 'truck'
+  | 'building'
+  | 'heart'
+  | 'graduation'
+  | 'book'
+  | 'scale'
+  | 'qr'
+  | 'thermometer'
+  | 'gauge'
+  | 'megaphone'
+  | 'sparkles';
+
+export type ToolEngine = ToolEngineId;
 
 export type ToolEngineId =
   | 'image-compressor'
@@ -55,7 +104,38 @@ export type ToolEngineId =
   | 'tts-suite'
   | 'core-batch1'
   | 'core-batch2'
-  | 'core-batch3';
+  | 'core-batch3'
+  | 'core-batch5'
+  | 'core-batch6'
+  | 'core-batch7'
+  | 'core-batch8'
+  | 'core-batch9'
+  | 'core-batch10'
+  | 'core-batch11'
+  | 'core-batch12'
+  | 'core-batch13'
+  | 'core-batch14'
+  | 'core-batch15'
+  | 'core-batch16'
+  | 'core-batch17'
+  | 'core-batch18'
+  | 'core-batch19'
+  | 'core-batch20'
+  | 'core-batch21'
+  | 'core-batch22'
+  | 'core-batch23'
+  | 'core-batch24'
+  | 'core-batch25'
+  | 'core-batch26'
+  | 'core-batch27'
+  | 'core-batch28'
+  | 'core-batch29'
+  | 'core-batch30'
+  | 'core-batch31'
+  | 'core-batch32'
+  | 'core-batch33'
+  | 'core-batch34'
+  | 'core-batch35';
 
 export type ToolProcessingMode =
   | 'client-side'
@@ -94,8 +174,8 @@ export interface ToolDefinition {
   subcategory: string;
   sector?: string;
   shortDescription: string;
-  popular: boolean;
-  featured: boolean;
+  popular?: boolean;
+  featured?: boolean;
   tags: string[];
   icon: ToolIconKey;
   engine: ToolEngineId;

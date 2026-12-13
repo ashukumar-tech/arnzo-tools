@@ -14,7 +14,29 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
   });
 }
 
-createRoot(document.getElementById('root')!).render(
+const rootEl = document.getElementById('root')!;
+const prerenderEl = document.getElementById('arnzo-prerender');
+
+if (prerenderEl && prerenderEl.childElementCount > 0) {
+  rootEl.style.position = 'fixed';
+  rootEl.style.inset = '0';
+  rootEl.style.opacity = '0';
+  rootEl.style.pointerEvents = 'none';
+  rootEl.style.overflow = 'hidden';
+  rootEl.setAttribute('aria-hidden', 'true');
+
+  window.addEventListener(
+    'arnzo-app-ready',
+    () => {
+      prerenderEl.remove();
+      rootEl.removeAttribute('style');
+      rootEl.removeAttribute('aria-hidden');
+    },
+    { once: true },
+  );
+}
+
+createRoot(rootEl).render(
   <StrictMode>
     <App />
   </StrictMode>,

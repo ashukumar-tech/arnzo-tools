@@ -1,0 +1,107 @@
+{
+  "timestamp": "2026-12-13T12:21:03.717Z",
+  "baseUrl": "https://arnzo-tools.pages.dev",
+  "totalTested": 8,
+  "pass": 2,
+  "fail": 0,
+  "notTested": 6,
+  "infraError": 0,
+  "results": [
+    {
+      "toolId": "asset-depreciation-schedule",
+      "slug": "asset-depreciation-schedule",
+      "engine": "business-suite",
+      "presetKey": "asset-depreciation-schedule",
+      "status": "PASS",
+      "durationMs": 7891,
+      "actualOutput": "ARNZO TOOLS / 2,038+ CLIENT-SIDE UTILITIES\nBusiness & Operations — Accounting, GST, SaaS, HR, logistics, cybersecurity, and AI planning util",
+      "expectedRule": "Business suite computes tabular/metric output",
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "toolId": "image-to-base64-converter",
+      "slug": "image-to-base64-converter",
+      "engine": "utility-suite",
+      "presetKey": "image-to-base64-converter",
+      "status": "NOT_TESTED",
+      "durationMs": 441,
+      "expectedRule": "Media/file fixture required",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "error": "utility-suite requires binary file upload or WebAudio/SpeechSynthesis fixture"
+    },
+    {
+      "toolId": "image-compressor",
+      "slug": "image-compressor",
+      "engine": "image-compressor",
+      "presetKey": "image-compressor",
+      "status": "NOT_TESTED",
+      "durationMs": 446,
+      "expectedRule": "Media/file fixture required",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "error": "image-compressor requires binary file upload or WebAudio/SpeechSynthesis fixture"
+    },
+    {
+      "toolId": "image-resizer",
+      "slug": "image-resizer",
+      "engine": "image-resizer",
+      "presetKey": "image-resizer",
+      "status": "NOT_TESTED",
+      "durationMs": 408,
+      "expectedRule": "Media/file fixture required",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "error": "image-resizer requires binary file upload or WebAudio/SpeechSynthesis fixture"
+    },
+    {
+      "toolId": "image-format-converter",
+      "slug": "image-format-converter",
+      "engine": "image-converter",
+      "presetKey": "image-format-converter",
+      "status": "NOT_TESTED",
+      "durationMs": 490,
+      "expectedRule": "Media/file fixture required",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "error": "image-converter requires binary file upload or WebAudio/SpeechSynthesis fixture"
+    },
+    {
+      "toolId": "image-filters-editor",
+      "slug": "image-filters-editor",
+      "engine": "image-effects",
+      "presetKey": "image-filters-editor",
+      "status": "NOT_TESTED",
+      "durationMs": 500,
+      "expectedRule": "Media/file fixture required",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "error": "image-effects requires binary file upload or WebAudio/SpeechSynthesis fixture"
+    },
+    {
+      "toolId": "json-formatter",
+      "slug": "json-formatter",
+      "engine": "json-formatter",
+      "presetKey": "json-formatter",
+      "status": "NOT_TESTED",
+      "durationMs": 445,
+      "expectedRule": "JSON parse/format",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "error": "No textarea found"
+    },
+    {
+      "toolId": "json-to-csv",
+      "slug": "json-to-csv",
+      "engine": "dev-codec",
+      "presetKey": "json-to-csv",
+      "status": "PASS",
+      "durationMs": 1052,
+      "actualOutput": "ARNZO TOOLS / 2,038+ CLIENT-SIDE UTILITIES\nDeveloper & Code — JSON formatting, codecs, Web Crypto hashes, JWT decoding, and network helpers.",
+      "expectedRule": "Codec/hash produces encoded output",
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ]
+}

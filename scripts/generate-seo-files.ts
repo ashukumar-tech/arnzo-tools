@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { BRAND_INFO, ECOSYSTEM_PRODUCTS } from '../src/data/brand.ts';
 import { categoryToSlug, TOOL_CATEGORIES } from '../src/data/categories.ts';
+import { getAvailableDiscoveryCategories, getDiscoveryCategoryCounts } from '../src/data/discoveryCategories.ts';
 import { PUBLISHED_TOOLS } from '../src/data/tools.config.ts';
 import { hydrateToolDetails } from '../src/utils/toolContent.ts';
 
@@ -10,6 +11,8 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 
 const EDITORIAL_PATHS = ['/about/', '/ecosystem/', '/privacy/', '/contact/'] as const;
+const BROWSE_CATEGORIES = getAvailableDiscoveryCategories(PUBLISHED_TOOLS);
+const BROWSE_COUNTS = getDiscoveryCategoryCounts(PUBLISHED_TOOLS);
 
 function escapeXml(str: string): string {
   return str
@@ -36,6 +39,10 @@ function generateSitemap(): string {
       priority: '0.9',
       changefreq: 'weekly',
     });
+  }
+
+  for (const category of BROWSE_CATEGORIES) {
+    urls.push({ loc: `${SITE_ORIGIN}/browse/${category.slug}`, priority: '0.85', changefreq: 'weekly' });
   }
 
   for (const tool of PUBLISHED_TOOLS) {
@@ -76,6 +83,10 @@ function generateLlmsTxt(): string {
     return `- [${cat} (${count} tools)](${SITE_ORIGIN}/category/${categoryToSlug(cat)})`;
   });
 
+  const browseCategoryLines = BROWSE_CATEGORIES.map((category) =>
+    `- [${category.name} (${BROWSE_COUNTS[category.id] ?? 0} tools)](${SITE_ORIGIN}/browse/${category.slug}): ${category.description}`,
+  );
+
   const featuredLines = PUBLISHED_TOOLS.filter((t) => t.featured || t.popular)
     .slice(0, 30)
     .map((t) => {
@@ -90,10 +101,11 @@ function generateLlmsTxt(): string {
   return [
     `# ${BRAND_INFO.platformName}`,
     '',
-    `> A browser utilities platform built and maintained by [${BRAND_INFO.parentName}](${BRAND_INFO.parentUrl}/), featuring ${PUBLISHED_TOOLS.length} published tools across ${TOOL_CATEGORIES.length} categories executed locally in your browser.`,
+    `> A browser utilities platform built and maintained by [${BRAND_INFO.parentName}](${BRAND_INFO.parentUrl}/), featuring ${PUBLISHED_TOOLS.length} published tools across ${TOOL_CATEGORIES.length} tool families and ${BROWSE_CATEGORIES.length} purpose categories.`,
     '',
     '## Parent Organization & Identity',
     `- Parent Brand: ${BRAND_INFO.parentName} (${BRAND_INFO.organizationName})`,
+    `- Founder: ${BRAND_INFO.founderName}`,
     `- Parent Website: ${BRAND_INFO.parentUrl}/`,
     `- Platform URL: ${SITE_ORIGIN}/`,
     `- Location: ${BRAND_INFO.location}`,
@@ -108,13 +120,18 @@ function generateLlmsTxt(): string {
     '',
     '## Processing Architecture & Privacy Audit',
     `- Audited Published Tools: ${PUBLISHED_TOOLS.length}`,
-    `- Entirely client-side: ${PUBLISHED_TOOLS.filter((t) => t.processingMode === 'client-side').length}`,
+    `- Static-scan classified browser-local (registry metadata + static source scan): ${PUBLISHED_TOOLS.filter((t) => t.engine !== 'tts-suite' && t.processingMode === 'client-side').length}`,
+    `- Client-side with network model download (Local Neural TTS voice-model weights over HTTPS): ${PUBLISHED_TOOLS.filter((t) => t.engine === 'tts-suite').length}`,
+    `- Runtime network verification: performed on 2 representative tools only (json-formatter, working-capital-dso); ${PUBLISHED_TOOLS.length - 2} tools have not been individually runtime-tested.`,
     '- Execution APIs: HTML5 Canvas 2D, Web Crypto API, and deterministic browser JavaScript.',
-    '- Storage & Telemetry: Stores up to 8 recent tool IDs in localStorage (`arnzo_recent_tools_v1`); optional cookieless Cloudflare Web Analytics loads only when explicitly configured via environment token.',
-    '- External Requests on Page Load: Static font stylesheets (fonts.googleapis.com / fonts.gstatic.com) and Cloudflare Pages CDN static delivery.',
+    '- Storage & Telemetry: Stores Favorites and up to 8 Recent tool IDs in localStorage; optional cookieless Cloudflare Web Analytics loads only when explicitly configured.',
+    '- External Requests on Page Load: Google Fonts CSS/WOFF2 and Cloudflare Pages CDN static delivery.',
     '',
-    '## Tool Categories',
+    '## Tool Families',
     ...categoryLines,
+    '',
+    '## Browse by Purpose',
+    ...browseCategoryLines,
     '',
     '## Verified ARNZO Product Ecosystem',
     ...ecosystemLines,
@@ -122,18 +139,40 @@ function generateLlmsTxt(): string {
     '## Popular & Featured Utilities',
     ...featuredLines,
     '',
-    '## Full Index',
+    '## Full Index & Documentation',
+    `- Expanded Directory: ${SITE_ORIGIN}/llms-full.txt`,
     `- Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
     '',
   ].join('\n');
 }
 
-const totalSitemapUrls = 1 + EDITORIAL_PATHS.length + TOOL_CATEGORIES.length + PUBLISHED_TOOLS.length;
+function generateLlmsFullTxt(): string {
+  const header = generateLlmsTxt();
+  const byCategory = TOOL_CATEGORIES.map((cat) => {
+    const tools = PUBLISHED_TOOLS.filter((t) => t.category === cat);
+    const lines = tools.map(
+      (t) => `- [${t.name}](${SITE_ORIGIN}/tools/${t.slug}) (${t.subcategory}): ${t.shortDescription}`,
+    );
+    return [`### ${cat} (${tools.length})`, ...lines, ''].join('\n');
+  });
+
+  return [
+    header,
+    '---',
+    '',
+    `## Complete Published Tool Directory (${PUBLISHED_TOOLS.length} Tools)`,
+    '',
+    ...byCategory,
+  ].join('\n');
+}
+
+const totalSitemapUrls = 1 + EDITORIAL_PATHS.length + TOOL_CATEGORIES.length + BROWSE_CATEGORIES.length + PUBLISHED_TOOLS.length;
 
 fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), generateSitemap(), 'utf8');
 fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), generateRobots(), 'utf8');
 fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), generateLlmsTxt(), 'utf8');
+fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), generateLlmsFullTxt(), 'utf8');
 
 console.log(
   `Generated sitemap.xml (${totalSitemapUrls} URLs), robots.txt, and llms.txt in public/`,

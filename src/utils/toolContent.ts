@@ -201,6 +201,37 @@ function getEngineRuntimeInfo(engine: ToolEngineId): EngineRuntimeMeta {
     case 'core-batch1':
     case 'core-batch2':
     case 'core-batch3':
+    case 'core-batch5':
+    case 'core-batch6':
+    case 'core-batch7':
+    case 'core-batch8':
+    case 'core-batch9':
+    case 'core-batch10':
+    case 'core-batch11':
+    case 'core-batch12':
+    case 'core-batch13':
+    case 'core-batch14':
+    case 'core-batch15':
+    case 'core-batch16':
+    case 'core-batch17':
+    case 'core-batch18':
+    case 'core-batch19':
+    case 'core-batch20':
+    case 'core-batch21':
+    case 'core-batch22':
+    case 'core-batch23':
+    case 'core-batch24':
+    case 'core-batch25':
+    case 'core-batch26':
+    case 'core-batch27':
+    case 'core-batch28':
+    case 'core-batch29':
+    case 'core-batch30':
+    case 'core-batch31':
+    case 'core-batch32':
+    case 'core-batch33':
+    case 'core-batch34':
+    case 'core-batch35':
       return {
         runtime: 'Native browser APIs, HTML Canvas pixel sampling, and deterministic local text algorithms',
         privacy: 'Images, text, Markdown, and SEO drafts remain in local browser memory and are never uploaded.',

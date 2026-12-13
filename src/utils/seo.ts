@@ -2,6 +2,7 @@ import { BRAND_INFO } from '@/src/data/brand';
 import { CATEGORY_MAP, categoryToSlug } from '@/src/data/categories';
 import { getHubFaqs } from '@/src/data/hubFaqs';
 import type { HydratedToolDetails, ToolCategory, ToolDefinition } from '@/src/types/tool';
+import type { DiscoveryCategory } from '@/src/data/discoveryCategories';
 import { getToolMetaDescription, getToolTitle } from '@/src/utils/toolHead';
 
 export const SITE_NAME = BRAND_INFO.platformName;
@@ -192,6 +193,25 @@ export function buildHubSeo(
   };
 }
 
+
+export function buildBrowseCategorySeo(category: DiscoveryCategory, toolCount: number, originOverride?: string): SeoPayload {
+  const rawOrigin = originOverride ?? (typeof window !== 'undefined' && window.location.origin ? window.location.origin : DEFAULT_SITE_ORIGIN);
+  const origin = rawOrigin.replace(/\/+$/, '');
+  const canonicalUrl = origin + '/browse/' + category.slug;
+  const title = category.name + ' Tools (' + toolCount.toLocaleString() + ') – ' + SITE_NAME;
+  const description = wrapCleanDescription(category.description + ' Browse ' + toolCount.toLocaleString() + ' related tools in ' + SITE_NAME + '.', 158);
+  const graph: Record<string, unknown>[] = [
+    buildOrganizationEntity(),
+    buildWebsiteEntity(origin),
+    { '@type': 'CollectionPage', '@id': canonicalUrl + '#webpage', url: canonicalUrl, name: category.name + ' Tools', description, isPartOf: { '@id': origin + '/#website' }, publisher: { '@id': BRAND_INFO.organizationId } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_NAME, item: origin + '/' },
+      { '@type': 'ListItem', position: 2, name: category.name, item: canonicalUrl },
+    ]},
+  ];
+  return { title, description, canonicalUrl, jsonLd: [{ '@context': 'https://schema.org', '@graph': graph }] };
+}
+
 export function buildToolSeo(
   tool: ToolDefinition,
   details?: HydratedToolDetails,
@@ -266,6 +286,32 @@ export function buildToolSeo(
       })),
     });
   }
+
+  graph.push({
+    '@type': 'HowTo',
+    name: `How to use ${tool.name}`,
+    description: tool.shortDescription,
+    step: [
+      {
+        '@type': 'HowToStep',
+        position: 1,
+        name: 'Enter input parameters',
+        text: `Provide your values or data in the ${tool.name} widget.`,
+      },
+      {
+        '@type': 'HowToStep',
+        position: 2,
+        name: 'Process locally in browser',
+        text: 'All calculations and transformations run 100% client-side in browser memory with zero server uploads.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 3,
+        name: 'Review and export results',
+        text: 'Inspect the computed output and copy or download your results.',
+      },
+    ],
+  });
 
   return {
     title,

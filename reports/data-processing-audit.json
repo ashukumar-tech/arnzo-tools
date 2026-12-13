@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-13T21:49:36.009Z",
+  "totalPublishedTools": 3000,
+  "registryDeclaredMode": {
+    "client-side": 3000
+  },
+  "staticScanMode": {
+    "STATIC_SCAN_CLASSIFIED": 2999,
+    "CLIENT_WITH_NETWORK": 1,
+    "UNKNOWN": 0
+  },
+  "runtimeVerification": {
+    "RUNTIME_VERIFIED": 2,
+    "RUNTIME_NOT_VERIFIED": 2998,
+    "runtimeTestedToolIds": [
+      "json-formatter",
+      "working-capital-dso"
+    ],
+    "runtimeTestedActions": [
+      "json-formatter: typed JSON input and verified formatted output with Playwright request monitoring",
+      "working-capital-dso: updated financial input and verified calculated output with Playwright request monitoring"
+    ],
+    "externalHostsObserved": [
+      "fonts.googleapis.com",
+      "fonts.gstatic.com"
+    ],
+    "externalDataRequestsObserved": [],
+    "testsNotPerformed": [
+      "Exhaustive per-tool Playwright runtime network monitoring for the remaining 2,998 tools",
+      "Live Piper TTS voice weight download test in headless Playwright"
+    ]
+  },
+  "staticSourceScanFindings": {
+    "engines": {
+      "CoreBatch15Engine.tsx": {
+        "signals": [
+          "external-url-literal"
+        ],
+        "classificationNote": "Static string templates/examples for code generators; no runtime network call executed by engine."
+      },
+      "DevCodecEngine.tsx": {
+        "signals": [
+          "external-url-literal"
+        ],
+        "classificationNote": "Static string templates/examples for code generators; no runtime network call executed by engine."
+      }
+    },
+    "sharedUtils": {
+      "analytics.ts": {
+        "signals": [
+          "external-url-literal"
+        ],
+        "classificationNote": "Actual runtime network dependency or external resource reference."
+      },
+      "coreBatch10Logic.ts": {
+        "signals": [
+          "external-url-literal"
+        ],
+        "classificationNote": "Actual runtime network dependency or external resource reference."
+      },
+      "coreBatch1Logic.ts": {
+        "signals": [
+          "fetch()"
+        ],
+        "classificationNote": "Actual runtime network dependency or external resource reference."
+      },
+      "toolContent.ts": {
+        "signals": [
+          "external-url-literal"
+        ],
+        "classificationNote": "Actual runtime network dependency or external resource reference."
+      }
+    }
+  },
+  "sharedAppNetworkBehavior": [
+    "Google Fonts stylesheet and WOFF2 font requests (fonts.googleapis.com, fonts.gstatic.com)",
+    "Cloudflare Pages static HTML/JS/CSS asset delivery",
+    "Optional Cloudflare Web Analytics (only active when explicit hex token is configured)"
+  ]
+}
