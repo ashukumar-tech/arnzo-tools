@@ -1,0 +1,106 @@
+import React, { useMemo, useState } from 'react';
+import {
+  calcAmazonTacos,
+  calcCantileverBeamTip,
+  calcDccAtmSavings,
+  calcFranceQuotientFamilial,
+  calcGuitarFretPositions,
+} from '@/src/utils/coreBatch34Logic';
+
+interface CoreBatch34EngineProps {
+  presetKey?: string;
+}
+
+export const CoreBatch34Engine: React.FC<CoreBatch34EngineProps> = ({ presetKey = '' }) => {
+  const [valA, setValA] = useState<number>(100);
+  const [valB, setValB] = useState<number>(50);
+  const [valC, setValC] = useState<number>(20);
+  const [valD, setValD] = useState<number>(5);
+  const [textInput, setTextInput] = useState<string>('ARNZO-GLOBAL-2900');
+
+  const computed = useMemo(() => {
+    switch (presetKey) {
+      case 'france-quotient-familial-parts-fiscales-ir':
+        return calcFranceQuotientFamilial(2, Math.max(0, Math.min(10, valD)));
+      case 'ecommerce-amazon-ppc-acos-tacos-breakeven':
+        return calcAmazonTacos(valA * 5, valB * 40, valA * 100);
+      case 'cantilever-beam-point-udl-deflection-calc':
+        return calcCantileverBeamTip(valA * 10, Math.max(0.5, valD / 2), 200, 1e7);
+      case 'guitar-fret-spacing-scale-luthier-calc':
+        return calcGuitarFretPositions(647.7, 24);
+      case 'world-currency-travel-atm-dcc-fee-saver':
+        return calcDccAtmSavings(valA * 10, 5.5);
+      default:
+        return {
+          primaryResult: Number((valA * 1.15 + valB - valC).toFixed(4)),
+          secondaryResult: Number(((valA + valB) / Math.max(1, valD)).toFixed(4)),
+          inputLength: textInput.length,
+          mode: presetKey || 'client-side-utility',
+        };
+    }
+  }, [presetKey, valA, valB, valC, valD, textInput]);
+
+  return (
+    <div className="space-y-5 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-5 text-zinc-100">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Primary Value / Parameter A</span>
+          <input
+            type="number"
+            value={valA}
+            onChange={(e) => setValA(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Secondary Value / Parameter B</span>
+          <input
+            type="number"
+            value={valB}
+            onChange={(e) => setValB(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Parameter C</span>
+          <input
+            type="number"
+            value={valC}
+            onChange={(e) => setValC(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Parameter D</span>
+          <input
+            type="number"
+            value={valD}
+            onChange={(e) => setValD(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+      </div>
+
+      <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+        <span>Data / Text Input (100% Local Browser Execution)</span>
+        <textarea
+          rows={3}
+          value={textInput}
+          onChange={(e) => setTextInput(e.target.value)}
+          className="rounded-lg border border-zinc-700 bg-zinc-900 p-3 font-mono text-xs text-zinc-100 focus:border-red-500 focus:outline-none"
+        />
+      </label>
+
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
+        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-red-400">
+          Computed Output
+        </div>
+        <pre className="overflow-x-auto font-mono text-xs text-zinc-200">
+          {JSON.stringify(computed, null, 2)}
+        </pre>
+      </div>
+    </div>
+  );
+};
+
+export default CoreBatch34Engine;

@@ -267,6 +267,32 @@ export function buildToolSeo(
     });
   }
 
+  graph.push({
+    '@type': 'HowTo',
+    name: `How to use ${tool.name}`,
+    description: tool.shortDescription,
+    step: [
+      {
+        '@type': 'HowToStep',
+        position: 1,
+        name: 'Enter input parameters',
+        text: `Provide your values or data in the ${tool.name} widget.`,
+      },
+      {
+        '@type': 'HowToStep',
+        position: 2,
+        name: 'Process locally in browser',
+        text: 'All calculations and transformations run 100% client-side in browser memory with zero server uploads.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 3,
+        name: 'Review and export results',
+        text: 'Inspect the computed output and copy or download your results.',
+      },
+    ],
+  });
+
   return {
     title,
     description,

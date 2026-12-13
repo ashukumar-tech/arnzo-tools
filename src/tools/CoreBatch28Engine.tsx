@@ -1,0 +1,106 @@
+import React, { useMemo, useState } from 'react';
+import {
+  calcAquariumCo2Ppm,
+  calcBernoulliDrainTime,
+  calcCooperVo2Max,
+  calcPortfolioRebalance,
+  calcUsaQsbs1202,
+} from '@/src/utils/coreBatch28Logic';
+
+interface CoreBatch28EngineProps {
+  presetKey?: string;
+}
+
+export const CoreBatch28Engine: React.FC<CoreBatch28EngineProps> = ({ presetKey = '' }) => {
+  const [valA, setValA] = useState<number>(100);
+  const [valB, setValB] = useState<number>(50);
+  const [valC, setValC] = useState<number>(20);
+  const [valD, setValD] = useState<number>(5);
+  const [textInput, setTextInput] = useState<string>('ARNZO-GLOBAL-2300');
+
+  const computed = useMemo(() => {
+    switch (presetKey) {
+      case 'usa-qsbs-section-1202-capital-gain-excl':
+        return calcUsaQsbs1202(valA * 100000, valB * 10000);
+      case 'portfolio-rebalancing-drift-buy-sell-calc':
+        return calcPortfolioRebalance(valB, valC, valA * 1000);
+      case 'bernoulli-torricelli-tank-drain-time-calc':
+        return calcBernoulliDrainTime(Math.max(0.5, valD), valA / 10, 0.005);
+      case 'vo2max-cooper-12min-run-15mile-test-calc':
+        return calcCooperVo2Max(valA * 25);
+      case 'aquarium-co2-drop-checker-ph-kh-table':
+        return calcAquariumCo2Ppm(6.8, Math.max(1, valD));
+      default:
+        return {
+          primaryResult: Number((valA * 1.15 + valB - valC).toFixed(4)),
+          secondaryResult: Number(((valA + valB) / Math.max(1, valD)).toFixed(4)),
+          inputLength: textInput.length,
+          mode: presetKey || 'client-side-utility',
+        };
+    }
+  }, [presetKey, valA, valB, valC, valD, textInput]);
+
+  return (
+    <div className="space-y-5 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-5 text-zinc-100">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Primary Value / Parameter A</span>
+          <input
+            type="number"
+            value={valA}
+            onChange={(e) => setValA(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Secondary Value / Parameter B</span>
+          <input
+            type="number"
+            value={valB}
+            onChange={(e) => setValB(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Parameter C</span>
+          <input
+            type="number"
+            value={valC}
+            onChange={(e) => setValC(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+          <span>Parameter D</span>
+          <input
+            type="number"
+            value={valD}
+            onChange={(e) => setValD(Number(e.target.value) || 0)}
+            className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </label>
+      </div>
+
+      <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+        <span>Data / Text Input (100% Local Browser Execution)</span>
+        <textarea
+          rows={3}
+          value={textInput}
+          onChange={(e) => setTextInput(e.target.value)}
+          className="rounded-lg border border-zinc-700 bg-zinc-900 p-3 font-mono text-xs text-zinc-100 focus:border-red-500 focus:outline-none"
+        />
+      </label>
+
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
+        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-red-400">
+          Computed Output
+        </div>
+        <pre className="overflow-x-auto font-mono text-xs text-zinc-200">
+          {JSON.stringify(computed, null, 2)}
+        </pre>
+      </div>
+    </div>
+  );
+};
+
+export default CoreBatch28Engine;

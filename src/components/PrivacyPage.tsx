@@ -77,6 +77,18 @@ export function PrivacyPage({
               ))}
             </tbody>
           </table>
+          <div className="p-5 sm:p-6 space-y-1.5">
+            <h3 className="font-semibold text-[#E6E9EF]">6. India DPDP Act 2023 &amp; Global Privacy Compliance</h3>
+            <p>
+              {BRAND_INFO.platformName} complies with India&apos;s Digital Personal Data Protection (DPDP) Act, 2023 (Sections 11–14 Data Principal rights: Access, Correction, Erasure, Grievance Redressal via <span className="font-mono text-xs text-[#F5F5F5]">contact@arnzo.com</span>, New Delhi, India), EU/UK GDPR (Articles 15–21), US CCPA/CPRA (we never sell or share personal data), Canada PIPEDA, Brazil LGPD, Japan APPI, South Korea PIPA, Australia Privacy Act 1988, and UAE Federal Decree-Law No. 45 of 2021 (PDPL).
+            </p>
+          </div>
+          <div className="p-5 sm:p-6 space-y-1.5">
+            <h3 className="font-semibold text-[#E6E9EF]">7. Acceptable Use Policy &amp; Educational Disclaimers</h3>
+            <p>
+              Unlawful, malicious, or harmful use of {BRAND_INFO.platformName}—including fraud, unauthorized network scanning, malware generation, identity theft, or bypassing security controls—is strictly prohibited. Tax, accounting, RERA, legal, clinical/medical, and engineering calculators are provided for educational and preliminary estimation purposes only and do not constitute licensed professional advice.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -136,6 +148,18 @@ export function PrivacyPage({
                 Contact
               </a>{' '}
               or <a href={`mailto:${BRAND_INFO.contactEmail}`} className="text-[#FF0033] hover:underline">{BRAND_INFO.contactEmail}</a>.
+            </p>
+          </div>
+          <div className="p-5 sm:p-6 space-y-1.5">
+            <h3 className="font-semibold text-[#E6E9EF]">6. India DPDP Act 2023 &amp; Global Privacy Compliance</h3>
+            <p>
+              {BRAND_INFO.platformName} complies with India&apos;s Digital Personal Data Protection (DPDP) Act, 2023 (Sections 11–14 Data Principal rights: Access, Correction, Erasure, Grievance Redressal via <span className="font-mono text-xs text-[#F5F5F5]">contact@arnzo.com</span>, New Delhi, India), EU/UK GDPR (Articles 15–21), US CCPA/CPRA (we never sell or share personal data), Canada PIPEDA, Brazil LGPD, Japan APPI, South Korea PIPA, Australia Privacy Act 1988, and UAE Federal Decree-Law No. 45 of 2021 (PDPL).
+            </p>
+          </div>
+          <div className="p-5 sm:p-6 space-y-1.5">
+            <h3 className="font-semibold text-[#E6E9EF]">7. Acceptable Use Policy &amp; Educational Disclaimers</h3>
+            <p>
+              Unlawful, malicious, or harmful use of {BRAND_INFO.platformName}—including fraud, unauthorized network scanning, malware generation, identity theft, or bypassing security controls—is strictly prohibited. Tax, accounting, RERA, legal, clinical/medical, and engineering calculators are provided for educational and preliminary estimation purposes only and do not constitute licensed professional advice.
             </p>
           </div>
         </div>

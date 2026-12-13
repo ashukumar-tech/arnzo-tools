@@ -116,6 +116,13 @@ export function AboutPage({ totalTools, onNavigateHome, onNavigatePage }: AboutP
           Beyond ARNZO Tools, ARNZO builds focused single-purpose subdomains such as <span className="text-[#E6E9EF]">pdf.arnzo.com</span> and <span className="text-[#E6E9EF]">json-formatter.arnzo.com</span> alongside domain software products ({ECOSYSTEM_PRODUCTS.length} verified entries in our ecosystem directory). Separating utilities onto dedicated subdomains keeps bundles small and workflows focused.
         </p>
 
+        <div className="rounded-xl bg-[#141414] border border-[#292929] p-5 sm:p-6 space-y-3 text-sm text-[#A3A3A3]">
+          <h3 className="font-semibold text-[#E6E9EF]">3,000+ Client-Side Browser Utilities Architecture</h3>
+          <p>
+            Every utility on <span className="text-[#E6E9EF]">tools.arnzo.com</span> (operated by ARNZO, New Delhi, India) executes 100% locally in your browser using deterministic TypeScript math engines, HTML5 Canvas 2D/WebGL2, Web Audio API, W3C Web Crypto (<span className="font-mono text-xs text-[#F5F5F5]">SubtleCrypto</span>), and local <span className="font-mono text-xs text-[#F5F5F5]">pdf-lib</span> processing across all 9 categories: Business &amp; Operations, Calculators, Developer &amp; Code, Converters, Security, Color &amp; CSS, Image, Audio &amp; Video, and Text &amp; Writing.
+          </p>
+        </div>
+
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <a
             href="/"

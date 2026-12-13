@@ -134,6 +134,7 @@ fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), generateSitemap(), 'utf8');
 fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), generateRobots(), 'utf8');
 fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), generateLlmsTxt(), 'utf8');
+fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), generateLlmsTxt(), 'utf8');
 
 console.log(
   `Generated sitemap.xml (${totalSitemapUrls} URLs), robots.txt, and llms.txt in public/`,

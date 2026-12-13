@@ -1,6 +1,6 @@
 # ARNZO Tools
 
-> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 529 published tools across 9 categories executed locally in your browser.
+> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 3000 published tools across 9 categories executed locally in your browser.
 
 ## Parent Organization & Identity
 - Parent Brand: ARNZO (ARNZO Technologies)
@@ -17,22 +17,22 @@
 - [Contact](https://tools.arnzo.com/contact/)
 
 ## Processing Architecture & Privacy Audit
-- Audited Published Tools: 529
-- Entirely client-side: 529
+- Audited Published Tools: 3000
+- Entirely client-side: 3000
 - Execution APIs: HTML5 Canvas 2D, Web Crypto API, and deterministic browser JavaScript.
 - Storage & Telemetry: Stores up to 8 recent tool IDs in localStorage (`arnzo_recent_tools_v1`); optional cookieless Cloudflare Web Analytics loads only when explicitly configured via environment token.
 - External Requests on Page Load: Static font stylesheets (fonts.googleapis.com / fonts.gstatic.com) and Cloudflare Pages CDN static delivery.
 
 ## Tool Categories
-- [Audio & Video (9 tools)](https://tools.arnzo.com/category/audio-and-video)
-- [Business & Operations (246 tools)](https://tools.arnzo.com/category/business-and-operations)
-- [Image (15 tools)](https://tools.arnzo.com/category/image)
-- [Developer & Code (98 tools)](https://tools.arnzo.com/category/developer-and-code)
-- [Converters (13 tools)](https://tools.arnzo.com/category/converters)
-- [Calculators (93 tools)](https://tools.arnzo.com/category/calculators)
-- [Text & Writing (6 tools)](https://tools.arnzo.com/category/text-and-writing)
-- [Color & CSS (16 tools)](https://tools.arnzo.com/category/color-and-css)
-- [Security (33 tools)](https://tools.arnzo.com/category/security)
+- [Audio & Video (84 tools)](https://tools.arnzo.com/category/audio-and-video)
+- [Business & Operations (947 tools)](https://tools.arnzo.com/category/business-and-operations)
+- [Image (87 tools)](https://tools.arnzo.com/category/image)
+- [Developer & Code (429 tools)](https://tools.arnzo.com/category/developer-and-code)
+- [Converters (67 tools)](https://tools.arnzo.com/category/converters)
+- [Calculators (1117 tools)](https://tools.arnzo.com/category/calculators)
+- [Text & Writing (60 tools)](https://tools.arnzo.com/category/text-and-writing)
+- [Color & CSS (74 tools)](https://tools.arnzo.com/category/color-and-css)
+- [Security (135 tools)](https://tools.arnzo.com/category/security)
 
 ## Verified ARNZO Product Ecosystem
 - [ARNZO](https://arnzo.com/): Parent Technology Studio & Digital Solutions (Live)

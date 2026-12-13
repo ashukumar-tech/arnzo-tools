@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { getFavoriteToolIds } from '@/src/utils/favorites';
+import { PUBLISHED_TOOLS } from '@/src/data/tools.config';
 import {
   ArrowRight,
   ChevronLeft,
@@ -75,6 +77,25 @@ export function HubView({
   recentCount = 0,
 }: HubViewProps) {
   const [page, setPage] = useState(1);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(() => getFavoriteToolIds());
+
+  useEffect(() => {
+    const sync = () => setFavoriteIds(getFavoriteToolIds());
+    window.addEventListener('arnzo-favorites-changed', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('arnzo-favorites-changed', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
+
+  const starredTools = useMemo(
+    () =>
+      favoriteIds
+        .map((id) => PUBLISHED_TOOLS.find((t) => t.id === id))
+        .filter((t): t is NonNullable<typeof t> => Boolean(t)),
+    [favoriteIds]
+  );
 
   useEffect(() => {
     setPage(1);
@@ -331,33 +352,66 @@ export function HubView({
 
       {/* Subcategory / Sector Filter Bar when a category is selected */}
       {subcategories.length > 1 && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => onSelectSubcategory('All')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
-              selectedSubcategory === 'All'
-                ? 'border-[#FF0033]/50 bg-[#FF0033]/10 text-[#F5F5F5]'
-                : 'border-[#292929] bg-[#141414] text-[#A3A3A3] hover:text-white'
-            }`}
-          >
-            All {selectedCategory}
-          </button>
-          {subcategories.map((sub) => (
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
-              key={sub}
               type="button"
-              onClick={() => onSelectSubcategory(sub)}
+              onClick={() => onSelectSubcategory('All')}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
-                selectedSubcategory === sub
-                  ? 'border-[#FF0033]/50 bg-[#FF0033]/10 text-[#F5F5F5]'
-                  : 'border-[#292929] bg-[#141414] text-[#A3A3A3] hover:text-white'
+                selectedSubcategory === 'All'
+                  ? 'border-[#E11D48]/50 bg-[#E11D48]/10 text-[#F8FAFC]'
+                  : 'border-white/[0.08] bg-[#0F1117] text-[#94A3B8] hover:text-white'
               }`}
             >
-              {sub}
+              All {selectedCategory}
             </button>
-          ))}
+            {subcategories.slice(0, 6).map((sub) => (
+              <button
+                key={sub}
+                type="button"
+                onClick={() => onSelectSubcategory(sub)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
+                  selectedSubcategory === sub
+                    ? 'border-[#E11D48]/50 bg-[#E11D48]/10 text-[#F8FAFC]'
+                    : 'border-white/[0.08] bg-[#0F1117] text-[#94A3B8] hover:text-white'
+                }`}
+              >
+                {sub}
+              </button>
+            ))}
+          </div>
+          {subcategories.length > 6 && (
+            <select
+              aria-label="Filter by topic"
+              value={selectedSubcategory}
+              onChange={(e) => onSelectSubcategory(e.target.value)}
+              className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-white/[0.12] bg-[#141821] text-[#F8FAFC] focus:border-[#E11D48] focus:outline-none"
+            >
+              <option value="All">All Topics ({subcategories.length})</option>
+              {subcategories.map((sub) => (
+                <option key={sub} value={sub}>
+                  {sub}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
+      )}
+
+      {/* Starred / Favorite Tools Section */}
+      {starredTools.length > 0 && (
+        <section aria-labelledby="starred-tools-heading" className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 id="starred-tools-heading" className="font-display text-base font-semibold text-[#F8FAFC]">
+              Starred Tools ({starredTools.length})
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {starredTools.map((tool) => (
+              <ToolCard key={tool.id} tool={tool} onSelect={onSelectTool} variant="featured" />
+            ))}
+          </div>
+        </section>
       )}
 
       {/* Filterable & Sortable Directory Grid */}

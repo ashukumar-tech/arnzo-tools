@@ -40,7 +40,7 @@ export const BRAND_INFO = {
   parentSummary:
     'ARNZO is a New Delhi-based technology and software product studio building business websites, custom CRMs, mobile applications, SaaS products, and focused web utilities.',
   privacyStatement:
-    'All 2,016 utilities currently hosted on tools.arnzo.com execute locally in your browser without uploading files or tool inputs to external servers.',
+    'All 3,000+ utilities currently hosted on tools.arnzo.com execute locally in your browser without uploading files or tool inputs to external servers.',
   parentLinks: {
     home: 'https://arnzo.com/',
     about: 'https://arnzo.com/about',
@@ -99,7 +99,7 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
     name: 'ARNZO Tools',
     tagline: 'Unified Browser Utilities Platform',
     purpose:
-      'Focused directory of 2,016 browser-based utilities designed for immediate, account-free execution inside modern browsers.',
+      'Focused directory of 3,000+ browser-based utilities designed for immediate, account-free execution inside modern browsers.',
     capabilities: [
       'Accounting, GST, SaaS, HR, logistics, cybersecurity, and AI planning calculators',
       'Client-side Canvas image compression, resizing, conversion, and filtering',
