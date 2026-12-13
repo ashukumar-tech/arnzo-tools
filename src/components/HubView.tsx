@@ -20,6 +20,7 @@ import { GroupIcon, PurposeCategoryIcon, ToolFamilyIcon } from '@/src/components
 import { HubFaqSection } from '@/src/components/HubFaqSection';
 import { ToolCard } from '@/src/components/ToolCard';
 import { ToolIcon } from '@/src/components/ToolIcon';
+import { resolveToolIcon } from '@/src/utils/resolveToolIcon';
 import { CATEGORY_DIRECTORY, CATEGORY_MAP, categoryToSlug } from '@/src/data/categories';
 import type { DiscoveryCategory } from '@/src/data/discoveryCategories';
 import {
@@ -575,7 +576,7 @@ export function HubView({
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#1A1E28] text-[#CBD5E1] group-hover:text-[#FF0033] group-hover:border-[#FF0033]/30 transition-colors">
-                      <ToolIcon icon={tool.icon} className="h-3.5 w-3.5" />
+                      <ToolIcon icon={resolveToolIcon(tool)} className="h-3.5 w-3.5" />
                     </span>
                     <div className="min-w-0">
                       <span className="block text-xs font-semibold text-[#F5F5F5] group-hover:text-white truncate">

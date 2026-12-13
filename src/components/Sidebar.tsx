@@ -3,6 +3,7 @@ import { ChevronDown, Clock, Layers, X } from 'lucide-react';
 import { ArnzoLogo } from '@/src/components/ArnzoLogo';
 import { GroupIcon, PurposeCategoryIcon, ToolFamilyIcon } from '@/src/components/DiscoveryIcons';
 import { ToolIcon } from '@/src/components/ToolIcon';
+import { resolveToolIcon } from '@/src/utils/resolveToolIcon';
 import { BRAND_INFO } from '@/src/data/brand';
 import { categoryToSlug } from '@/src/data/categories';
 import type { DiscoveryCategory } from '@/src/data/discoveryCategories';
@@ -364,7 +365,7 @@ export function Sidebar({
                       : 'text-[#A3A3A3] hover:bg-[#141414] hover:text-[#E6E9EF]'
                   }`}
                 >
-                  <ToolIcon icon={tool.icon} className="h-3.5 w-3.5 shrink-0 opacity-80" />
+                  <ToolIcon icon={resolveToolIcon(tool)} className="h-3.5 w-3.5 shrink-0 opacity-80" />
                   <span className="truncate">{tool.name}</span>
                 </a>
               );

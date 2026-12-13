@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
+import { ToolIcon } from '@/src/components/ToolIcon';
 import type { ToolDefinition } from '@/src/types/tool';
+import { resolveToolIcon } from '@/src/utils/resolveToolIcon';
 import { searchPublishedTools } from '@/src/utils/searchEngine';
 
 interface SearchDialogProps {
@@ -169,10 +171,15 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({
                     isActive ? 'bg-[#FF0033]/10 text-[#F5F5F5]' : 'hover:bg-[#1A1A1A] text-[#F5F5F5]'
                   }`}
                 >
-                  <div className="min-w-0">
-                    <div className="text-sm font-medium truncate">{tool.name}</div>
-                    <div className="text-[11px] text-[#A3A3A3] truncate">
-                      {tool.category} · {tool.subcategory}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#1A1E28] text-[#CBD5E1]">
+                      <ToolIcon icon={resolveToolIcon(tool)} className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-sm font-medium truncate">{tool.name}</div>
+                      <div className="text-[11px] text-[#A3A3A3] truncate">
+                        {tool.category} · {tool.subcategory}
+                      </div>
                     </div>
                   </div>
                   <ArrowRight

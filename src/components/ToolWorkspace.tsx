@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { ErrorBoundary } from '@/src/components/ErrorBoundary';
 import { ToolIcon } from '@/src/components/ToolIcon';
+import { resolveToolIcon } from '@/src/utils/resolveToolIcon';
 import { BRAND_INFO, PROCESSING_MODE_LABELS } from '@/src/data/brand';
 import { categoryToSlug, ENGINE_COMPONENTS } from '@/src/data/tools.config';
 import type { ToolCategory, ToolDefinition } from '@/src/types/tool';
@@ -99,7 +100,7 @@ export function ToolWorkspace({
 
         <div className="flex items-start gap-3.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#141414] border border-white/[0.09] text-[#FF0033]">
-            <ToolIcon icon={tool.icon} className="h-5 w-5" />
+            <ToolIcon icon={resolveToolIcon(tool)} className="h-5 w-5" />
           </div>
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">

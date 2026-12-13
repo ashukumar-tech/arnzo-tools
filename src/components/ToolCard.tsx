@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Star } from 'lucide-react';
 import { ToolIcon } from '@/src/components/ToolIcon';
+import { resolveToolIcon } from '@/src/utils/resolveToolIcon';
 import { isFavoriteToolId, toggleFavoriteToolId } from '@/src/utils/favorites';
 import type { ToolDefinition } from '@/src/types/tool';
 
@@ -59,7 +60,7 @@ export function ToolCard({ tool, onSelect, variant = 'default' }: ToolCardProps)
                 : 'h-10 w-10 bg-gradient-to-b from-[#1E222D] to-[#13161E] border-white/[0.1] text-[#E2E8F0] group-hover:text-[#FF0033] group-hover:border-[#FF0033]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
             }`}
           >
-            <ToolIcon icon={tool.icon} className={isQuickAction || variant === 'featured' ? 'h-5 w-5' : 'h-[18px] w-[18px]'} />
+            <ToolIcon icon={resolveToolIcon(tool)} className={isQuickAction || variant === 'featured' ? 'h-5 w-5' : 'h-[18px] w-[18px]'} />
           </div>
 
           <div className="relative z-10 flex items-center gap-1.5">
