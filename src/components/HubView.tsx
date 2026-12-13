@@ -465,26 +465,28 @@ export function HubView({
         </section>
       )}
 
-      <section aria-label="Core tool families" className="space-y-2">
-        <h2 className="font-display text-sm font-semibold text-[#F5F5F5]">Core tool families</h2>
-        <div className="flex flex-wrap gap-2">
-          {CATEGORY_DIRECTORY.map((cat) => (
-            <a
-              key={cat.id}
-              href={`/category/${cat.slug}`}
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                  e.preventDefault();
-                  onSelectCategory(cat.id);
-                }
-              }}
-              className="rounded-lg border border-[#292929] bg-[#111114] px-3 py-2 text-xs text-[#A3A3A3] hover:border-[#FF0033]/40 hover:text-white"
-            >
-              {cat.name} <span className="font-mono text-[#FF0033]">{categoryCounts[cat.id] ?? 0}</span>
-            </a>
-          ))}
-        </div>
-      </section>
+      {showOverviewSections && (
+        <section aria-label="Core tool families" className="space-y-2">
+          <h2 className="font-display text-sm font-semibold text-[#F5F5F5]">Core tool families</h2>
+          <div className="flex flex-wrap gap-2">
+            {CATEGORY_DIRECTORY.map((cat) => (
+              <a
+                key={cat.id}
+                href={`/category/${cat.slug}`}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    onSelectCategory(cat.id);
+                  }
+                }}
+                className="rounded-lg border border-[#292929] bg-[#111114] px-3 py-2 text-xs text-[#A3A3A3] hover:border-[#FF0033]/40 hover:text-white"
+              >
+                {cat.name} <span className="font-mono text-[#FF0033]">{categoryCounts[cat.id] ?? 0}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Subcategory / Sector Filter Bar when a category is selected */}
       {subcategories.length > 1 && (

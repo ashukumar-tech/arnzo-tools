@@ -34,6 +34,42 @@
 - [Color & CSS (74 tools)](https://tools.arnzo.com/category/color-and-css)
 - [Security (135 tools)](https://tools.arnzo.com/category/security)
 
+## Browse by Purpose
+- [Accounting & Tax (270 tools)](https://tools.arnzo.com/browse/accounting-tax): GST, tax, accounting, compliance and statutory finance utilities.
+- [Finance & Investment (83 tools)](https://tools.arnzo.com/browse/finance-investment): Loans, investment, treasury, banking, valuation and financial planning tools.
+- [Billing & Pricing (21 tools)](https://tools.arnzo.com/browse/billing-pricing): Invoices, billing, quotes, receipts, pricing and commercial calculations.
+- [Sales & CRM (39 tools)](https://tools.arnzo.com/browse/sales-crm): Sales pipelines, customer relationships, retention and revenue operations.
+- [Marketing & Growth (55 tools)](https://tools.arnzo.com/browse/marketing-growth): SEO, campaigns, paid ads, growth, affiliate and content marketing utilities.
+- [HR & Payroll (76 tools)](https://tools.arnzo.com/browse/hr-payroll): Hiring, workforce, compensation, payroll and people operations tools.
+- [E-commerce & Retail (35 tools)](https://tools.arnzo.com/browse/ecommerce-retail): Marketplace, store, retail and online selling operations.
+- [Inventory & Supply Chain (41 tools)](https://tools.arnzo.com/browse/inventory-supply-chain): Inventory, procurement, warehousing, manufacturing and supply chain tools.
+- [Real Estate & Property (81 tools)](https://tools.arnzo.com/browse/real-estate): Property, rental, RERA, valuation and real estate operations.
+- [Project & Operations (33 tools)](https://tools.arnzo.com/browse/project-operations): Project planning, productivity, quality, events and operational workflows.
+- [Logistics & Trade (32 tools)](https://tools.arnzo.com/browse/logistics-trade): Shipping, freight, import, export, customs and transport utilities.
+- [Education & Academic (33 tools)](https://tools.arnzo.com/browse/education-academic): Student, exam, grade, academic and learning utilities.
+- [IT & Cloud (17 tools)](https://tools.arnzo.com/browse/it-cloud): Infrastructure, cloud, networking, storage and IT operations tools.
+- [Cybersecurity & Privacy (148 tools)](https://tools.arnzo.com/browse/cybersecurity): Security, vulnerability, privacy, cryptography and forensic utilities.
+- [AI & Automation (8 tools)](https://tools.arnzo.com/browse/ai-automation): AI, LLM, automation, prompt and model planning utilities.
+- [Legal & Compliance (30 tools)](https://tools.arnzo.com/browse/legal-compliance): Legal operations, contracts, regulatory and compliance helpers.
+- [Data & Analytics (26 tools)](https://tools.arnzo.com/browse/data-analytics): Structured data, datasets, CSV, analytics, charts and reporting tools.
+- [Productivity & Work (21 tools)](https://tools.arnzo.com/browse/productivity-work): Everyday workflow, scheduling, planning and workplace utilities.
+- [PDF & Documents (17 tools)](https://tools.arnzo.com/browse/pdf-documents): PDF, document preparation, page handling and document utilities.
+- [Files & Archives (8 tools)](https://tools.arnzo.com/browse/files-archives): File inspection, file formats, folders, ZIP and archive utilities.
+- [QR, Contacts & Sharing (9 tools)](https://tools.arnzo.com/browse/qr-sharing): QR codes, contact cards, sharing and handoff utilities.
+- [Image & Graphics (87 tools)](https://tools.arnzo.com/browse/image-graphics): Image editing, optimization, resizing, conversion and graphics tools.
+- [Audio Tools (78 tools)](https://tools.arnzo.com/browse/audio-tools): Audio recording, inspection, processing and sound utilities.
+- [Video Tools (6 tools)](https://tools.arnzo.com/browse/video-tools): Video inspection, editing, conversion and frame utilities.
+- [Developer & Code (399 tools)](https://tools.arnzo.com/browse/developer-code): Code formatting, API helpers, encoders, validators and developer utilities.
+- [Text & Writing (55 tools)](https://tools.arnzo.com/browse/text-writing): Text cleanup, writing, word counts, readability and text transformation.
+- [Social Media & Creator (5 tools)](https://tools.arnzo.com/browse/social-creator): Social content, platform assets, captions, hashtags and creator workflows.
+- [Design & Color (74 tools)](https://tools.arnzo.com/browse/design-color): Color systems, gradients, CSS, accessibility and visual design utilities.
+- [Unit & Measurement (67 tools)](https://tools.arnzo.com/browse/unit-measurement): Length, mass, temperature, area, volume, speed and measurement converters.
+- [Financial Calculators (247 tools)](https://tools.arnzo.com/browse/financial-calculators): Interest, EMI, tax, percentage, salary, profit and investment calculations.
+- [Math & Statistics (703 tools)](https://tools.arnzo.com/browse/math-statistics): Mathematics, geometry, probability, statistics and scientific calculations.
+- [Date & Time (104 tools)](https://tools.arnzo.com/browse/date-time): Age, date differences, durations, countdowns and time calculations.
+- [Health & Fitness (42 tools)](https://tools.arnzo.com/browse/health-fitness): BMI, BMR, fitness and everyday health calculations.
+- [Business Essentials (50 tools)](https://tools.arnzo.com/browse/business-essentials): General business utilities that do not fit a more specific operational domain.
+
 ## Verified ARNZO Product Ecosystem
 - [ARNZO](https://arnzo.com/): Parent Technology Studio & Digital Solutions (Live)
 - [ARNZO Tools](https://tools.arnzo.com/): Unified Browser Utilities Platform (Live)

@@ -46,7 +46,8 @@ export function getDiscoveryCategoryId(tool: ToolDefinition): string {
   const text = normalize([tool.name, tool.shortDescription, ...(tool.tags ?? [])].join(' '));
   const all = sector + ' ' + subcategory + ' ' + text;
   if (tool.category === 'Business & Operations') {
-    if (has(all, /pdf|document|archive|files studio/)) return 'pdf-documents';
+    if (has(all, /archive|zip|tar\.gz|file inspection|files studio/)) return 'files-archives';
+    if (has(all, /pdf|document/)) return 'pdf-documents';
     if (has(all, /qr|vcard|contact card|sharing/)) return 'qr-sharing';
     if (has(all, /cybersecurity|cyber security|forensic|vulnerability|infosec/)) return 'cybersecurity';
     if (has(all, /legal|law |contract|labour law|labor law/)) return 'legal-compliance';
@@ -64,7 +65,8 @@ export function getDiscoveryCategoryId(tool: ToolDefinition): string {
     if (has(all, /cloud|\bit\b|information technology|telecom|finops|infrastructure/)) return 'it-cloud';
     if (has(all, /\bai\b|artificial intelligence|llm|machine learning|automation/)) return 'ai-automation';
     if (has(all, /analytics|data|reporting|statistics/)) return 'data-analytics';
-    if (has(all, /project|operations|event|hospitality|scheduling|productivity|quality/)) return 'project-operations';
+    if (has(all, /productivity|pomodoro|habit|calendar|ics|schedule|meeting/)) return 'productivity-work';
+    if (has(all, /project|operations|event|hospitality|quality/)) return 'project-operations';
     return 'business-essentials';
   }
   if (tool.category === 'Calculators') {
@@ -80,6 +82,7 @@ export function getDiscoveryCategoryId(tool: ToolDefinition): string {
     return 'audio-tools';
   }
   if (tool.category === 'Developer & Code') {
+    if (has(all, /zip|archive|tar|har file|file inspector/)) return 'files-archives';
     if (has(all, /csv|spreadsheet|dataset|data analytics|data analysis|chart|tabular|sql query/)) return 'data-analytics';
     return 'developer-code';
   }
