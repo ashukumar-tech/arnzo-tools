@@ -20,8 +20,19 @@ const stateCounts: Record<QualityState, number> = {
 };
 
 const seenSummaries = new Map<string, string>();
-const seenExamples = new Map<string, number>();
-const highRiskQueue: Array<{ id: string; name: string; route: string; category: string; riskDomain: string }> = [];
+const exampleGroups = new Map<string, string[]>();
+const highRiskQueue: Array<{
+  toolId: string;
+  name: string;
+  route: string;
+  category: string;
+  riskDomain: string;
+  reviewStatus: 'PENDING_REVIEW';
+  reviewer: null;
+  formulaVerificationStatus: 'NOT_VERIFIED';
+  exampleVerificationStatus: 'NOT_VERIFIED';
+  notes: string;
+}> = [];
 const flaggedRecords: Array<{ id: string; route: string; qualityState: QualityState; reasons: string[] }> = [];
 
 const PLACEHOLDER_RE = /\b(lorem ipsum|todo|tbd|coming soon|placeholder)\b/i;
@@ -50,7 +61,27 @@ for (const tool of PUBLISHED_TOOLS) {
   }
 
   const exSig = (details.examples ?? []).map((e) => `${e.input}=>${e.output}`).join('|');
-  if (exSig) seenExamples.set(exSig, (seenExamples.get(exSig) ?? 0) + 1);
+  if (exSig) {
+    const arr = exampleGroups.get(exSig) ?? [];
+    arr.push(tool.id);
+    exampleGroups.set(exSig, arr);
+  }
+
+  const isHighRisk = HIGH_RISK_RE.test(`${tool.name} ${tool.subcategory} ${tool.sector ?? ''}`);
+  if (isHighRisk) {
+    highRiskQueue.push({
+      toolId: tool.id,
+      name: tool.name,
+      route: `/tools/${tool.slug}`,
+      category: tool.category,
+      riskDomain: tool.subcategory,
+      reviewStatus: 'PENDING_REVIEW',
+      reviewer: null,
+      formulaVerificationStatus: 'NOT_VERIFIED',
+      exampleVerificationStatus: 'NOT_VERIFIED',
+      notes: 'Queued for subject-matter expert formula and worked-example review.',
+    });
+  }
 
   const sig = `${details.quickAnswer.slice(0, 80)}|${details.technicalDetails.slice(0, 80)}`;
   let state: QualityState = 'STRUCTURALLY_COMPLETE';
@@ -61,35 +92,69 @@ for (const tool of PUBLISHED_TOOLS) {
     reasons.push(`duplicate-summary-of:${seenSummaries.get(sig)}`);
   } else {
     seenSummaries.set(sig, tool.id);
-    if (missing.length >= 3) state = 'THIN';
-    else if (missing.length >= 1 || reasons.length > 0) state = 'NEEDS_IMPROVEMENT';
+    if (missing.length >= 3) {
+      state = 'THIN';
+    } else if (missing.length >= 1 || reasons.length > 0) {
+      state = 'NEEDS_IMPROVEMENT';
+    } else if (isHighRisk) {
+      state = 'UNVERIFIED';
+      reasons.push('high-risk-domain-awaiting-manual-formula-verification');
+    }
   }
 
   stateCounts[state]++;
   if (state !== 'STRUCTURALLY_COMPLETE') {
     flaggedRecords.push({ id: tool.id, route: `/tools/${tool.slug}`, qualityState: state, reasons: [...missing, ...reasons] });
   }
-
-  if (HIGH_RISK_RE.test(`${tool.name} ${tool.subcategory} ${tool.sector ?? ''}`)) {
-    highRiskQueue.push({
-      id: tool.id,
-      name: tool.name,
-      route: `/tools/${tool.slug}`,
-      category: tool.category,
-      riskDomain: tool.subcategory,
-    });
-  }
 }
 
-const repeatedExampleSets = [...seenExamples.values()].filter((c) => c > 1).length;
+const repeatedExampleSets = [...exampleGroups.entries()]
+  .filter(([, ids]) => ids.length > 1)
+  .map(([signature, toolIds]) => ({ signature, count: toolIds.length, toolIds }));
 
 fs.mkdirSync('reports', { recursive: true });
+fs.writeFileSync(
+  'reports/high-risk-manual-review-queue.json',
+  JSON.stringify(
+    {
+      generatedAt: new Date().toISOString(),
+      totalQueued: highRiskQueue.length,
+      humanExpertReviewed: 0,
+      items: highRiskQueue,
+    },
+    null,
+    2,
+  ),
+  'utf8',
+);
+
+const csvEscape = (v: string | null) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+const csvLines = [
+  'toolId,name,route,category,riskDomain,reviewStatus,reviewer,formulaVerificationStatus,exampleVerificationStatus,notes',
+  ...highRiskQueue.map((item) =>
+    [
+      csvEscape(item.toolId),
+      csvEscape(item.name),
+      csvEscape(item.route),
+      csvEscape(item.category),
+      csvEscape(item.riskDomain),
+      csvEscape(item.reviewStatus),
+      csvEscape(item.reviewer),
+      csvEscape(item.formulaVerificationStatus),
+      csvEscape(item.exampleVerificationStatus),
+      csvEscape(item.notes),
+    ].join(','),
+  ),
+];
+fs.writeFileSync('reports/high-risk-manual-review-queue.csv', csvLines.join('\n') + '\n', 'utf8');
+
 fs.writeFileSync(
   'reports/content-quality-audit.json',
   JSON.stringify(
     {
       generatedAt: new Date().toISOString(),
-      auditScope: 'Automated structural, uniqueness, placeholder, and claim-consistency checks across hydrated records. Does NOT constitute manual domain-expert verification.',
+      auditScope:
+        'Automated structural, uniqueness, placeholder, and claim-consistency checks across hydrated records. Does NOT constitute manual domain-expert verification.',
       totalAudited: PUBLISHED_TOOLS.length,
       stateCounts,
       repeatedExampleSets,
@@ -97,9 +162,10 @@ fs.writeFileSync(
         automatedChecksRun: PUBLISHED_TOOLS.length,
         humanExpertReviewed: 0,
         highRiskManualReviewQueueSize: highRiskQueue.length,
+        fullQueueExportJson: 'reports/high-risk-manual-review-queue.json',
+        fullQueueExportCsv: 'reports/high-risk-manual-review-queue.csv',
       },
-      highRiskReviewQueueSample: highRiskQueue.slice(0, 50),
-      flaggedRecords: flaggedRecords.slice(0, 50),
+      flaggedRecords,
     },
     null,
     2,
@@ -111,7 +177,7 @@ const md = `# Content Quality Audit Report
 
 - **Generated:** ${new Date().toISOString()}
 - **Total Published Tools Audited (Automated):** ${PUBLISHED_TOOLS.length}
-- **Human Domain-Expert Reviewed:** 0 (automated checks only; see High-Risk Queue below)
+- **Human Domain-Expert Reviewed:** 0 (automated checks only; high-risk tools are classified \`UNVERIFIED\` until manually reviewed)
 
 ## Automated Quality Classification Summary
 
@@ -122,11 +188,11 @@ const md = `# Content Quality Audit Report
 | THIN | ${stateCounts.THIN} | 3+ missing content sections |
 | DUPLICATED | ${stateCounts.DUPLICATED} | Substantially repeated summary signature |
 | INACCURATE | ${stateCounts.INACCURATE} | Copy contradicts implementation/processing behavior |
-| UNVERIFIED | ${stateCounts.UNVERIFIED} | Requires engineering/domain verification |
+| UNVERIFIED | ${stateCounts.UNVERIFIED} | High-risk domain (finance, tax, legal, medical, security) awaiting manual expert formula verification |
 
-- **Repeated Example Sets:** ${repeatedExampleSets}
-- **High-Risk Manual Review Queue (Finance, GST, Tax, Legal, Medical, Security):** ${highRiskQueue.length} tools queued for subject-matter expert review of formulas and worked examples.
+- **Repeated Example Sets:** ${repeatedExampleSets.length} (affected tool IDs recorded in \`reports/content-quality-audit.json\`)
+- **High-Risk Manual Review Queue:** ${highRiskQueue.length} tools exported to \`reports/high-risk-manual-review-queue.json\` and \`reports/high-risk-manual-review-queue.csv\`.
 `;
 
 fs.writeFileSync('reports/content-quality-audit.md', md, 'utf8');
-console.log(JSON.stringify({ totalAudited: PUBLISHED_TOOLS.length, stateCounts, repeatedExampleSets, highRiskQueueSize: highRiskQueue.length }, null, 2));
+console.log(JSON.stringify({ totalAudited: PUBLISHED_TOOLS.length, stateCounts, repeatedExampleSetsCount: repeatedExampleSets.length, highRiskQueueSize: highRiskQueue.length }, null, 2));

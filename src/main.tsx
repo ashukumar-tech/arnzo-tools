@@ -23,12 +23,14 @@ if (prerenderEl && prerenderEl.childElementCount > 0) {
   rootEl.style.opacity = '0';
   rootEl.style.pointerEvents = 'none';
   rootEl.style.overflow = 'hidden';
+  rootEl.setAttribute('aria-hidden', 'true');
 
   window.addEventListener(
     'arnzo-app-ready',
     () => {
       prerenderEl.remove();
       rootEl.removeAttribute('style');
+      rootEl.removeAttribute('aria-hidden');
     },
     { once: true },
   );

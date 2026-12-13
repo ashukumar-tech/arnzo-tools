@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useRouteReady } from '@/src/utils/routeReady';
 import { getFavoriteToolIds } from '@/src/utils/favorites';
 import { PUBLISHED_TOOLS } from '@/src/data/tools.config';
 import {
@@ -96,6 +97,7 @@ export function HubView({
   recentCount = 0,
 }: HubViewProps) {
   const [page, setPage] = useState(1);
+  useRouteReady();
   const [favoriteIds, setFavoriteIds] = useState<string[]>(() => getFavoriteToolIds());
   const [showAllFavorites, setShowAllFavorites] = useState(false);
   const [activePurposeGroup, setActivePurposeGroup] = useState<PurposeGroupId | 'all'>('all');

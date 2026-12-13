@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useRouteReady } from '@/src/utils/routeReady';
 import { ArnzoLogo } from '@/src/components/ArnzoLogo';
 import { BRAND_INFO, ECOSYSTEM_PRODUCTS } from '@/src/data/brand';
 import { DISCOVERY_CATEGORY_DIRECTORY } from '@/src/data/discoveryCategories';
@@ -11,6 +12,7 @@ interface AboutPageProps {
 }
 
 export function AboutPage({ totalTools, onNavigateHome, onNavigatePage }: AboutPageProps) {
+  useRouteReady();
   return (
     <article className="space-y-10 max-w-4xl">
       <header className="space-y-4 pb-6 border-b border-[#292929]">

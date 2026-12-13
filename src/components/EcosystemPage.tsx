@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { useRouteReady } from '@/src/utils/routeReady';
 import { ArnzoLogo } from '@/src/components/ArnzoLogo';
 import { BRAND_INFO, ECOSYSTEM_PRODUCTS } from '@/src/data/brand';
 
@@ -8,6 +9,7 @@ interface EcosystemPageProps {
 }
 
 export function EcosystemPage({ onNavigateHome, onNavigatePage }: EcosystemPageProps) {
+  useRouteReady();
   return (
     <div className="space-y-8 max-w-5xl">
       <header className="space-y-3 pb-6 border-b border-[#292929]">

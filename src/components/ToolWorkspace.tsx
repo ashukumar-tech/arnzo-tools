@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
+import { useRouteReady } from '@/src/utils/routeReady';
 import { ArrowLeft } from 'lucide-react';
 import { ErrorBoundary } from '@/src/components/ErrorBoundary';
 import { ToolIcon } from '@/src/components/ToolIcon';
@@ -36,6 +37,11 @@ function BelowFoldSkeleton() {
       <div className="h-24 w-full rounded-xl bg-[#141414]" />
     </div>
   );
+}
+
+function EngineReadyGate({ children }: { children: ReactNode }) {
+  useRouteReady();
+  return <>{children}</>;
 }
 
 export function ToolWorkspace({
@@ -121,7 +127,9 @@ export function ToolWorkspace({
       {/* Interactive Tool Above the Fold */}
       <ErrorBoundary onReset={onBackToHub}>
         <Suspense fallback={<WorkspaceSkeleton />}>
-          <LazyToolComponent tool={tool} />
+          <EngineReadyGate>
+            <LazyToolComponent tool={tool} />
+          </EngineReadyGate>
         </Suspense>
       </ErrorBoundary>
 

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { useRouteReady } from '@/src/utils/routeReady';
 import {
   BRAND_INFO,
   PROCESSING_MODE_DESCRIPTIONS,
@@ -25,6 +26,7 @@ export function PrivacyPage({
   totalTools,
   onNavigatePage,
 }: PrivacyPageProps) {
+  useRouteReady();
   return (
     <article className="space-y-8 max-w-4xl">
       <header className="space-y-3 pb-6 border-b border-[#292929]">
