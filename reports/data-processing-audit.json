@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-13T21:30:36.958Z",
+  "totalPublishedTools": 3000,
+  "classCounts": {
+    "LOCAL_ONLY": 2999,
+    "CLIENT_WITH_NETWORK": 1,
+    "SERVER_SIDE": 0,
+    "THIRD_PARTY_API": 0,
+    "HYBRID": 0,
+    "UNKNOWN": 0
+  },
+  "percentages": {
+    "LOCAL_ONLY": 99.97,
+    "CLIENT_WITH_NETWORK": 0.03,
+    "SERVER_SIDE": 0,
+    "THIRD_PARTY_API": 0,
+    "HYBRID": 0,
+    "UNKNOWN": 0
+  },
+  "engineNetworkScanFindings": {
+    "CoreBatch15Engine.tsx": [
+      "external-url"
+    ],
+    "DevCodecEngine.tsx": [
+      "external-url"
+    ]
+  },
+  "exceptions": [
+    {
+      "id": "local-neural-text-to-speech",
+      "name": "Local Neural Text to Speech",
+      "engine": "tts-suite",
+      "classification": "CLIENT_WITH_NETWORK",
+      "reason": "Local neural TTS executes in-browser via ONNX/WASM but fetches voice model weights over HTTPS."
+    }
+  ],
+  "notes": [
+    "Counts reflect tool-count distribution across PUBLISHED_TOOLS, not user traffic or session percentages.",
+    "Google Fonts (fonts.googleapis.com / fonts.gstatic.com) and optional Cloudflare Web Analytics (if configured) occur at the shell level."
+  ]
+}

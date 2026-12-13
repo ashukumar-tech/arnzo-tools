@@ -1,9 +1,10 @@
 # ARNZO Tools
 
-> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 3000 published tools across 9 categories executed locally in your browser.
+> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 3000 published tools across 9 tool families and 34 purpose categories.
 
 ## Parent Organization & Identity
 - Parent Brand: ARNZO (ARNZO Technologies)
+- Founder: Ashu Kumar
 - Parent Website: https://arnzo.com/
 - Platform URL: https://tools.arnzo.com/
 - Location: New Delhi, India
@@ -18,12 +19,13 @@
 
 ## Processing Architecture & Privacy Audit
 - Audited Published Tools: 3000
-- Entirely client-side: 3000
+- Local-only browser execution: 2999
+- Client-side with network model fetch (Local Neural TTS): 1
 - Execution APIs: HTML5 Canvas 2D, Web Crypto API, and deterministic browser JavaScript.
-- Storage & Telemetry: Stores up to 8 recent tool IDs in localStorage (`arnzo_recent_tools_v1`); optional cookieless Cloudflare Web Analytics loads only when explicitly configured via environment token.
-- External Requests on Page Load: Static font stylesheets (fonts.googleapis.com / fonts.gstatic.com) and Cloudflare Pages CDN static delivery.
+- Storage & Telemetry: Stores Favorites and up to 8 Recent tool IDs in localStorage; optional cookieless Cloudflare Web Analytics loads only when explicitly configured.
+- External Requests on Page Load: Google Fonts CSS/WOFF2 and Cloudflare Pages CDN static delivery.
 
-## Tool Categories
+## Tool Families
 - [Audio & Video (84 tools)](https://tools.arnzo.com/category/audio-and-video)
 - [Business & Operations (947 tools)](https://tools.arnzo.com/category/business-and-operations)
 - [Image (87 tools)](https://tools.arnzo.com/category/image)
@@ -112,5 +114,6 @@
 - [WCAG Color Contrast Checker](https://tools.arnzo.com/tools/wcag-contrast-checker): WCAG Color Contrast Checker is a free, browser-native accessibility & palettes utility on ARNZO that helps users check foreground/background contrast ratios for WCAG AA and AAA compliance. Everything executes locally in your browser with zero server uploads.
 - [Percentage Calculator (X% of Y)](https://tools.arnzo.com/tools/percent-of-number): Percentage Calculator (X% of Y) is a free, browser-native percentage & finance utility on ARNZO that helps users calculate X percent of any number Y along with remaining value. Everything executes locally in your browser with zero server uploads.
 
-## Full Index
+## Full Index & Documentation
+- Expanded Directory: https://tools.arnzo.com/llms-full.txt
 - Sitemap: https://tools.arnzo.com/sitemap.xml

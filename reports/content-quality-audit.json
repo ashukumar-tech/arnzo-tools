@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-13T21:30:41.326Z",
+  "totalAudited": 3000,
+  "stateCounts": {
+    "GOOD": 3000,
+    "NEEDS_IMPROVEMENT": 0,
+    "THIN": 0,
+    "DUPLICATED": 0,
+    "INACCURATE": 0,
+    "BROKEN_OR_UNVERIFIED": 0
+  },
+  "sampleNonGood": []
+}

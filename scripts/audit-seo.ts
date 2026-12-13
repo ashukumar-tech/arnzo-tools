@@ -82,7 +82,6 @@ function runAudit() {
       details.limitations.join(' '),
       details.examples.map((e) => `${e.input} ${e.output} ${e.note ?? ''}`).join(' '),
       details.faqs.map((f) => `${f.question} ${f.answer}`).join(' '),
-      details.relatedKeywords.join(' '),
     ].join(' ');
     const wc = countWords(belowFoldText);
     if (wc < minWordCount) minWordCount = wc;

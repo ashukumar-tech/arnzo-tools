@@ -160,16 +160,6 @@ export function ToolSeoSections({
         </div>
       </section>
 
-      {/* Natural Related Topics (Unboxed clean typography, zero pill spam) */}
-      <section aria-labelledby="topics-heading" className="space-y-2">
-        <h2 id="topics-heading" className="font-display text-xs font-semibold text-[#F5F5F5]">
-          Common Searches &amp; Related Topics
-        </h2>
-        <p className="text-xs leading-relaxed text-[#A3A3A3]">
-          {details.relatedKeywords.join(' · ')}
-        </p>
-      </section>
-
       {/* Internal Links to Related Dedicated Tool Pages */}
       {relatedTools.length > 0 && (
         <section aria-labelledby="related-heading" className="space-y-3">

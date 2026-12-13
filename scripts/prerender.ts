@@ -86,7 +86,7 @@ function injectHeadAndBody(templateHtml: string, seo: SeoPayload, bodyHtml: stri
     extraMeta,
   );
 
-  html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+  html = html.replace('<div id="arnzo-prerender"></div>', `<div id="arnzo-prerender">${bodyHtml}</div>`);
 
   return html;
 }
@@ -280,10 +280,6 @@ function renderToolBody(tool: ToolDefinition, related: ToolDefinition[]): string
         <section>
           <h2>Frequently Asked Questions about ${escapeHtml(tool.name)}</h2>
           ${faqsHtml}
-        </section>
-        <section>
-          <h2>Common Searches &amp; Related Topics</h2>
-          <p>${escapeHtml(details.relatedKeywords.join(' · '))}</p>
         </section>
         <section>
           <h2>Related ${escapeHtml(tool.category)} utilities</h2>

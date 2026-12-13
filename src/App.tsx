@@ -545,7 +545,7 @@ export default function App() {
           {activeEditorialPage !== 'hub' ? (
             <Suspense
               fallback={
-                <div className="h-48 rounded-xl bg-[#141414] border border-[#292929]" />
+                <div className="min-h-[560px] rounded-xl bg-[#141414] border border-[#292929]" />
               }
             >
               {activeEditorialPage === 'about' ? (

@@ -21,6 +21,7 @@ export interface VerifiedLink {
 export const BRAND_INFO = {
   parentName: 'ARNZO',
   organizationName: 'ARNZO Technologies',
+  founderName: 'Ashu Kumar',
   platformName: 'ARNZO Tools',
   platformShortName: 'Tools',
   attributionLabel: 'by ARNZO',
@@ -40,7 +41,7 @@ export const BRAND_INFO = {
   parentSummary:
     'ARNZO is a New Delhi-based technology and software product studio building business websites, custom CRMs, mobile applications, SaaS products, and focused web utilities.',
   privacyStatement:
-    'All 3,000+ utilities currently hosted on tools.arnzo.com execute locally in your browser without uploading files or tool inputs to external servers.',
+    '2,999 of 3,000 published utilities execute locally in your browser without uploading tool inputs to external servers; Local Neural TTS downloads open-source voice model weights over HTTPS while keeping speech synthesis local.',
   parentLinks: {
     home: 'https://arnzo.com/',
     about: 'https://arnzo.com/about',
