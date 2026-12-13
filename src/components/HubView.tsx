@@ -555,12 +555,12 @@ export function HubView({
           <PdfToolsDirectory />
 
           {/* Popular Tools */}
-          <section aria-labelledby="popular-heading" className="space-y-3">
+          <section aria-labelledby="popular-heading" className="space-y-3.5">
             <div className="flex items-baseline justify-between gap-2">
               <h2 id="popular-heading" className="font-display text-sm font-semibold text-[#F5F5F5]">Popular tools</h2>
               <span className="text-xs text-[#64748B]">Curated in the tool registry</span>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
               {popularTools.slice(12, 24).map((tool) => (
                 <a
                   key={tool.id}
@@ -571,14 +571,22 @@ export function HubView({
                       onSelectTool(tool);
                     }
                   }}
-                  className="group inline-flex items-center gap-2 rounded-lg bg-[#141414] border border-[#292929] px-3 py-2 text-xs font-medium text-[#E6E9EF] hover:border-[#FF0033]/50 hover:bg-[#181E28] transition-colors max-w-full min-w-0"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-gradient-to-b from-[#151821] to-[#0F1117] px-3.5 py-3 hover:border-[#FF0033]/45 hover:-translate-y-0.5 transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] min-w-0"
                 >
-                  <ToolIcon
-                    icon={tool.icon}
-                    className="h-3.5 w-3.5 text-[#A3A3A3] group-hover:text-[#FF0033] transition-colors"
-                  />
-                  <span>{tool.name}</span>
-                  <ArrowRight className="h-3 w-3 text-[#64748B] group-hover:text-[#F5F5F5] group-hover:translate-x-0.5 transition-transform" />
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#1A1E28] text-[#CBD5E1] group-hover:text-[#FF0033] group-hover:border-[#FF0033]/30 transition-colors">
+                      <ToolIcon icon={tool.icon} className="h-3.5 w-3.5" />
+                    </span>
+                    <div className="min-w-0">
+                      <span className="block text-xs font-semibold text-[#F5F5F5] group-hover:text-white truncate">
+                        {tool.name}
+                      </span>
+                      <span className="block text-[11px] text-[#64748B] truncate">
+                        {tool.category}
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#64748B] group-hover:text-[#FF0033] transition-colors" />
                 </a>
               ))}
             </div>

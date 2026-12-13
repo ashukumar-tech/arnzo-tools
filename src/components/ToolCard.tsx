@@ -14,7 +14,7 @@ interface ToolCardProps {
 
 const VARIANT_CLASSES: Record<ToolCardVariant, string> = {
   default:
-    'bg-[#0F1117] border-white/[0.08] hover:border-white/[0.18] hover:bg-[#141821] shadow-[0_6px_18px_-12px_rgba(0,0,0,0.8)] p-5',
+    'bg-gradient-to-b from-[#151821] via-[#11141B] to-[#0B0D12] border-white/[0.1] hover:border-[#FF0033]/45 shadow-[0_10px_26px_-14px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] hover:shadow-[0_14px_30px_-14px_rgba(225,29,72,0.2),inset_0_1px_0_rgba(255,255,255,0.08)] hover:-translate-y-0.5 active:translate-y-0 p-5',
   featured:
     'bg-gradient-to-br from-[#171A23] via-[#11131A] to-[#0B0D12] border-white/[0.14] hover:border-[#E11D48]/55 shadow-[0_14px_32px_-14px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.03),inset_0_1px_0_rgba(255,255,255,0.08)] hover:-translate-y-0.5 active:translate-y-0 p-5',
   favorite:
@@ -56,10 +56,10 @@ export function ToolCard({ tool, onSelect, variant = 'default' }: ToolCardProps)
             className={`flex shrink-0 items-center justify-center rounded-xl border transition-colors ${
               isQuickAction || variant === 'featured'
                 ? 'h-11 w-11 bg-gradient-to-b from-[#23161B] to-[#141418] border-[#FF0033]/30 text-[#FF0033] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_12px_-4px_rgba(225,29,72,0.35)]'
-                : 'h-9 w-9 bg-[#1B1B20] border-[#292929] text-[#F5F5F5] group-hover:text-[#FF0033] group-hover:border-[#FF0033]/30'
+                : 'h-10 w-10 bg-gradient-to-b from-[#1E222D] to-[#13161E] border-white/[0.1] text-[#E2E8F0] group-hover:text-[#FF0033] group-hover:border-[#FF0033]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
             }`}
           >
-            <ToolIcon icon={tool.icon} className={isQuickAction || variant === 'featured' ? 'h-5 w-5' : 'h-4 w-4'} />
+            <ToolIcon icon={tool.icon} className={isQuickAction || variant === 'featured' ? 'h-5 w-5' : 'h-[18px] w-[18px]'} />
           </div>
 
           <div className="relative z-10 flex items-center gap-1.5">
