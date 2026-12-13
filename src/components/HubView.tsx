@@ -159,7 +159,9 @@ export function HubView({
                 </span>
               </span>
               <kbd className="hidden sm:inline rounded bg-[#1B1B20] border border-[#292929] px-1.5 py-0.5 font-mono text-[11px] text-[#A3A3A3] shrink-0">
-                Ctrl K
+                {typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgent)
+                  ? '⌘K'
+                  : 'Ctrl K'}
               </kbd>
             </button>
 

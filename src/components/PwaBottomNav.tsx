@@ -8,6 +8,8 @@ interface PwaBottomNavProps {
   onNavigateAllTools: () => void;
   onTriggerSearch: () => void;
   onNavigateCategories: () => void;
+  onNavigateRecent: () => void;
+  onNavigatePopular: () => void;
   onNavigatePage: (page: 'about' | 'contact') => void;
 }
 
@@ -17,6 +19,8 @@ export function PwaBottomNav({
   onNavigateAllTools,
   onTriggerSearch,
   onNavigateCategories,
+  onNavigateRecent,
+  onNavigatePopular,
   onNavigatePage,
 }: PwaBottomNavProps) {
   const [moreOpen, setMoreOpen] = useState(false);
@@ -50,7 +54,7 @@ export function PwaBottomNav({
                 type="button"
                 onClick={() => {
                   setMoreOpen(false);
-                  onNavigateAllTools();
+                  onNavigateRecent();
                 }}
                 className="flex items-center gap-2.5 rounded-xl border border-[#292929] bg-[#1B1B20] px-3 py-2.5 text-xs font-medium text-[#F5F5F5] hover:border-[#FF0033]/50"
               >
@@ -61,7 +65,7 @@ export function PwaBottomNav({
                 type="button"
                 onClick={() => {
                   setMoreOpen(false);
-                  onNavigateAllTools();
+                  onNavigatePopular();
                 }}
                 className="flex items-center gap-2.5 rounded-xl border border-[#292929] bg-[#1B1B20] px-3 py-2.5 text-xs font-medium text-[#F5F5F5] hover:border-[#FF0033]/50"
               >

@@ -3,6 +3,7 @@ import { Footer } from '@/src/components/Footer';
 import { Header, type AppSection } from '@/src/components/Header';
 import { HubView } from '@/src/components/HubView';
 import { PwaBottomNav } from '@/src/components/PwaBottomNav';
+import { SearchDialog } from '@/src/components/SearchDialog';
 import { Sidebar } from '@/src/components/Sidebar';
 import { ToolWorkspace } from '@/src/components/ToolWorkspace';
 import {
@@ -116,14 +117,10 @@ export default function App() {
     };
   }, []);
 
+  const [searchDialogOpen, setSearchDialogOpen] = useState(false);
+
   const handleTriggerSearch = useCallback(() => {
-    if (window.innerWidth < 1024) {
-      setMobileMenuOpen(true);
-      window.setTimeout(() => searchInputRef.current?.focus(), 60);
-    } else {
-      searchInputRef.current?.focus();
-      searchInputRef.current?.select();
-    }
+    setSearchDialogOpen(true);
   }, []);
 
   useEffect(() => {
@@ -325,6 +322,55 @@ export default function App() {
     }, 50);
   }, []);
 
+  const handlePwaNavigateCategories = useCallback(() => {
+    setMobileMenuOpen(false);
+    setActiveEditorialPage('hub');
+    setActiveToolId(null);
+    setSelectedCategory('All');
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+    }
+    window.setTimeout(() => {
+      const el = document.getElementById('categories');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 50);
+  }, []);
+
+  const handleNavigateRecent = useCallback(() => {
+    setMobileMenuOpen(false);
+    setActiveEditorialPage('hub');
+    setActiveToolId(null);
+    setSelectedCategory('All');
+    setSelectedSubcategory('All');
+    setSearchQuery('');
+    setSortMode('recent');
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+    }
+    window.setTimeout(() => {
+      const el = document.getElementById('directory-heading');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }, []);
+
+  const handleNavigatePopular = useCallback(() => {
+    setMobileMenuOpen(false);
+    setActiveEditorialPage('hub');
+    setActiveToolId(null);
+    setSelectedCategory('All');
+    setSelectedSubcategory('All');
+    setSearchQuery('');
+    setSortMode('popular');
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+    }
+    window.setTimeout(() => {
+      const el = document.getElementById('directory-heading');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }, []);
+
   const handleNavigatePage = useCallback((page: EditorialPageType) => {
     setActiveEditorialPage(page);
     setActiveToolId(null);
@@ -493,11 +539,26 @@ export default function App() {
             onNavigateHome={handleNavigateHome}
             onNavigateAllTools={handleNavigateAllTools}
             onTriggerSearch={handleTriggerSearch}
-            onNavigateCategories={handleNavigateCategories}
+            onNavigateCategories={handlePwaNavigateCategories}
+            onNavigateRecent={handleNavigateRecent}
+            onNavigatePopular={handleNavigatePopular}
             onNavigatePage={(page) => handleNavigatePage(page)}
           />
         )}
       </div>
+
+      <SearchDialog
+        open={searchDialogOpen}
+        onClose={() => setSearchDialogOpen(false)}
+        allPublishedTools={PUBLISHED_TOOLS}
+        onSelectTool={handleSelectTool}
+        onViewAllResults={(q) => {
+          setActiveEditorialPage('hub');
+          setActiveToolId(null);
+          setSelectedCategory('All');
+          setSearchQuery(q);
+        }}
+      />
     </div>
   );
 }
