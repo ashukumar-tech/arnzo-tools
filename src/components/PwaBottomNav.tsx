@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Clock, Compass, Grid3X3, Home, Info, Mail, MoreHorizontal, Search, Star, X } from 'lucide-react';
+import { Bookmark, Clock, Compass, Grid3X3, Home, Info, Mail, MoreHorizontal, Search, Star, X } from 'lucide-react';
 import type { AppSection } from '@/src/components/Header';
 
 interface PwaBottomNavProps {
@@ -10,6 +10,7 @@ interface PwaBottomNavProps {
   onNavigateCategories: () => void;
   onNavigateRecent: () => void;
   onNavigatePopular: () => void;
+  onNavigateSaved: () => void;
   onNavigatePage: (page: 'about' | 'contact') => void;
 }
 
@@ -21,6 +22,7 @@ export function PwaBottomNav({
   onNavigateCategories,
   onNavigateRecent,
   onNavigatePopular,
+  onNavigateSaved,
   onNavigatePage,
 }: PwaBottomNavProps) {
   const [moreOpen, setMoreOpen] = useState(false);
@@ -71,6 +73,17 @@ export function PwaBottomNav({
               >
                 <Star className="h-4 w-4 text-[#FF0033]" />
                 <span>Popular Tools</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMoreOpen(false);
+                  onNavigateSaved();
+                }}
+                className="flex items-center gap-2.5 rounded-xl border border-[#292929] bg-[#1B1B20] px-3 py-2.5 text-xs font-medium text-[#F5F5F5] hover:border-[#FF0033]/50"
+              >
+                <Bookmark className="h-4 w-4 text-[#FF0033]" />
+                <span>Saved</span>
               </button>
               <button
                 type="button"

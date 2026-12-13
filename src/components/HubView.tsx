@@ -145,7 +145,7 @@ export function HubView({
         </div>
 
         {/* Global Search Trigger */}
-        {!activeCategoryMeta && onTriggerSearch && (
+        {!activeCategoryMeta && onTriggerSearch && !isStandalone && (
           <div className="max-w-2xl space-y-2.5">
             <button
               type="button"
@@ -337,7 +337,7 @@ export function HubView({
                       onSelectTool(tool);
                     }
                   }}
-                  className="group inline-flex items-center gap-2 rounded-lg bg-[#141414] border border-[#292929] px-3 py-2 text-xs font-medium text-[#E6E9EF] hover:border-[#FF0033]/50 hover:bg-[#181E28] transition-colors whitespace-nowrap shrink-0"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-[#141414] border border-[#292929] px-3 py-2 text-xs font-medium text-[#E6E9EF] hover:border-[#FF0033]/50 hover:bg-[#181E28] transition-colors max-w-full min-w-0"
                 >
                   <ToolIcon
                     icon={tool.icon}

@@ -371,6 +371,22 @@ export default function App() {
     }, 50);
   }, []);
 
+  const handleNavigateSaved = useCallback(() => {
+    setMobileMenuOpen(false);
+    setActiveEditorialPage('hub');
+    setActiveToolId(null);
+    setSelectedCategory('All');
+    setSelectedSubcategory('All');
+    setSearchQuery('');
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+    }
+    window.setTimeout(() => {
+      const el = document.getElementById('starred-tools') ?? document.getElementById('directory-heading');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }, []);
+
   const handleNavigatePage = useCallback((page: EditorialPageType) => {
     setActiveEditorialPage(page);
     setActiveToolId(null);
@@ -542,6 +558,7 @@ export default function App() {
             onNavigateCategories={handlePwaNavigateCategories}
             onNavigateRecent={handleNavigateRecent}
             onNavigatePopular={handleNavigatePopular}
+            onNavigateSaved={handleNavigateSaved}
             onNavigatePage={(page) => handleNavigatePage(page)}
           />
         )}

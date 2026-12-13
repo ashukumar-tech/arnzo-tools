@@ -129,18 +129,20 @@ export function Header({
 
       {/* Zone 3: Search & Contact CTA */}
       <div className="flex items-center gap-2.5 shrink-0">
-        <button
-          type="button"
-          onClick={onTriggerSearch}
-          aria-label="Search tools"
-          className="inline-flex items-center gap-2 rounded-lg border border-[#292929] bg-[#141414] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:border-[#FF0033]/60 transition-colors whitespace-nowrap shrink-0"
-        >
-          <Search className="h-3.5 w-3.5 text-[#A3A3A3]" />
-          <span className="hidden sm:inline">Search</span>
-          <kbd className="hidden md:inline rounded bg-[#1B1B20] px-1.5 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
-            {isMac ? '⌘K' : 'Ctrl K'}
-          </kbd>
-        </button>
+        {activeSection !== 'hub' && (
+          <button
+            type="button"
+            onClick={onTriggerSearch}
+            aria-label="Search tools"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#292929] bg-[#141414] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:border-[#FF0033]/60 transition-colors whitespace-nowrap shrink-0"
+          >
+            <Search className="h-3.5 w-3.5 text-[#A3A3A3]" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden md:inline rounded bg-[#1B1B20] px-1.5 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
+              {isMac ? '⌘K' : 'Ctrl K'}
+            </kbd>
+          </button>
+        )}
 
         <a
           href="/contact/"

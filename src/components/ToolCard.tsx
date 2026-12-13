@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Star } from 'lucide-react';
 import { ToolIcon } from '@/src/components/ToolIcon';
 import { isFavoriteToolId, toggleFavoriteToolId } from '@/src/utils/favorites';
@@ -12,6 +12,17 @@ interface ToolCardProps {
 
 export function ToolCard({ tool, onSelect, variant = 'default' }: ToolCardProps) {
   const [starred, setStarred] = useState<boolean>(() => isFavoriteToolId(tool.id));
+
+  useEffect(() => {
+    const sync = () => setStarred(isFavoriteToolId(tool.id));
+    sync();
+    window.addEventListener('arnzo-favorites-changed', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('arnzo-favorites-changed', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, [tool.id]);
 
   const handleToggleStar = (e: React.MouseEvent) => {
     e.preventDefault();
