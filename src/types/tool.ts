@@ -52,7 +52,10 @@ export type ToolEngineId =
   | 'utility-suite'
   | 'video-suite'
   | 'audio-suite'
-  | 'tts-suite';
+  | 'tts-suite'
+  | 'core-batch1'
+  | 'core-batch2'
+  | 'core-batch3';
 
 export type ToolProcessingMode =
   | 'client-side'

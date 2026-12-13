@@ -247,8 +247,15 @@ function runAudit() {
     headersTxt.includes('Content-Security-Policy:') &&
     headersTxt.includes('X-Content-Type-Options: nosniff') &&
     headersTxt.includes('X-Frame-Options: SAMEORIGIN');
+  const redirectLines = redirectsTxt
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'));
   const redirectsClean =
-    redirectsTxt.trim() === '/* /index.html 200';
+    redirectLines.includes('/* /index.html 200') &&
+    redirectLines.every(
+      (l) => l === '/* /index.html 200' || /^\/tools\/[a-z0-9-]+\s+\/[a-z0-9/-]+\s+301$/.test(l),
+    );
 
   // Ensure zero PLANNED tool routes leaked into sitemap or dist
   const leakedPlannedInDistOrSitemap = PLANNED_TOOLS.filter(

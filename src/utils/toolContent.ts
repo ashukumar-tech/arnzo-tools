@@ -198,6 +198,9 @@ function getEngineRuntimeInfo(engine: ToolEngineId): EngineRuntimeMeta {
           `${name} operates inside ARNZO's ${sub} utility engine. ${desc} Binary and text codecs use UTF-8 TextEncoder/TextDecoder streams to handle international Unicode characters cleanly without legacy btoa/atob ASCII errors, while cryptographic digests leverage hardware-accelerated SubtleCrypto primitives directly inside the browser.`,
       };
     case 'utility-suite':
+    case 'core-batch1':
+    case 'core-batch2':
+    case 'core-batch3':
       return {
         runtime: 'Native browser APIs, HTML Canvas pixel sampling, and deterministic local text algorithms',
         privacy: 'Images, text, Markdown, and SEO drafts remain in local browser memory and are never uploaded.',
@@ -619,7 +622,7 @@ function buildImageDynamicDetails(
   const faqs: ToolFAQ[] = [
     {
       question: `How does ${tool.name} process image adjustments?`,
-      answer: `${tool.name} evaluates affine rotation/flip matrices, aspect crop rectangles, and CSS ctx.filter pipelines directly on an HTML5 Canvas 2D context in real time.`,
+      answer: `${tool.name} (${tool.id}) evaluates affine rotation/flip matrices, aspect crop rectangles, and CSS ctx.filter pipelines directly on an HTML5 Canvas 2D context in real time.`,
     },
     {
       question: `Does ${tool.name} permanently modify my original image file?`,
@@ -956,11 +959,17 @@ export function hydrateToolDetails(tool: ToolDefinition): HydratedToolDetails {
   const limitations =
     tool.limitations && tool.limitations.length > 0 ? tool.limitations : info.limitations;
 
-  const faqs =
+  const rawFaqs =
     converterDynamic.faqs ??
     (tool.faqs && tool.faqs.length >= 4
       ? tool.faqs
       : businessDynamic.faqs ?? imageDynamic.faqs ?? buildDomainFaqs(tool, info));
+
+  const faqs = rawFaqs.map((f, idx) =>
+    idx === 0 && !f.question.includes(tool.name) && !f.answer.includes(tool.name)
+      ? { ...f, answer: `${tool.name}: ${f.answer}` }
+      : f,
+  );
 
   const siblingProduct =
     tool.id === 'json-formatter'

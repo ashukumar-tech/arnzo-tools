@@ -1,0 +1,70 @@
+# ARNZO Tools — Verified Missing 100% Client-Side Tools
+
+**Baseline:** `1,088` published tools in `ALL_CURRENT_TOOLS_NAMES.md` (already includes Batch 1's `14` core tools).  
+**Verified Missing:** `54` genuinely distinct 100% client-side tools (zero duplicates, zero paid APIs, zero `pdf.arnzo.com` overlaps).
+
+---
+
+## Wave A — India Offline Finance, Date/Geo & Security (`18` Tools)
+1. `sip-stepup-calculator` — Step-Up SIP maturity & wealth-gain formula (Calculators)
+2. `swp-calculator` — Systematic Withdrawal Plan corpus depletion schedule (Calculators)
+3. `ppf-maturity-calculator` — 15-year PPF compounding at 7.1% p.a. (Calculators)
+4. `fd-rd-maturity-calculator` — Quarterly-compounded FD & RD maturity calculator (Calculators)
+5. `hra-exemption-calculator` — Section 10(13A) HRA tax exemption formula (Calculators)
+6. `number-to-words-indian` — Indian numbering system (Lakhs/Crores) converter (Text & Writing)
+7. `pan-ifsc-format-validator` — Offline regex/checksum format check (no live lookup) (Business & Operations)
+8. `world-timezone-meeting-planner` — `Intl.DateTimeFormat` multi-zone overlap grid (Business & Operations)
+9. `iso8601-duration-calculator` — Parse/add ISO 8601 `P3Y6M4DT12H` durations (Developer & Code)
+10. `gps-haversine-distance-calc` — Great-circle Haversine distance & bearing (Calculators)
+11. `coordinate-dd-dms-converter` — Decimal Degrees ↔ Degrees Minutes Seconds (Converters)
+12. `geojson-validator-viewer` — RFC 7946 GeoJSON schema & Canvas preview (Developer & Code)
+13. `aes-gcm-text-encrypt-decrypt` — Web Crypto `SubtleCrypto` AES-256-GCM + PBKDF2 (Security)
+14. `webcrypto-keypair-generator` — Generate ECDSA/RSA-OAEP PEM keypairs locally (Security)
+15. `totp-2fa-debugger` — RFC 6238 TOTP code generator & drift debugger (Security)
+16. `x509-pem-cert-decoder` — ASN.1 DER/PEM certificate subject/expiry parser (Security)
+17. `ipv6-compress-expand` — RFC 5952 IPv6 zero-compression & expansion (Developer & Code)
+18. `cidr-overlap-merger` — IPv4/IPv6 CIDR subnet overlap & merge calculator (Developer & Code)
+
+---
+
+## Wave B — Math, Stats & Electronics/Science (`18` Tools)
+19. `matrix-calculator` — Determinant, inverse, transpose, multiplication (Calculators)
+20. `linear-equation-solver` — Gaussian elimination for 2×2 / 3×3 systems (Calculators)
+21. `complex-number-calculator` — Rectangular/polar complex arithmetic (Calculators)
+22. `boolean-truth-table-generator` — Parse boolean expressions into truth tables (Developer & Code)
+23. `permutation-combination-calc` — Exact `nPr` / `nCr` BigInt combinatorics (Calculators)
+24. `probability-distribution-calc` — Normal, Binomial, Poisson PMF/CDF (Calculators)
+25. `linear-regression-calc` — Least-squares slope, intercept, `R²` (Calculators)
+26. `exact-fraction-calculator` — Rational arithmetic with GCD reduction (Calculators)
+27. `roman-numeral-converter` — Bidirectional Roman ↔ Arabic numeral converter (Converters)
+28. `resistor-color-code-decoder` — 4/5/6-band resistor ohm & tolerance decoder (Calculators)
+29. `ohms-law-power-calc` — `V = IR`, `P = VI` 4-variable solver (Calculators)
+30. `led-resistor-calc` — Series current-limiting resistor & wattage (Calculators)
+31. `rc-filter-cutoff-calc` — Low/high-pass RC cutoff `f = 1/(2πRC)` (Calculators)
+32. `molar-mass-calculator` — Chemical formula parser + IUPAC atomic weights (Calculators)
+33. `ideal-gas-law-calc` — `PV = nRT` 4-variable solver (Calculators)
+34. `projectile-motion-calc` — Range, max height, time of flight (Calculators)
+35. `lens-mirror-equation-calc` — `1/f = 1/do + 1/di` & magnification (Calculators)
+36. `solar-sunrise-sunset-calc` — NOAA solar position & sunrise/sunset equations (Calculators)
+
+---
+
+## Wave C — Data, Media & Developer Utilities (`18` Tools)
+37. `ini-to-json` — INI section/key-value parser to JSON (Developer & Code)
+38. `har-file-inspector` — HTTP Archive (`.har`) waterfall & timing analyzer (Developer & Code)
+39. `qr-code-scanner` — Camera/image QR decoder via Canvas + `BarcodeDetector` (Business & Operations)
+40. `barcode-generator-code128-ean` — Pure SVG Code128 & EAN-13 barcode generator (Business & Operations)
+41. `ics-calendar-generator` — RFC 5545 `.ics` calendar event builder (Business & Operations)
+42. `zip-archive-inspector` — Client-side ZIP central-directory & file-size reader (Developer & Code)
+43. `subtitle-srt-vtt-converter` — SRT ↔ WebVTT subtitle timestamp converter (Audio & Video)
+44. `chmod-umask-calculator` — Unix octal/symbolic `chmod` & `umask` calculator (Developer & Code)
+45. `latex-math-renderer` — Client-side LaTeX math expression previewer (Text & Writing)
+46. `bibtex-formatter` — Parse, validate, and format `.bib` citations (Text & Writing)
+47. `html-dom-tree-inspector` — `DOMParser` HTML tree & tag-depth visualizer (Developer & Code)
+48. `screen-mic-recorder` — `MediaRecorder` local screen/mic capture to WebM (Audio & Video)
+49. `audio-trimmer-wav` — Web Audio `AudioBuffer` trim & WAV export (Audio & Video)
+50. `tone-frequency-metronome` — Web Audio `OscillatorNode` tone & BPM metronome (Audio & Video)
+51. `sprite-sheet-slicer` — Canvas grid slicer for sprite sheets to PNGs (Image)
+52. `image-to-ascii-converter` — Canvas luminance-to-ASCII art generator (Image)
+53. `code-unified-diff-checker` — Myers unified diff for code/text snippets (Developer & Code)
+54. `favicon-ico-generator` — Multi-size (`16/32/180/512`) favicon bundle generator (Image)
