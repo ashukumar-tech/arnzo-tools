@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arnzo-tools-v1';
+const CACHE_NAME = 'arnzo-tools-v2';
 const APP_SHELL = [
   '/',
   '/manifest.json',

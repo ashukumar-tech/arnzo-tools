@@ -34,7 +34,13 @@ export type ToolIconKey =
   | 'code'
   | 'palette'
   | 'shield'
-  | 'briefcase';
+  | 'briefcase'
+  | 'timer'
+  | 'repeat'
+  | 'layers'
+  | 'image';
+
+export type ToolEngine = ToolEngineId;
 
 export type ToolEngineId =
   | 'image-compressor'
@@ -125,8 +131,8 @@ export interface ToolDefinition {
   subcategory: string;
   sector?: string;
   shortDescription: string;
-  popular: boolean;
-  featured: boolean;
+  popular?: boolean;
+  featured?: boolean;
   tags: string[];
   icon: ToolIconKey;
   engine: ToolEngineId;

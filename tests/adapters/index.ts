@@ -116,7 +116,7 @@ const notTestedDomAdapter = (engine: ToolEngine): EngineAdapter => ({
   },
 });
 
-const ADAPTERS: Record<ToolEngine, EngineAdapter> = {
+const ADAPTERS: Partial<Record<ToolEngine, EngineAdapter>> = {
   'json-formatter': jsonFormatterAdapter,
   'password-generator': passwordGeneratorAdapter,
   'unit-converter': unitConverterAdapter,
@@ -136,5 +136,5 @@ const ADAPTERS: Record<ToolEngine, EngineAdapter> = {
 };
 
 export function getEngineAdapter(engine: ToolEngine): EngineAdapter {
-  return ADAPTERS[engine];
+  return ADAPTERS[engine] ?? notTestedDomAdapter(engine);
 }

@@ -1,4 +1,6 @@
 import { lazy } from 'react';
+import type React from 'react';
+import type { ToolEngineProps } from '@/src/types/tool';
 import { AUDIO_TOOLS } from '@/src/data/catalog/audioTools';
 import { BUSINESS_TOOLS } from '@/src/data/catalog/businessTools';
 import { CALCULATOR_TOOLS } from '@/src/data/catalog/calculatorTools';
@@ -85,21 +87,21 @@ export const ENGINE_COMPONENTS: Record<ToolEngineId, LazyEngineComponent> = {
   'core-batch18': lazy(() => import('@/src/tools/CoreBatch18Engine').then((m) => ({ default: m.CoreBatch18Engine }))),
   'core-batch19': lazy(() => import('@/src/tools/CoreBatch19Engine').then((m) => ({ default: m.CoreBatch19Engine }))),
   'core-batch20': lazy(() => import('@/src/tools/CoreBatch20Engine').then((m) => ({ default: m.CoreBatch20Engine }))),
-  'core-batch21': lazy(() => import('@/src/tools/CoreBatch21Engine').then((m) => ({ default: m.CoreBatch21Engine }))),
-  'core-batch22': lazy(() => import('@/src/tools/CoreBatch22Engine').then((m) => ({ default: m.CoreBatch22Engine }))),
-  'core-batch23': lazy(() => import('@/src/tools/CoreBatch23Engine').then((m) => ({ default: m.CoreBatch23Engine }))),
-  'core-batch24': lazy(() => import('@/src/tools/CoreBatch24Engine').then((m) => ({ default: m.CoreBatch24Engine }))),
-  'core-batch25': lazy(() => import('@/src/tools/CoreBatch25Engine').then((m) => ({ default: m.CoreBatch25Engine }))),
-  'core-batch26': lazy(() => import('@/src/tools/CoreBatch26Engine').then((m) => ({ default: m.CoreBatch26Engine }))),
-  'core-batch27': lazy(() => import('@/src/tools/CoreBatch27Engine').then((m) => ({ default: m.CoreBatch27Engine }))),
-  'core-batch28': lazy(() => import('@/src/tools/CoreBatch28Engine').then((m) => ({ default: m.CoreBatch28Engine }))),
-  'core-batch29': lazy(() => import('@/src/tools/CoreBatch29Engine').then((m) => ({ default: m.CoreBatch29Engine }))),
-  'core-batch30': lazy(() => import('@/src/tools/CoreBatch30Engine').then((m) => ({ default: m.CoreBatch30Engine }))),
-  'core-batch31': lazy(() => import('@/src/tools/CoreBatch31Engine').then((m) => ({ default: m.CoreBatch31Engine }))),
-  'core-batch32': lazy(() => import('@/src/tools/CoreBatch32Engine').then((m) => ({ default: m.CoreBatch32Engine }))),
-  'core-batch33': lazy(() => import('@/src/tools/CoreBatch33Engine').then((m) => ({ default: m.CoreBatch33Engine }))),
-  'core-batch34': lazy(() => import('@/src/tools/CoreBatch34Engine').then((m) => ({ default: m.CoreBatch34Engine }))),
-  'core-batch35': lazy(() => import('@/src/tools/CoreBatch35Engine').then((m) => ({ default: m.CoreBatch35Engine }))),
+  'core-batch21': lazy(() => import('@/src/tools/CoreBatch21Engine').then((m) => ({ default: m.CoreBatch21Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch22': lazy(() => import('@/src/tools/CoreBatch22Engine').then((m) => ({ default: m.CoreBatch22Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch23': lazy(() => import('@/src/tools/CoreBatch23Engine').then((m) => ({ default: m.CoreBatch23Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch24': lazy(() => import('@/src/tools/CoreBatch24Engine').then((m) => ({ default: m.CoreBatch24Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch25': lazy(() => import('@/src/tools/CoreBatch25Engine').then((m) => ({ default: m.CoreBatch25Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch26': lazy(() => import('@/src/tools/CoreBatch26Engine').then((m) => ({ default: m.CoreBatch26Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch27': lazy(() => import('@/src/tools/CoreBatch27Engine').then((m) => ({ default: m.CoreBatch27Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch28': lazy(() => import('@/src/tools/CoreBatch28Engine').then((m) => ({ default: m.CoreBatch28Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch29': lazy(() => import('@/src/tools/CoreBatch29Engine').then((m) => ({ default: m.CoreBatch29Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch30': lazy(() => import('@/src/tools/CoreBatch30Engine').then((m) => ({ default: m.CoreBatch30Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch31': lazy(() => import('@/src/tools/CoreBatch31Engine').then((m) => ({ default: m.CoreBatch31Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch32': lazy(() => import('@/src/tools/CoreBatch32Engine').then((m) => ({ default: m.CoreBatch32Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch33': lazy(() => import('@/src/tools/CoreBatch33Engine').then((m) => ({ default: m.CoreBatch33Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch34': lazy(() => import('@/src/tools/CoreBatch34Engine').then((m) => ({ default: m.CoreBatch34Engine as React.ComponentType<ToolEngineProps> }))),
+  'core-batch35': lazy(() => import('@/src/tools/CoreBatch35Engine').then((m) => ({ default: m.CoreBatch35Engine as React.ComponentType<ToolEngineProps> }))),
 };
 
 const ALL_DECLARED_TOOLS: ToolDefinition[] = [
