@@ -1,6 +1,6 @@
 # ARNZO Tools
 
-> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 3000 published tools across 9 tool families and 34 purpose categories.
+> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 3154 published tools across 9 tool families and 34 purpose categories.
 
 ## Parent Organization & Identity
 - Parent Brand: ARNZO (ARNZO Technologies)
@@ -18,10 +18,10 @@
 - [Contact](https://tools.arnzo.com/contact/)
 
 ## Processing Architecture & Privacy Audit
-- Audited Published Tools: 3000
-- Static-scan classified browser-local (registry metadata + static source scan): 2999
+- Audited Published Tools: 3154
+- Static-scan classified browser-local (registry metadata + static source scan): 3153
 - Client-side with network model download (Local Neural TTS voice-model weights over HTTPS): 1
-- Runtime network verification: performed on 2 representative tools only (json-formatter, working-capital-dso); 2998 tools have not been individually runtime-tested.
+- Runtime network verification: performed on 2 representative tools only (json-formatter, working-capital-dso); 3152 tools have not been individually runtime-tested.
 - Execution APIs: HTML5 Canvas 2D, Web Crypto API, and deterministic browser JavaScript.
 - Storage & Telemetry: Stores Favorites and up to 8 Recent tool IDs in localStorage; optional cookieless Cloudflare Web Analytics loads only when explicitly configured.
 - External Requests on Page Load: Google Fonts CSS/WOFF2 and Cloudflare Pages CDN static delivery.
@@ -29,13 +29,13 @@
 ## Tool Families
 - [Audio & Video (84 tools)](https://tools.arnzo.com/category/audio-and-video)
 - [Business & Operations (947 tools)](https://tools.arnzo.com/category/business-and-operations)
-- [Image (87 tools)](https://tools.arnzo.com/category/image)
-- [Developer & Code (429 tools)](https://tools.arnzo.com/category/developer-and-code)
+- [Image (149 tools)](https://tools.arnzo.com/category/image)
+- [Developer & Code (433 tools)](https://tools.arnzo.com/category/developer-and-code)
 - [Converters (67 tools)](https://tools.arnzo.com/category/converters)
 - [Calculators (1117 tools)](https://tools.arnzo.com/category/calculators)
-- [Text & Writing (60 tools)](https://tools.arnzo.com/category/text-and-writing)
-- [Color & CSS (74 tools)](https://tools.arnzo.com/category/color-and-css)
-- [Security (135 tools)](https://tools.arnzo.com/category/security)
+- [Text & Writing (99 tools)](https://tools.arnzo.com/category/text-and-writing)
+- [Color & CSS (108 tools)](https://tools.arnzo.com/category/color-and-css)
+- [Security (150 tools)](https://tools.arnzo.com/category/security)
 
 ## Browse by Purpose
 - [Accounting & Tax (270 tools)](https://tools.arnzo.com/browse/accounting-tax): GST, tax, accounting, compliance and statutory finance utilities.
@@ -51,7 +51,7 @@
 - [Logistics & Trade (32 tools)](https://tools.arnzo.com/browse/logistics-trade): Shipping, freight, import, export, customs and transport utilities.
 - [Education & Academic (33 tools)](https://tools.arnzo.com/browse/education-academic): Student, exam, grade, academic and learning utilities.
 - [IT & Cloud (17 tools)](https://tools.arnzo.com/browse/it-cloud): Infrastructure, cloud, networking, storage and IT operations tools.
-- [Cybersecurity & Privacy (148 tools)](https://tools.arnzo.com/browse/cybersecurity): Security, vulnerability, privacy, cryptography and forensic utilities.
+- [Cybersecurity & Privacy (163 tools)](https://tools.arnzo.com/browse/cybersecurity): Security, vulnerability, privacy, cryptography and forensic utilities.
 - [AI & Automation (8 tools)](https://tools.arnzo.com/browse/ai-automation): AI, LLM, automation, prompt and model planning utilities.
 - [Legal & Compliance (30 tools)](https://tools.arnzo.com/browse/legal-compliance): Legal operations, contracts, regulatory and compliance helpers.
 - [Data & Analytics (26 tools)](https://tools.arnzo.com/browse/data-analytics): Structured data, datasets, CSV, analytics, charts and reporting tools.
@@ -59,13 +59,13 @@
 - [PDF & Documents (17 tools)](https://tools.arnzo.com/browse/pdf-documents): PDF, document preparation, page handling and document utilities.
 - [Files & Archives (8 tools)](https://tools.arnzo.com/browse/files-archives): File inspection, file formats, folders, ZIP and archive utilities.
 - [QR, Contacts & Sharing (9 tools)](https://tools.arnzo.com/browse/qr-sharing): QR codes, contact cards, sharing and handoff utilities.
-- [Image & Graphics (87 tools)](https://tools.arnzo.com/browse/image-graphics): Image editing, optimization, resizing, conversion and graphics tools.
+- [Image & Graphics (149 tools)](https://tools.arnzo.com/browse/image-graphics): Image editing, optimization, resizing, conversion and graphics tools.
 - [Audio Tools (78 tools)](https://tools.arnzo.com/browse/audio-tools): Audio recording, inspection, processing and sound utilities.
 - [Video Tools (6 tools)](https://tools.arnzo.com/browse/video-tools): Video inspection, editing, conversion and frame utilities.
-- [Developer & Code (399 tools)](https://tools.arnzo.com/browse/developer-code): Code formatting, API helpers, encoders, validators and developer utilities.
-- [Text & Writing (55 tools)](https://tools.arnzo.com/browse/text-writing): Text cleanup, writing, word counts, readability and text transformation.
+- [Developer & Code (403 tools)](https://tools.arnzo.com/browse/developer-code): Code formatting, API helpers, encoders, validators and developer utilities.
+- [Text & Writing (94 tools)](https://tools.arnzo.com/browse/text-writing): Text cleanup, writing, word counts, readability and text transformation.
 - [Social Media & Creator (5 tools)](https://tools.arnzo.com/browse/social-creator): Social content, platform assets, captions, hashtags and creator workflows.
-- [Design & Color (74 tools)](https://tools.arnzo.com/browse/design-color): Color systems, gradients, CSS, accessibility and visual design utilities.
+- [Design & Color (108 tools)](https://tools.arnzo.com/browse/design-color): Color systems, gradients, CSS, accessibility and visual design utilities.
 - [Unit & Measurement (67 tools)](https://tools.arnzo.com/browse/unit-measurement): Length, mass, temperature, area, volume, speed and measurement converters.
 - [Financial Calculators (247 tools)](https://tools.arnzo.com/browse/financial-calculators): Interest, EMI, tax, percentage, salary, profit and investment calculations.
 - [Math & Statistics (703 tools)](https://tools.arnzo.com/browse/math-statistics): Mathematics, geometry, probability, statistics and scientific calculations.
@@ -106,14 +106,14 @@
 - [Unix Timestamp to Date](https://tools.arnzo.com/tools/unix-timestamp-to-date): Unix Timestamp to Date is a free, browser-native timestamps utility on ARNZO that helps users convert Unix epoch seconds or milliseconds into ISO 8601, UTC, and local dates. Everything executes locally in your browser with zero server uploads.
 - [JavaScript Regex Tester](https://tools.arnzo.com/tools/regex-tester): JavaScript Regex Tester is a free, browser-native web & apis utility on ARNZO that helps users test regular expressions with flags and inspect every match and index. Everything executes locally in your browser with zero server uploads.
 - [Text Case & Counter](https://tools.arnzo.com/tools/text-case-counter): Text Case & Counter is a free, browser-native case & metrics utility on ARNZO that helps users transform text between camelCase, snake_case, Title Case, and more with live word metrics. Everything executes locally in your browser with zero server uploads.
+- [Word & Character Counter](https://tools.arnzo.com/tools/word-counter): Word & Character Counter is a free, browser-native counting & analysis utility on ARNZO that helps users count words, characters, spaces, lines, and estimated reading time live. Everything executes locally in your browser with zero server uploads.
+- [Remove Duplicate Lines](https://tools.arnzo.com/tools/remove-duplicate-lines): Remove Duplicate Lines is a free, browser-native line utilities utility on ARNZO that helps users deduplicate repeated lines in lists while preserving original order. Everything executes locally in your browser with zero server uploads.
+- [Lorem Ipsum Paragraph Generator](https://tools.arnzo.com/tools/lorem-ipsum-paragraphs): Lorem Ipsum Paragraph Generator is a free, browser-native generators utility on ARNZO that helps users generate clean placeholder prose paragraphs for UI and print layouts. Everything executes locally in your browser with zero server uploads.
 - [Secure Password Generator](https://tools.arnzo.com/tools/secure-password-generator): Secure Password Generator is a free, browser-native passwords & keys utility on ARNZO that helps users generate high-entropy passwords locally using Web Crypto API random generation. Everything executes locally in your browser with zero server uploads.
+- [Readable Passphrase Generator](https://tools.arnzo.com/tools/passphrase-generator): Readable Passphrase Generator is a free, browser-native passwords & keys utility on ARNZO that helps users generate memorable multi-word hyphenated passphrases with Web Crypto randomness. Everything executes locally in your browser with zero server uploads.
 - [UUID v4 Generator](https://tools.arnzo.com/tools/uuid-v4-generator): UUID v4 Generator is a free, browser-native identifiers utility on ARNZO that helps users generate cryptographically random RFC 4122 version 4 UUIDs via crypto.randomUUID. Everything executes locally in your browser with zero server uploads.
 - [Password Strength & Entropy Analyzer](https://tools.arnzo.com/tools/password-entropy-analyzer): Password Strength & Entropy Analyzer is a free, browser-native auditing & privacy utility on ARNZO that helps users check character diversity, bit entropy, and brute-force resistance locally. Everything executes locally in your browser with zero server uploads.
 - [HEX to RGB Color Converter](https://tools.arnzo.com/tools/hex-to-rgb): HEX to RGB Color Converter is a free, browser-native color converters utility on ARNZO that helps users convert CSS HEX codes (#38BDF8) into RGB values and CSS rgb() syntax. Everything executes locally in your browser with zero server uploads.
-- [RGB to HEX Color Converter](https://tools.arnzo.com/tools/rgb-to-hex): RGB to HEX Color Converter is a free, browser-native color converters utility on ARNZO that helps users convert Red, Green, Blue (0–255) channels into uppercase HEX codes. Everything executes locally in your browser with zero server uploads.
-- [Color Picker & Multi-Space Inspector](https://tools.arnzo.com/tools/css-color-inspector): Color Picker & Multi-Space Inspector is a free, browser-native color converters utility on ARNZO that helps users pick any color and copy HEX, RGB, HSL, HSV, and CMYK formats together. Everything executes locally in your browser with zero server uploads.
-- [WCAG Color Contrast Checker](https://tools.arnzo.com/tools/wcag-contrast-checker): WCAG Color Contrast Checker is a free, browser-native accessibility & palettes utility on ARNZO that helps users check foreground/background contrast ratios for WCAG AA and AAA compliance. Everything executes locally in your browser with zero server uploads.
-- [Percentage Calculator (X% of Y)](https://tools.arnzo.com/tools/percent-of-number): Percentage Calculator (X% of Y) is a free, browser-native percentage & finance utility on ARNZO that helps users calculate X percent of any number Y along with remaining value. Everything executes locally in your browser with zero server uploads.
 
 ## Full Index & Documentation
 - Expanded Directory: https://tools.arnzo.com/llms-full.txt

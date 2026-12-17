@@ -1,6 +1,6 @@
 # ARNZO Tools
 
-> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 3000 published tools across 9 tool families and 34 purpose categories.
+> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 3154 published tools across 9 tool families and 34 purpose categories.
 
 ## Parent Organization & Identity
 - Parent Brand: ARNZO (ARNZO Technologies)
@@ -18,10 +18,10 @@
 - [Contact](https://tools.arnzo.com/contact/)
 
 ## Processing Architecture & Privacy Audit
-- Audited Published Tools: 3000
-- Static-scan classified browser-local (registry metadata + static source scan): 2999
+- Audited Published Tools: 3154
+- Static-scan classified browser-local (registry metadata + static source scan): 3153
 - Client-side with network model download (Local Neural TTS voice-model weights over HTTPS): 1
-- Runtime network verification: performed on 2 representative tools only (json-formatter, working-capital-dso); 2998 tools have not been individually runtime-tested.
+- Runtime network verification: performed on 2 representative tools only (json-formatter, working-capital-dso); 3152 tools have not been individually runtime-tested.
 - Execution APIs: HTML5 Canvas 2D, Web Crypto API, and deterministic browser JavaScript.
 - Storage & Telemetry: Stores Favorites and up to 8 Recent tool IDs in localStorage; optional cookieless Cloudflare Web Analytics loads only when explicitly configured.
 - External Requests on Page Load: Google Fonts CSS/WOFF2 and Cloudflare Pages CDN static delivery.
@@ -29,13 +29,13 @@
 ## Tool Families
 - [Audio & Video (84 tools)](https://tools.arnzo.com/category/audio-and-video)
 - [Business & Operations (947 tools)](https://tools.arnzo.com/category/business-and-operations)
-- [Image (87 tools)](https://tools.arnzo.com/category/image)
-- [Developer & Code (429 tools)](https://tools.arnzo.com/category/developer-and-code)
+- [Image (149 tools)](https://tools.arnzo.com/category/image)
+- [Developer & Code (433 tools)](https://tools.arnzo.com/category/developer-and-code)
 - [Converters (67 tools)](https://tools.arnzo.com/category/converters)
 - [Calculators (1117 tools)](https://tools.arnzo.com/category/calculators)
-- [Text & Writing (60 tools)](https://tools.arnzo.com/category/text-and-writing)
-- [Color & CSS (74 tools)](https://tools.arnzo.com/category/color-and-css)
-- [Security (135 tools)](https://tools.arnzo.com/category/security)
+- [Text & Writing (99 tools)](https://tools.arnzo.com/category/text-and-writing)
+- [Color & CSS (108 tools)](https://tools.arnzo.com/category/color-and-css)
+- [Security (150 tools)](https://tools.arnzo.com/category/security)
 
 ## Browse by Purpose
 - [Accounting & Tax (270 tools)](https://tools.arnzo.com/browse/accounting-tax): GST, tax, accounting, compliance and statutory finance utilities.
@@ -51,7 +51,7 @@
 - [Logistics & Trade (32 tools)](https://tools.arnzo.com/browse/logistics-trade): Shipping, freight, import, export, customs and transport utilities.
 - [Education & Academic (33 tools)](https://tools.arnzo.com/browse/education-academic): Student, exam, grade, academic and learning utilities.
 - [IT & Cloud (17 tools)](https://tools.arnzo.com/browse/it-cloud): Infrastructure, cloud, networking, storage and IT operations tools.
-- [Cybersecurity & Privacy (148 tools)](https://tools.arnzo.com/browse/cybersecurity): Security, vulnerability, privacy, cryptography and forensic utilities.
+- [Cybersecurity & Privacy (163 tools)](https://tools.arnzo.com/browse/cybersecurity): Security, vulnerability, privacy, cryptography and forensic utilities.
 - [AI & Automation (8 tools)](https://tools.arnzo.com/browse/ai-automation): AI, LLM, automation, prompt and model planning utilities.
 - [Legal & Compliance (30 tools)](https://tools.arnzo.com/browse/legal-compliance): Legal operations, contracts, regulatory and compliance helpers.
 - [Data & Analytics (26 tools)](https://tools.arnzo.com/browse/data-analytics): Structured data, datasets, CSV, analytics, charts and reporting tools.
@@ -59,13 +59,13 @@
 - [PDF & Documents (17 tools)](https://tools.arnzo.com/browse/pdf-documents): PDF, document preparation, page handling and document utilities.
 - [Files & Archives (8 tools)](https://tools.arnzo.com/browse/files-archives): File inspection, file formats, folders, ZIP and archive utilities.
 - [QR, Contacts & Sharing (9 tools)](https://tools.arnzo.com/browse/qr-sharing): QR codes, contact cards, sharing and handoff utilities.
-- [Image & Graphics (87 tools)](https://tools.arnzo.com/browse/image-graphics): Image editing, optimization, resizing, conversion and graphics tools.
+- [Image & Graphics (149 tools)](https://tools.arnzo.com/browse/image-graphics): Image editing, optimization, resizing, conversion and graphics tools.
 - [Audio Tools (78 tools)](https://tools.arnzo.com/browse/audio-tools): Audio recording, inspection, processing and sound utilities.
 - [Video Tools (6 tools)](https://tools.arnzo.com/browse/video-tools): Video inspection, editing, conversion and frame utilities.
-- [Developer & Code (399 tools)](https://tools.arnzo.com/browse/developer-code): Code formatting, API helpers, encoders, validators and developer utilities.
-- [Text & Writing (55 tools)](https://tools.arnzo.com/browse/text-writing): Text cleanup, writing, word counts, readability and text transformation.
+- [Developer & Code (403 tools)](https://tools.arnzo.com/browse/developer-code): Code formatting, API helpers, encoders, validators and developer utilities.
+- [Text & Writing (94 tools)](https://tools.arnzo.com/browse/text-writing): Text cleanup, writing, word counts, readability and text transformation.
 - [Social Media & Creator (5 tools)](https://tools.arnzo.com/browse/social-creator): Social content, platform assets, captions, hashtags and creator workflows.
-- [Design & Color (74 tools)](https://tools.arnzo.com/browse/design-color): Color systems, gradients, CSS, accessibility and visual design utilities.
+- [Design & Color (108 tools)](https://tools.arnzo.com/browse/design-color): Color systems, gradients, CSS, accessibility and visual design utilities.
 - [Unit & Measurement (67 tools)](https://tools.arnzo.com/browse/unit-measurement): Length, mass, temperature, area, volume, speed and measurement converters.
 - [Financial Calculators (247 tools)](https://tools.arnzo.com/browse/financial-calculators): Interest, EMI, tax, percentage, salary, profit and investment calculations.
 - [Math & Statistics (703 tools)](https://tools.arnzo.com/browse/math-statistics): Mathematics, geometry, probability, statistics and scientific calculations.
@@ -106,14 +106,14 @@
 - [Unix Timestamp to Date](https://tools.arnzo.com/tools/unix-timestamp-to-date): Unix Timestamp to Date is a free, browser-native timestamps utility on ARNZO that helps users convert Unix epoch seconds or milliseconds into ISO 8601, UTC, and local dates. Everything executes locally in your browser with zero server uploads.
 - [JavaScript Regex Tester](https://tools.arnzo.com/tools/regex-tester): JavaScript Regex Tester is a free, browser-native web & apis utility on ARNZO that helps users test regular expressions with flags and inspect every match and index. Everything executes locally in your browser with zero server uploads.
 - [Text Case & Counter](https://tools.arnzo.com/tools/text-case-counter): Text Case & Counter is a free, browser-native case & metrics utility on ARNZO that helps users transform text between camelCase, snake_case, Title Case, and more with live word metrics. Everything executes locally in your browser with zero server uploads.
+- [Word & Character Counter](https://tools.arnzo.com/tools/word-counter): Word & Character Counter is a free, browser-native counting & analysis utility on ARNZO that helps users count words, characters, spaces, lines, and estimated reading time live. Everything executes locally in your browser with zero server uploads.
+- [Remove Duplicate Lines](https://tools.arnzo.com/tools/remove-duplicate-lines): Remove Duplicate Lines is a free, browser-native line utilities utility on ARNZO that helps users deduplicate repeated lines in lists while preserving original order. Everything executes locally in your browser with zero server uploads.
+- [Lorem Ipsum Paragraph Generator](https://tools.arnzo.com/tools/lorem-ipsum-paragraphs): Lorem Ipsum Paragraph Generator is a free, browser-native generators utility on ARNZO that helps users generate clean placeholder prose paragraphs for UI and print layouts. Everything executes locally in your browser with zero server uploads.
 - [Secure Password Generator](https://tools.arnzo.com/tools/secure-password-generator): Secure Password Generator is a free, browser-native passwords & keys utility on ARNZO that helps users generate high-entropy passwords locally using Web Crypto API random generation. Everything executes locally in your browser with zero server uploads.
+- [Readable Passphrase Generator](https://tools.arnzo.com/tools/passphrase-generator): Readable Passphrase Generator is a free, browser-native passwords & keys utility on ARNZO that helps users generate memorable multi-word hyphenated passphrases with Web Crypto randomness. Everything executes locally in your browser with zero server uploads.
 - [UUID v4 Generator](https://tools.arnzo.com/tools/uuid-v4-generator): UUID v4 Generator is a free, browser-native identifiers utility on ARNZO that helps users generate cryptographically random RFC 4122 version 4 UUIDs via crypto.randomUUID. Everything executes locally in your browser with zero server uploads.
 - [Password Strength & Entropy Analyzer](https://tools.arnzo.com/tools/password-entropy-analyzer): Password Strength & Entropy Analyzer is a free, browser-native auditing & privacy utility on ARNZO that helps users check character diversity, bit entropy, and brute-force resistance locally. Everything executes locally in your browser with zero server uploads.
 - [HEX to RGB Color Converter](https://tools.arnzo.com/tools/hex-to-rgb): HEX to RGB Color Converter is a free, browser-native color converters utility on ARNZO that helps users convert CSS HEX codes (#38BDF8) into RGB values and CSS rgb() syntax. Everything executes locally in your browser with zero server uploads.
-- [RGB to HEX Color Converter](https://tools.arnzo.com/tools/rgb-to-hex): RGB to HEX Color Converter is a free, browser-native color converters utility on ARNZO that helps users convert Red, Green, Blue (0–255) channels into uppercase HEX codes. Everything executes locally in your browser with zero server uploads.
-- [Color Picker & Multi-Space Inspector](https://tools.arnzo.com/tools/css-color-inspector): Color Picker & Multi-Space Inspector is a free, browser-native color converters utility on ARNZO that helps users pick any color and copy HEX, RGB, HSL, HSV, and CMYK formats together. Everything executes locally in your browser with zero server uploads.
-- [WCAG Color Contrast Checker](https://tools.arnzo.com/tools/wcag-contrast-checker): WCAG Color Contrast Checker is a free, browser-native accessibility & palettes utility on ARNZO that helps users check foreground/background contrast ratios for WCAG AA and AAA compliance. Everything executes locally in your browser with zero server uploads.
-- [Percentage Calculator (X% of Y)](https://tools.arnzo.com/tools/percent-of-number): Percentage Calculator (X% of Y) is a free, browser-native percentage & finance utility on ARNZO that helps users calculate X percent of any number Y along with remaining value. Everything executes locally in your browser with zero server uploads.
 
 ## Full Index & Documentation
 - Expanded Directory: https://tools.arnzo.com/llms-full.txt
@@ -121,7 +121,7 @@
 
 ---
 
-## Complete Published Tool Directory (3000 Tools)
+## Complete Published Tool Directory (3154 Tools)
 
 ### Audio & Video (84)
 - [Browser Audio Recorder](https://tools.arnzo.com/tools/browser-audio-recorder) (Audio Recording): Record microphone audio in your browser, monitor recording time, replay the result, and download a supported audio file.
@@ -1158,7 +1158,7 @@
 - [Usance LC vs Supplier Credit](https://tools.arnzo.com/tools/working-capital-letter-of-credit-usance) (Trade Finance): Compare supplier credit days vs bank usance LC discounting rates.
 - [Banquet Table 60/72in Layout](https://tools.arnzo.com/tools/wedding-seating-chart-table-round-rect) (Events): Optimize reception seating across 60in, 72in round, and 8ft tables.
 
-### Image (87)
+### Image (149)
 - [Image to Base64 Converter](https://tools.arnzo.com/tools/image-to-base64-converter) (Data & Encoding): Convert an image file into a Base64 data URL or raw Base64 string locally, with copy and text download controls.
 - [Image Dimensions & File Inspector](https://tools.arnzo.com/tools/image-dimensions-inspector) (Image Analysis): Inspect an image's natural pixel dimensions, aspect ratio, file size, and browser-decoded format locally.
 - [Image Color Picker & HEX Extractor](https://tools.arnzo.com/tools/image-color-picker) (Color & Analysis): Pick a pixel from an uploaded image and copy its HEX and RGB color values.
@@ -1170,9 +1170,71 @@
 - [Batch Aspect Ratio Resizer](https://tools.arnzo.com/tools/batch-aspect-ratio-resizer) (Resize & Dimensions): Resize multiple images together to exact social, video, and web aspect ratios with contain or crop modes and ZIP-free individual downloads.
 - [Image Palette & Contrast Inspector](https://tools.arnzo.com/tools/image-palette-contrast-inspector) (Color & Analysis): Extract a dominant color palette from an image and inspect HEX, RGB, luminance, and WCAG text contrast ratios.
 - [Image Compressor](https://tools.arnzo.com/tools/image-compressor) (Compression): Reduce PNG, JPEG, and WebP file sizes with real-time Canvas quality and width controls.
+- [Compress Image to ~20KB](https://tools.arnzo.com/tools/compress-image-20kb) (Compression): Target ultra-light ~20KB thumbnails using aggressive WebP compression and width scaling.
+- [Compress Image to ~50KB](https://tools.arnzo.com/tools/compress-image-50kb) (Compression): Shrink web graphics and upload forms to compact ~50KB files locally.
+- [Compress Image to ~100KB](https://tools.arnzo.com/tools/compress-image-100kb) (Compression): Optimize blog and CMS images under 100KB with balanced visual clarity.
+- [Compress Image to ~200KB](https://tools.arnzo.com/tools/compress-image-200kb) (Compression): Compress high-resolution photos toward ~200KB for fast web delivery.
+- [Compress Image to ~500KB](https://tools.arnzo.com/tools/compress-image-500kb) (Compression): Trim multi-megabyte photos down below 500KB while preserving full dimensions.
+- [WebP Image Optimizer](https://tools.arnzo.com/tools/webp-optimizer) (Compression): Re-encode images to modern WebP format for smaller web payloads.
+- [JPEG Photo Compressor](https://tools.arnzo.com/tools/jpeg-optimizer) (Compression): Reduce JPEG camera photo file sizes with real-time quality preview.
+- [PNG File Size Reducer](https://tools.arnzo.com/tools/png-size-reducer) (Compression): Shrink heavy PNG screenshots into crisp WebP or scaled PNG outputs.
+- [Avatar & Profile Compressor](https://tools.arnzo.com/tools/avatar-compressor) (Compression): Downscale and compress profile photos to 512px web-ready sizes.
+- [Screenshot Compressor](https://tools.arnzo.com/tools/screenshot-compressor) (Compression): Compress full-screen UI captures cleanly for docs and issue trackers.
+- [E-Commerce Photo Optimizer](https://tools.arnzo.com/tools/product-photo-optimizer) (Compression): Optimize store product photos for faster Core Web Vitals and LCP.
+- [Email Attachment Image Shrinker](https://tools.arnzo.com/tools/email-image-compressor) (Compression): Compress large photos into lightweight JPEGs for faster email sending.
 - [Image Resizer](https://tools.arnzo.com/tools/image-resizer) (Resize & Dimensions): Resize images to exact pixel dimensions or percentage presets with locked aspect ratio.
+- [Instagram Square Post Resizer](https://tools.arnzo.com/tools/resize-instagram-post) (Resize & Dimensions): Resize any photo or graphic directly to 1080 × 1080 px for Instagram Square Post.
+- [Instagram Story / Reel Resizer](https://tools.arnzo.com/tools/resize-instagram-story) (Resize & Dimensions): Resize any photo or graphic directly to 1080 × 1920 px for Instagram Story / Reel.
+- [Instagram Portrait Resizer](https://tools.arnzo.com/tools/resize-instagram-portrait) (Resize & Dimensions): Resize any photo or graphic directly to 1080 × 1350 px for Instagram Portrait.
+- [YouTube Thumbnail Resizer](https://tools.arnzo.com/tools/resize-youtube-thumbnail) (Resize & Dimensions): Resize any photo or graphic directly to 1280 × 720 px for YouTube Thumbnail.
+- [YouTube Channel Banner Resizer](https://tools.arnzo.com/tools/resize-youtube-banner) (Resize & Dimensions): Resize any photo or graphic directly to 2560 × 1440 px for YouTube Channel Banner.
+- [X / Twitter Header Resizer](https://tools.arnzo.com/tools/resize-x-header) (Resize & Dimensions): Resize any photo or graphic directly to 1500 × 500 px for X / Twitter Header.
+- [X / Twitter Post Image Resizer](https://tools.arnzo.com/tools/resize-x-post) (Resize & Dimensions): Resize any photo or graphic directly to 1200 × 675 px for X / Twitter Post Image.
+- [LinkedIn Profile Banner Resizer](https://tools.arnzo.com/tools/resize-linkedin-banner) (Resize & Dimensions): Resize any photo or graphic directly to 1584 × 396 px for LinkedIn Profile Banner.
+- [LinkedIn Shared Post Resizer](https://tools.arnzo.com/tools/resize-linkedin-post) (Resize & Dimensions): Resize any photo or graphic directly to 1200 × 627 px for LinkedIn Shared Post.
+- [Facebook Page Cover Resizer](https://tools.arnzo.com/tools/resize-facebook-cover) (Resize & Dimensions): Resize any photo or graphic directly to 820 × 312 px for Facebook Page Cover.
+- [OpenGraph Social Card Resizer](https://tools.arnzo.com/tools/resize-og-image) (Resize & Dimensions): Resize any photo or graphic directly to 1200 × 630 px for OpenGraph Social Card.
+- [Favicon 16×16 Resizer](https://tools.arnzo.com/tools/resize-favicon-16) (Resize & Dimensions): Resize any photo or graphic directly to 16 × 16 px for Favicon 16×16.
+- [Favicon 32×32 Resizer](https://tools.arnzo.com/tools/resize-favicon-32) (Resize & Dimensions): Resize any photo or graphic directly to 32 × 32 px for Favicon 32×32.
+- [Apple Touch Icon 180×180 Resizer](https://tools.arnzo.com/tools/resize-apple-touch-icon) (Resize & Dimensions): Resize any photo or graphic directly to 180 × 180 px for Apple Touch Icon 180×180.
+- [PWA Manifest Icon 192×192 Resizer](https://tools.arnzo.com/tools/resize-pwa-192) (Resize & Dimensions): Resize any photo or graphic directly to 192 × 192 px for PWA Manifest Icon 192×192.
+- [PWA Manifest Icon 512×512 Resizer](https://tools.arnzo.com/tools/resize-pwa-512) (Resize & Dimensions): Resize any photo or graphic directly to 512 × 512 px for PWA Manifest Icon 512×512.
+- [Discord Profile Avatar Resizer](https://tools.arnzo.com/tools/resize-discord-avatar) (Resize & Dimensions): Resize any photo or graphic directly to 512 × 512 px for Discord Profile Avatar.
+- [Twitch Offline Banner Resizer](https://tools.arnzo.com/tools/resize-twitch-banner) (Resize & Dimensions): Resize any photo or graphic directly to 1200 × 480 px for Twitch Offline Banner.
+- [4K UHD Wallpaper Resizer](https://tools.arnzo.com/tools/resize-4k-uhd) (Resize & Dimensions): Resize any photo or graphic directly to 3840 × 2160 px for 4K UHD Wallpaper.
+- [Full HD 1080p Resizer](https://tools.arnzo.com/tools/resize-full-hd) (Resize & Dimensions): Resize any photo or graphic directly to 1920 × 1080 px for Full HD 1080p.
+- [HD 720p Resizer](https://tools.arnzo.com/tools/resize-hd-720p) (Resize & Dimensions): Resize any photo or graphic directly to 1280 × 720 px for HD 720p.
+- [Web Thumbnail Resizer](https://tools.arnzo.com/tools/resize-thumbnail-640) (Resize & Dimensions): Resize any photo or graphic directly to 640 × 360 px for Web Thumbnail.
+- [Passport Photo Square Resizer](https://tools.arnzo.com/tools/resize-passport-600) (Resize & Dimensions): Resize any photo or graphic directly to 600 × 600 px for Passport Photo Square.
+- [Square Product Thumb Resizer](https://tools.arnzo.com/tools/resize-square-500) (Resize & Dimensions): Resize any photo or graphic directly to 500 × 500 px for Square Product Thumb.
 - [WebP & AVIF Image Converter](https://tools.arnzo.com/tools/image-format-converter) (Format Conversion): Convert PNG, JPEG, WebP, and browser-decodable AVIF images to WebP or AVIF with adjustable quality. AVIF export requires browser encoder support.
+- [PNG to WebP Converter](https://tools.arnzo.com/tools/png-to-webp) (Format Conversion): Convert lossless PNG graphics into lightweight WebP files with alpha transparency.
+- [WebP to PNG Converter](https://tools.arnzo.com/tools/webp-to-png) (Format Conversion): Decode WebP images into universal lossless PNG files directly in your browser.
+- [PNG to JPEG Converter](https://tools.arnzo.com/tools/png-to-jpeg) (Format Conversion): Convert PNG images to JPEG with customizable background matte color for transparency.
+- [JPEG to PNG Converter](https://tools.arnzo.com/tools/jpeg-to-png) (Format Conversion): Convert JPEG photos into lossless PNG format with zero server upload.
+- [JPEG to WebP Converter](https://tools.arnzo.com/tools/jpeg-to-webp) (Format Conversion): Upgrade JPEG assets to modern WebP format for better compression efficiency.
+- [WebP to JPEG Converter](https://tools.arnzo.com/tools/webp-to-jpeg) (Format Conversion): Convert WebP images into widely compatible JPEG files with quality control.
+- [SVG to PNG Rasterizer](https://tools.arnzo.com/tools/svg-to-png) (Format Conversion): Render vector SVG files into crisp raster PNG images using HTML5 Canvas.
+- [SVG to WebP Converter](https://tools.arnzo.com/tools/svg-to-webp) (Format Conversion): Export SVG illustrations directly to compressed WebP assets in browser memory.
+- [SVG to JPEG Converter](https://tools.arnzo.com/tools/svg-to-jpeg) (Format Conversion): Rasterize SVG artwork into flat JPEG images with selectable background matte.
+- [GIF to PNG Converter](https://tools.arnzo.com/tools/gif-to-png) (Format Conversion): Extract and save static GIF frames as clean PNG images locally.
+- [GIF to WebP Converter](https://tools.arnzo.com/tools/gif-to-webp) (Format Conversion): Convert GIF frames to compact WebP images in one click.
+- [AVIF / Browser Image to PNG](https://tools.arnzo.com/tools/avif-to-png) (Format Conversion): Convert any browser-decodable image format (AVIF, BMP, ICO) into standard PNG.
 - [Image Filters & Adjustments](https://tools.arnzo.com/tools/image-filters-editor) (Filters & Transform): Apply grayscale, sepia, blur, brightness, contrast, rotation, and flip transforms locally.
+- [Sepia Photo Filter](https://tools.arnzo.com/tools/sepia-photo-filter) (Filters & Transform): Apply a warm vintage sepia tone filter to any image directly in browser memory.
+- [Invert Image Colors](https://tools.arnzo.com/tools/invert-image-colors) (Filters & Transform): Create a negative color inversion of any PNG, JPEG, or WebP image.
+- [Image Blur Tool](https://tools.arnzo.com/tools/blur-image-online) (Filters & Transform): Soften backgrounds or redact sensitive details using Gaussian Canvas blur.
+- [Image Brightness Adjuster](https://tools.arnzo.com/tools/image-brightness-adjuster) (Filters & Transform): Brighten underexposed photos or darken washed-out graphics locally.
+- [Image Contrast Enhancer](https://tools.arnzo.com/tools/image-contrast-enhancer) (Filters & Transform): Boost or soften tonal contrast on photos before downloading.
+- [Image Saturation Adjuster](https://tools.arnzo.com/tools/image-saturation-editor) (Filters & Transform): Tune color vibrancy and saturation from muted to vivid in real time.
+- [Rotate Image 90° Clockwise](https://tools.arnzo.com/tools/rotate-image-90) (Filters & Transform): Rotate sideways photos by 90, 180, or 270 degrees cleanly on Canvas.
+- [Rotate Image 180°](https://tools.arnzo.com/tools/rotate-image-180) (Filters & Transform): Flip upside-down images 180 degrees and export in PNG, JPEG, or WebP.
+- [Flip Image Horizontally (Mirror)](https://tools.arnzo.com/tools/flip-image-horizontal) (Filters & Transform): Mirror portraits, graphics, and icons horizontally with zero quality loss.
+- [Flip Image Vertically](https://tools.arnzo.com/tools/flip-image-vertical) (Filters & Transform): Flip images upside down vertically using HTML5 Canvas transforms.
+- [Crop Image to 16:9 Widescreen](https://tools.arnzo.com/tools/crop-image-16-9) (Filters & Transform): Center-crop any photo to a clean 16:9 widescreen aspect ratio.
+- [Crop Image to 1:1 Square](https://tools.arnzo.com/tools/crop-image-1-1) (Filters & Transform): Center-crop photos into exact 1:1 squares for avatars and product grids.
+- [Crop Image to 4:3 Classic](https://tools.arnzo.com/tools/crop-image-4-3) (Filters & Transform): Center-crop images to classic 4:3 display proportions locally.
+- [Crop Image to 9:16 Vertical](https://tools.arnzo.com/tools/crop-image-9-16) (Filters & Transform): Center-crop landscape or square photos into vertical 9:16 story framing.
 - [SVG Optimizer](https://tools.arnzo.com/tools/svg-optimizer) (Vector & SVG): Strip SVG comments, metadata, and editor namespaces to reduce file size.
 - [Images to PDF Converter](https://tools.arnzo.com/tools/images-to-pdf-converter) (PDF Studio): Combine JPG, PNG, and WebP images into a downloadable PDF.
 - [PDF to Images Exporter](https://tools.arnzo.com/tools/pdf-to-images-exporter) (PDF Studio): Render PDF pages into downloadable PNG or JPEG images locally.
@@ -1247,8 +1309,12 @@
 - [Artistic Rounded Dots SVG QR](https://tools.arnzo.com/tools/svg-qr-artistic-rounded-dots-finder-gen) (QR & Vector): Generate SVG QR codes with rounded dots, squircle eyes, and logo gap.
 - [Canvas Photo Palette Extractor](https://tools.arnzo.com/tools/canvas-color-palette-extractor-kmeans) (Color Tools): Extract top 5-12 dominant colors from photos locally on Canvas.
 
-### Developer & Code (429)
+### Developer & Code (433)
 - [JSON Formatter & Validator](https://tools.arnzo.com/tools/json-formatter) (JSON & Data): Pretty-print, minify, sort keys, and validate JSON payloads with syntax line/column error reporting.
+- [JSON Minifier](https://tools.arnzo.com/tools/json-minifier) (JSON & Data): Strip whitespace and newlines from JSON payloads for compact network transport.
+- [JSON Syntax Validator](https://tools.arnzo.com/tools/json-validator) (JSON & Data): Check JSON syntax accuracy and pinpoint exact character, line, and column errors.
+- [JSON Alphabetical Key Sorter](https://tools.arnzo.com/tools/json-key-sorter) (JSON & Data): Recursively sort all JSON object keys alphabetically for clean diffs and snapshots.
+- [JSON 4-Space Pretty Printer](https://tools.arnzo.com/tools/json-pretty-printer) (JSON & Data): Format dense JSON strings with clean 2-space, 4-space, or tab indentation.
 - [JSON Array to CSV Converter](https://tools.arnzo.com/tools/json-to-csv) (JSON & Data): Convert an array of JSON objects into RFC-4180 escaped CSV rows.
 - [CSV to JSON Converter](https://tools.arnzo.com/tools/csv-to-json) (JSON & Data): Parse CSV headers and rows into structured JSON arrays directly in your browser.
 - [JSON String Escaper](https://tools.arnzo.com/tools/json-escape) (JSON & Data): Escape quotes, newlines, and control characters into a valid JSON string literal.
@@ -2866,11 +2932,50 @@
 - [Indoor Cat RER/DER & Weight](https://tools.arnzo.com/tools/cat-calorie-rer-der-indoor-weight-loss) (Pet Care): Calculate daily kcal and wet+dry gram splits for indoor cats.
 - [High-Speed Rail vs Flight CO2](https://tools.arnzo.com/tools/flight-emissions-train-vs-plane-europe-us) (Global Travel): Compare door-to-door time and CO2e between high-speed rail and flight.
 
-### Text & Writing (60)
+### Text & Writing (99)
 - [Slug & SERP Snippet Previewer](https://tools.arnzo.com/tools/slug-serp-snippet-previewer) (SEO & Content): Generate clean URL slugs and preview Google-style search snippets with editable SEO titles and meta descriptions.
 - [Markdown & TOC Generator](https://tools.arnzo.com/tools/markdown-toc-generator) (Markdown & Documentation): Generate a Markdown table of contents from heading lines, with GitHub-style anchor slugs and a live preview.
 - [Side-by-Side Text Diff](https://tools.arnzo.com/tools/side-by-side-text-diff) (Text Comparison): Compare two text or code versions side by side, highlighting added, removed, and unchanged lines.
 - [Text Case & Counter](https://tools.arnzo.com/tools/text-case-counter) (Case & Metrics): Transform text between camelCase, snake_case, Title Case, and more with live word metrics.
+- [aLtErNaTiNg CaSe Converter](https://tools.arnzo.com/tools/alternating-case) (Case & Metrics): Toggle alternating uppercase and lowercase characters across text.
+- [Word & Character Counter](https://tools.arnzo.com/tools/word-counter) (Counting & Analysis): Count words, characters, spaces, lines, and estimated reading time live.
+- [Character & Limit Checker](https://tools.arnzo.com/tools/character-counter) (Counting & Analysis): Check exact character counts with and without spaces for social and meta limits.
+- [Line & Paragraph Counter](https://tools.arnzo.com/tools/line-counter) (Counting & Analysis): Count total lines, non-empty lines, and paragraphs in pasted text.
+- [Sentence Counter](https://tools.arnzo.com/tools/sentence-counter) (Counting & Analysis): Count sentences and inspect average words per sentence in prose.
+- [Article Reading Time Estimator](https://tools.arnzo.com/tools/reading-time-estimator) (Counting & Analysis): Estimate average reading duration at 200 words per minute.
+- [Speech & Script Duration Estimator](https://tools.arnzo.com/tools/speaking-time-estimator) (Counting & Analysis): Estimate voiceover or presentation duration at 135 words per minute.
+- [Word Frequency Analyzer](https://tools.arnzo.com/tools/word-frequency-counter) (Counting & Analysis): Rank the most repeated words inside an article or transcript.
+- [SEO Keyword Density Checker](https://tools.arnzo.com/tools/keyword-density-checker) (Counting & Analysis): Measure top term percentages and word distribution for on-page SEO.
+- [Unique Vocabulary Counter](https://tools.arnzo.com/tools/unique-word-counter) (Counting & Analysis): Count distinct unique words vs total word occurrences.
+- [Text Complexity & Length Stats](https://tools.arnzo.com/tools/readability-metrics) (Counting & Analysis): Inspect average word length, sentence count, and character density.
+- [Remove Duplicate Lines](https://tools.arnzo.com/tools/remove-duplicate-lines) (Line Utilities): Deduplicate repeated lines in lists while preserving original order.
+- [Sort Lines A–Z](https://tools.arnzo.com/tools/sort-lines-az) (Line Utilities): Sort text lines alphabetically ascending in one click.
+- [Sort Lines Z–A](https://tools.arnzo.com/tools/sort-lines-za) (Line Utilities): Sort text lines alphabetically descending in reverse order.
+- [Sort Lines by Length](https://tools.arnzo.com/tools/sort-lines-length) (Line Utilities): Order lines from shortest to longest character count.
+- [Reverse Line Order](https://tools.arnzo.com/tools/reverse-lines-order) (Line Utilities): Flip a multi-line list from bottom to top cleanly.
+- [Randomize / Shuffle Lines](https://tools.arnzo.com/tools/shuffle-lines) (Line Utilities): Shuffle list items randomly using Fisher-Yates randomization.
+- [Remove Blank / Empty Lines](https://tools.arnzo.com/tools/remove-empty-lines) (Line Utilities): Strip blank or whitespace-only lines from pasted text.
+- [Trim & Collapse Extra Spaces](https://tools.arnzo.com/tools/trim-whitespace) (Line Utilities): Remove leading/trailing whitespace and collapse repeated spaces.
+- [Add Line Numbers](https://tools.arnzo.com/tools/add-line-numbers) (Line Utilities): Prefix every line with sequential 1-based line numbers.
+- [Reverse Text Characters](https://tools.arnzo.com/tools/reverse-text) (String Transforms): Reverse an entire string character-by-character.
+- [Reverse Word Order](https://tools.arnzo.com/tools/reverse-words) (String Transforms): Reverse the sequence of words while keeping each word spelled forward.
+- [Extract Unique Word List](https://tools.arnzo.com/tools/extract-unique-words) (String Transforms): Output a clean sorted list of unique words from any document.
+- [Join Lines with Commas](https://tools.arnzo.com/tools/join-lines-comma) (Line Utilities): Collapse multi-line lists into a single comma-separated string.
+- [Split Comma List to Lines](https://tools.arnzo.com/tools/split-comma-to-lines) (Line Utilities): Break comma-separated strings into clean one-item-per-line lists.
+- [Convert Tabs to 2 Spaces](https://tools.arnzo.com/tools/tabs-to-spaces) (String Transforms): Replace hard tab characters with consistent 2-space indentation.
+- [Convert 2/4 Spaces to Tabs](https://tools.arnzo.com/tools/spaces-to-tabs) (String Transforms): Convert leading spaces cleanly into tab indentation.
+- [Strip Punctuation Marks](https://tools.arnzo.com/tools/strip-punctuation) (String Transforms): Remove punctuation symbols while keeping letters, numbers, and spaces.
+- [Keep Alphanumeric Only](https://tools.arnzo.com/tools/keep-alphanumeric) (String Transforms): Strip all special characters and leave only letters, digits, and spaces.
+- [Remove All Digits from Text](https://tools.arnzo.com/tools/remove-numbers-text) (String Transforms): Strip numeric digits (0–9) cleanly from text content.
+- [Extract Numbers from Text](https://tools.arnzo.com/tools/extract-numbers-text) (String Transforms): Extract every integer and decimal number found in pasted text.
+- [Lorem Ipsum Paragraph Generator](https://tools.arnzo.com/tools/lorem-ipsum-paragraphs) (Generators): Generate clean placeholder prose paragraphs for UI and print layouts.
+- [Lorem Ipsum Sentence Generator](https://tools.arnzo.com/tools/lorem-ipsum-sentences) (Generators): Generate short placeholder sentences for cards, headings, and mockups.
+- [Palindrome Checker](https://tools.arnzo.com/tools/palindrome-checker) (String Transforms): Check whether a word or phrase reads identically forward and backward.
+- [Anagram Pair Checker](https://tools.arnzo.com/tools/anagram-checker) (String Transforms): Check if two lines or phrases are exact anagrams of each other.
+- [Wrap Lines in Quotes](https://tools.arnzo.com/tools/prefix-quote-lines) (Line Utilities): Wrap each line in double quotes for SQL IN clauses or JSON arrays.
+- [Convert Lines to Markdown Bullets](https://tools.arnzo.com/tools/bullet-list-formatter) (Line Utilities): Prefix every non-empty line with clean Markdown "- " bullets.
+- [Normalize Line Endings (LF)](https://tools.arnzo.com/tools/normalize-line-endings) (String Transforms): Convert CRLF (\r\n) Windows line breaks into clean Unix LF (\n).
+- [Word Wrap Text at 80 Columns](https://tools.arnzo.com/tools/wrap-text-80) (Line Utilities): Wrap long prose lines cleanly at 80-character boundaries.
 - [Markdown to HTML Preview](https://tools.arnzo.com/tools/markdown-to-html-preview) (Markdown & Docs): Convert Markdown to XSS-sanitized HTML with instant preview and export.
 - [BibTeX Citation Formatter](https://tools.arnzo.com/tools/bibtex-formatter) (Academic & Citations): Format and validate .bib BibTeX citation entries cleanly in-browser.
 - [PDF Text Extractor & Reader](https://tools.arnzo.com/tools/pdf-text-extractor-reader) (PDF Studio): Extract selectable plain text from local PDF files.
@@ -2928,7 +3033,7 @@
 - [Markdown Checklist % Tracker](https://tools.arnzo.com/tools/markdown-github-task-list-progress-calc) (Markdown): Parse - [x] / - [ ] Markdown checklists for completion % and sorting.
 - [BibTeX to APA 7th / IEEE / MD](https://tools.arnzo.com/tools/markdown-academic-bibtex-apa-ieee-cite) (Academic): Format BibTeX entries locally into APA 7th, IEEE, Chicago, and MD.
 
-### Color & CSS (74)
+### Color & CSS (108)
 - [HEX to RGB Color Converter](https://tools.arnzo.com/tools/hex-to-rgb) (Color Converters): Convert CSS HEX codes (#38BDF8) into RGB values and CSS rgb() syntax.
 - [RGB to HEX Color Converter](https://tools.arnzo.com/tools/rgb-to-hex) (Color Converters): Convert Red, Green, Blue (0–255) channels into uppercase HEX codes.
 - [HEX to HSL Color Converter](https://tools.arnzo.com/tools/hex-to-hsl) (Color Converters): Convert HEX colors into Hue, Saturation, and Lightness (HSL) values.
@@ -2945,6 +3050,40 @@
 - [Random Harmonic Color Palette](https://tools.arnzo.com/tools/random-palette-gen) (Color Converters): Generate curated 5-color harmonies and copy their HEX codes in one click.
 - [CSS Named Color to HEX Lookup](https://tools.arnzo.com/tools/css-named-colors) (Color Converters): Convert standard CSS color names (coral, slateblue, teal) to HEX and RGB.
 - [WCAG Color Contrast Checker](https://tools.arnzo.com/tools/wcag-contrast-checker) (Accessibility & Palettes): Check foreground/background contrast ratios for WCAG AA and AAA compliance.
+- [WCAG AAA High-Contrast Validator](https://tools.arnzo.com/tools/wcag-aaa-validator) (Accessibility & Palettes): Verify strict 7:1 normal text and 4.5:1 large text accessibility ratios.
+- [Color Tints (Lighter) Scale Generator](https://tools.arnzo.com/tools/color-tints-generator) (Accessibility & Palettes): Generate progressive lighter tint steps from any base brand HEX color.
+- [Color Shades (Darker) Scale Generator](https://tools.arnzo.com/tools/color-shades-generator) (Accessibility & Palettes): Generate progressive darker shade steps for hover and active UI states.
+- [Complementary Color Finder](https://tools.arnzo.com/tools/complementary-colors) (Accessibility & Palettes): Find the exact 180° opposite complementary hue for any color.
+- [Analogous Color Palette Builder](https://tools.arnzo.com/tools/analogous-palette) (Accessibility & Palettes): Generate ±30° analogous color harmonies from a primary brand hue.
+- [Triadic Color Scheme Generator](https://tools.arnzo.com/tools/triadic-palette) (Accessibility & Palettes): Calculate 120° balanced triadic accent colors from any HEX value.
+- [Split-Complementary Color Finder](https://tools.arnzo.com/tools/split-complementary) (Accessibility & Palettes): Build high-contrast split-complementary palettes (150° / 210°).
+- [10-Step Monochromatic Tailwind Scale](https://tools.arnzo.com/tools/monochromatic-scale) (Accessibility & Palettes): Generate a 50–950 monochromatic color ramp from a single anchor color.
+- [WCAG Relative Luminance Calculator](https://tools.arnzo.com/tools/relative-luminance-calc) (Accessibility & Palettes): Compute exact W3C relative luminance (0 to 1) for any sRGB color.
+- [CSS Box Shadow Generator](https://tools.arnzo.com/tools/css-box-shadow) (CSS Generators): Design layered CSS box shadows visually and copy production CSS rules.
+- [CSS Text Shadow Generator](https://tools.arnzo.com/tools/css-text-shadow) (CSS Generators): Configure horizontal, vertical, blur, and color for CSS text-shadow.
+- [CSS Linear Gradient Generator](https://tools.arnzo.com/tools/css-linear-gradient) (CSS Generators): Build multi-stop linear gradients with angle control and live preview.
+- [CSS Radial Gradient Generator](https://tools.arnzo.com/tools/css-radial-gradient) (CSS Generators): Create smooth radial glow gradients and copy ready CSS backgrounds.
+- [CSS Border Radius Generator](https://tools.arnzo.com/tools/css-border-radius) (CSS Generators): Adjust uniform or per-corner border radii and copy exact CSS rules.
+- [CSS Glassmorphism Backdrop Generator](https://tools.arnzo.com/tools/css-glassmorphism) (CSS Generators): Tune backdrop-filter blur, surface opacity, and border alpha cleanly.
+- [CSS clamp() Fluid Typography](https://tools.arnzo.com/tools/css-clamp-calculator) (Typography & Units): Calculate responsive CSS clamp(min, preferred, max) rules between viewport widths.
+- [PX to REM Converter](https://tools.arnzo.com/tools/px-to-rem) (Typography & Units): Convert pixel measurements to rem units using customizable root font size (default 16px).
+- [REM to PX Converter](https://tools.arnzo.com/tools/rem-to-px) (Typography & Units): Convert CSS rem units back into exact pixels for any root font size.
+- [PX to EM Converter](https://tools.arnzo.com/tools/px-to-em) (Typography & Units): Convert pixels to relative em units from parent element font size.
+- [EM to PX Converter](https://tools.arnzo.com/tools/em-to-px) (Typography & Units): Convert CSS em values into computed pixel dimensions.
+- [PX to PT (Print Points) Converter](https://tools.arnzo.com/tools/px-to-pt) (Typography & Units): Convert CSS pixels (96 DPI) to typographic points (72 DPI).
+- [PT to PX Converter](https://tools.arnzo.com/tools/pt-to-px) (Typography & Units): Convert print typographic points (pt) into CSS pixels (px).
+- [PX to VW Viewport Width Converter](https://tools.arnzo.com/tools/px-to-vw) (Typography & Units): Convert fixed pixel widths into responsive viewport-width (vw) percentages.
+- [VW to PX Viewport Converter](https://tools.arnzo.com/tools/vw-to-px) (Typography & Units): Calculate exact pixel size of a vw unit at any target viewport width.
+- [CSS aspect-ratio & Padding Hack](https://tools.arnzo.com/tools/css-aspect-ratio-box) (CSS Generators): Generate modern CSS aspect-ratio rules and legacy percentage padding ratios.
+- [CSS Border Triangle Generator](https://tools.arnzo.com/tools/css-triangle-gen) (CSS Generators): Generate pure CSS border triangles pointing up, down, left, or right.
+- [CSS Grid Columns Helper](https://tools.arnzo.com/tools/css-grid-columns) (CSS Generators): Build responsive repeat() or minmax() CSS Grid track definitions.
+- [CSS Flexbox Alignment Helper](https://tools.arnzo.com/tools/css-flex-layout) (CSS Generators): Configure flex-direction, justify-content, align-items, and gap CSS.
+- [CSS Filter Property Builder](https://tools.arnzo.com/tools/css-filter-builder) (CSS Generators): Combine blur, brightness, contrast, grayscale, and hue-rotate CSS filters.
+- [CSS Custom Scrollbar Generator](https://tools.arnzo.com/tools/css-scrollbar-styler) (CSS Generators): Generate webkit and standard scrollbar-color CSS rules for dark themes.
+- [CSS Fade & Slide Keyframe Helper](https://tools.arnzo.com/tools/css-keyframe-fade) (CSS Generators): Generate compositor-safe transform/opacity @keyframes CSS snippets.
+- [CSS 2D Transform Builder](https://tools.arnzo.com/tools/css-transform-builder) (CSS Generators): Preview translate, scale, rotate, and skew transforms and copy CSS.
+- [Dark Mode Surface Contrast Helper](https://tools.arnzo.com/tools/dark-surface-delta) (Accessibility & Palettes): Check brightness delta between background and elevated card hex colors.
+- [Tailwind Hex & Opacity Helper](https://tools.arnzo.com/tools/tailwind-arbitrary-color) (CSS Generators): Generate Tailwind v4 color/opacity utility classes from any HEX color.
 - [CSS Glassmorphism Generator](https://tools.arnzo.com/tools/css-glassmorphism-generator) (CSS Effects): Design frosted-glass backdrop-filter CSS cards with live output.
 - [CSS Box-Shadow Layer Maker](https://tools.arnzo.com/tools/css-box-shadow-layer-maker) (CSS Effects): Build multi-layer smooth CSS box-shadow rules locally.
 - [CSS Grid Layout Builder](https://tools.arnzo.com/tools/css-grid-layout-builder) (CSS Layout): Configure CSS Grid columns, rows, and gaps with copyable code.
@@ -3004,8 +3143,22 @@
 - [CSS Subgrid Card Alignment](https://tools.arnzo.com/tools/css-subgrid-card-alignment-playground) (CSS Grid): Visual builder for grid-template-rows: subgrid aligned card rows.
 - [CSS conic-gradient() Designer](https://tools.arnzo.com/tools/css-conic-gradient-pie-color-wheel-gen) (CSS Gradients): Design multi-stop CSS conic-gradient pie charts and color wheels.
 
-### Security (135)
+### Security (150)
 - [Secure Password Generator](https://tools.arnzo.com/tools/secure-password-generator) (Passwords & Keys): Generate high-entropy passwords locally using Web Crypto API random generation.
+- [16-Character Strong Password](https://tools.arnzo.com/tools/strong-16-char-password) (Passwords & Keys): Generate 16-character mixed-case passwords with numbers and symbols.
+- [32-Character Enterprise Password](https://tools.arnzo.com/tools/enterprise-32-char-password) (Passwords & Keys): Generate 32-character high-entropy passwords for cloud and admin vaults.
+- [64-Character Master Secret](https://tools.arnzo.com/tools/master-64-char-key) (Passwords & Keys): Generate maximum-length 64-character secrets locally via SubtleCrypto/PRNG.
+- [Readable Passphrase Generator](https://tools.arnzo.com/tools/passphrase-generator) (Passwords & Keys): Generate memorable multi-word hyphenated passphrases with Web Crypto randomness.
+- [Random Numeric PIN Generator](https://tools.arnzo.com/tools/pin-code-generator) (Passwords & Keys): Generate unbiased numeric PIN codes (4, 6, or 8 digits) in browser memory.
+- [4-Digit PIN Code Generator](https://tools.arnzo.com/tools/pin-4-digit) (Passwords & Keys): Quickly generate random 4-digit PIN codes with zero server tracking.
+- [6-Digit Security Code Generator](https://tools.arnzo.com/tools/pin-6-digit) (Passwords & Keys): Generate random 6-digit verification or lock codes locally.
+- [Wi-Fi WPA2 / WPA3 Key Generator](https://tools.arnzo.com/tools/wifi-wpa2-key) (Passwords & Keys): Generate 24-character unambiguous Wi-Fi router passkeys locally.
+- [API Key & Bearer Token Generator](https://tools.arnzo.com/tools/api-bearer-token) (Passwords & Keys): Generate URL-safe cryptographic API tokens and secret keys locally.
+- [256-Bit Hex Encryption Key](https://tools.arnzo.com/tools/hex-256-secret) (Passwords & Keys): Generate 64-character (256-bit) hexadecimal keys for AES or HMAC signing.
+- [Base64 Secret Key Generator](https://tools.arnzo.com/tools/base64-secret-key) (Passwords & Keys): Generate random 32-byte Base64 secrets for session cookies and JWT signing.
+- [JWT HS256 Secret Generator](https://tools.arnzo.com/tools/jwt-signing-secret) (Passwords & Keys): Create strong local HS256/HS512 signing secrets for development environments.
+- [Database Password Generator](https://tools.arnzo.com/tools/db-password-gen) (Passwords & Keys): Generate SQL-safe passwords excluding quotes and ambiguous glyphs.
+- [Batch Password List Generator](https://tools.arnzo.com/tools/bulk-password-gen) (Passwords & Keys): Generate 5 high-entropy passwords simultaneously with one-click copy.
 - [UUID v4 Generator](https://tools.arnzo.com/tools/uuid-v4-generator) (Identifiers): Generate cryptographically random RFC 4122 version 4 UUIDs via crypto.randomUUID.
 - [ULID Sortable ID Generator](https://tools.arnzo.com/tools/ulid-generator) (Identifiers): Generate timestamp-ordered 26-character Crockford Base32 ULIDs locally.
 - [NanoID URL-Safe ID Generator](https://tools.arnzo.com/tools/nanoid-generator) (Identifiers): Generate compact 21-character URL-safe NanoID strings using Web Crypto.
@@ -3025,6 +3178,7 @@
 - [RFC 9116 security.txt Generator](https://tools.arnzo.com/tools/security-txt-gen) (Auditing & Privacy): Create a standard /.well-known/security.txt disclosure policy file.
 - [CORS Policy Header Generator](https://tools.arnzo.com/tools/cors-header-helper) (Auditing & Privacy): Generate safe Access-Control-Allow-* header snippets for APIs.
 - [Browser Web Crypto Capability Check](https://tools.arnzo.com/tools/web-crypto-test) (Auditing & Privacy): Verify browser CSPRNG (getRandomValues) and SubtleCrypto availability.
+- [.env File Secret Redactor](https://tools.arnzo.com/tools/env-secret-masker) (Auditing & Privacy): Mask secret values in .env configs while keeping variable names intact.
 - [JWT Expiration (exp) Checker](https://tools.arnzo.com/tools/jwt-expiry-checker) (Auditing & Privacy): Decode JWT exp/iat timestamps locally to check whether a token is expired.
 - [HTTP Basic Auth Header Encoder](https://tools.arnzo.com/tools/basic-auth-header) (Auditing & Privacy): Encode username:password into a Base64 Authorization: Basic header locally.
 - [Constant-Time String Comparator](https://tools.arnzo.com/tools/hmac-verify-helper) (Auditing & Privacy): Compare two hashes or signatures cleanly to check exact equality.

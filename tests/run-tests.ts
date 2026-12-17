@@ -30,8 +30,8 @@ function test(name: string, fn: () => void) {
 }
 
 // 1. Master Inventory & Lifecycle Tests
-test('PUBLISHED_TOOLS contains 3,000 tools and zero PLANNED/DEPRECATED entries', () => {
-  assert.equal(PUBLISHED_TOOLS.length, 3000);
+test('PUBLISHED_TOOLS contains 3,154 tools and zero PLANNED/DEPRECATED entries', () => {
+  assert.equal(PUBLISHED_TOOLS.length, 3154);
   assert.equal(PLANNED_TOOLS.length, 800);
   for (const t of PUBLISHED_TOOLS) {
     assert.ok(t.status === 'READY' || t.status === 'PUBLISHED');
