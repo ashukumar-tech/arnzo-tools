@@ -30,3 +30,5 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
 
   return context.next();
 }
+
+export const onRequestHead = onRequestGet;

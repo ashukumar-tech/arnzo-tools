@@ -1,6 +1,6 @@
 # ARNZO Tools — Master Tool Inventory & Gap Analysis Report
 
-- **Master Schema Capacity**: 3,800 entries (3,000 `PUBLISHED`, 800 `PLANNED`)
+- **Master Schema Capacity**: 3,954 entries (3,154 `PUBLISHED`, 800 `PLANNED`)
 - **Publicly Exposed Categories**: 9
 - **Business & Operations Sector Coverage**: 298 sectors (947 published client-side tools live)
 - **Duplicate IDs / Slugs / Engine Bindings**: 0 / 0 / 0
@@ -12,13 +12,13 @@
 | --- | ---: | --- |
 | Audio & Video | 84 | Client-side browser execution |
 | Business & Operations | 947 | Client-side browser execution |
-| Image | 87 | Client-side browser execution |
-| Developer & Code | 429 | Client-side browser execution |
+| Image | 149 | Client-side browser execution |
+| Developer & Code | 433 | Client-side browser execution |
 | Converters | 67 | Client-side browser execution |
 | Calculators | 1117 | Client-side browser execution |
-| Text & Writing | 60 | Client-side browser execution |
-| Color & CSS | 74 | Client-side browser execution |
-| Security | 135 | Client-side browser execution |
+| Text & Writing | 99 | Client-side browser execution |
+| Color & CSS | 108 | Client-side browser execution |
+| Security | 150 | Client-side browser execution |
 
 ## Business & Operations Sector Distribution (20 Sectors)
 
@@ -325,6 +325,6 @@
 
 ## Audit Findings & Gap Resolution
 
-1. **Published vs. planned scope**: 3,000 tools are present in the public registry; 800 records remain roadmap-only and are not counted as published tools.
+1. **Published vs. planned scope**: 3,154 tools are present in the public registry; 800 records remain roadmap-only and are not counted as published tools.
 2. **Duplicate functionality check**: 0 duplicate engine:presetKey bindings were detected among published tools.
 3. **Lifecycle governance**: Planned roadmap records are excluded from public routing, search, and sitemap generation; only READY/PUBLISHED records are exposed.
