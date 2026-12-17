@@ -3,7 +3,7 @@
  *
  * Security & privacy design:
  * - Uses Cloudflare Web Analytics cookieless beacon (defaults to arnzo.com zone token or VITE_CF_ANALYTICS_TOKEN).
- * - Connects Google Tag Manager (GTM-T7P9GJ44 or VITE_GTM_ID) without unsafe-inline scripts.
+ * - Connects Google Tag Manager (GTM-TK4CFCKW or VITE_GTM_ID) without unsafe-inline scripts.
  * - Optional GA4 activates strictly when `VITE_GA_MEASUREMENT_ID` is set to a valid `G-...` ID.
  * - Never collects tool inputs, filenames, or PII.
  */
@@ -11,7 +11,7 @@ const CF_TOKEN_PATTERN = /^[a-f0-9]{16,64}$/i;
 const GA_ID_PATTERN = /^G-[A-Z0-9]+$/i;
 const GTM_ID_PATTERN = /^GTM-[A-Z0-9]+$/i;
 const DEFAULT_CF_BEACON_TOKEN = 'a4a5df9c0d52412a8e75a65a7957cf82';
-const DEFAULT_GTM_ID = 'GTM-T7P9GJ44';
+const DEFAULT_GTM_ID = 'GTM-TK4CFCKW';
 
 declare global {
   interface Window {
