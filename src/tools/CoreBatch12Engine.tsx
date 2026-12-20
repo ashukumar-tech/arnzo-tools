@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { AUDIO_VIDEO_CALC_IDS, AudioVideoCalcStudio } from '@/src/tools/AudioVideoCalcStudio';
 import {
   calcBloomFilter,
   calcCarnotEfficiency,
@@ -11,6 +12,9 @@ import {
 
 export function CoreBatch12Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (AUDIO_VIDEO_CALC_IDS.has(key)) {
+    return <AudioVideoCalcStudio tool={tool} />;
+  }
   const [a, setA] = useState('80');
   const [b, setB] = useState('10');
   const [c, setC] = useState('90');

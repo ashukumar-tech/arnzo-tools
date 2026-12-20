@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { AUDIO_VIDEO_CALC_IDS, AudioVideoCalcStudio } from '@/src/tools/AudioVideoCalcStudio';
 import {
   calcBeerLambert,
   calcCapmReturn,
@@ -10,6 +11,9 @@ import {
 
 export function CoreBatch17Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (AUDIO_VIDEO_CALC_IDS.has(key)) {
+    return <AudioVideoCalcStudio tool={tool} />;
+  }
   const [a, setA] = useState('270');
   const [b, setB] = useState('300');
   const [c, setC] = useState('15');

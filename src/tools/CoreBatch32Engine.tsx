@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { ToolDefinition } from '@/src/types/tool';
 import { AUDIO_DSP_TOOL_IDS, AudioDspWorkbench } from '@/src/tools/AudioDspWorkbench';
+import { AUDIO_VIDEO_CALC_IDS, AudioVideoCalcStudio } from '@/src/tools/AudioVideoCalcStudio';
 import {
   calcCreditCardAdbFinanceCharge,
   calcKarvonenHrZones,
@@ -18,6 +19,9 @@ export const CoreBatch32Engine: React.FC<CoreBatch32EngineProps> = ({ tool, pres
   const activeKey = tool?.presetKey || tool?.id || presetKey;
   if (tool && AUDIO_DSP_TOOL_IDS.has(activeKey)) {
     return <AudioDspWorkbench tool={tool} />;
+  }
+  if (tool && AUDIO_VIDEO_CALC_IDS.has(activeKey)) {
+    return <AudioVideoCalcStudio tool={tool} />;
   }
   presetKey = activeKey;
   const [valA, setValA] = useState<number>(100);

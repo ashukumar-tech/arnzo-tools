@@ -940,7 +940,21 @@ function buildDomainFaqs(tool: ToolDefinition, info: EngineRuntimeMeta): ToolFAQ
 }
 
 export function hydrateToolDetails(tool: ToolDefinition): HydratedToolDetails {
-  const info = getEngineRuntimeInfo(tool.engine);
+  const baseInfo = getEngineRuntimeInfo(tool.engine);
+  const isGenericCoreBatch =
+    tool.category === 'Audio & Video' &&
+    tool.engine !== 'audio-suite' &&
+    tool.engine !== 'video-suite' &&
+    tool.engine !== 'tts-suite';
+  const info = isGenericCoreBatch
+    ? {
+        ...baseInfo,
+        runtime:
+          'Web Audio API (AudioContext / OfflineAudioContext), MediaRecorder, and deterministic acoustic/media math',
+        privacy:
+          'Audio, video, and acoustic parameters stay in local browser memory with zero server uploads.',
+      }
+    : baseInfo;
   const converterDynamic = buildConverterDynamicDetails(tool);
   const businessDynamic = buildBusinessDynamicDetails(tool);
   const imageDynamic =

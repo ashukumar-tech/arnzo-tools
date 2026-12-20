@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import type { ToolDefinition } from '@/src/types/tool';
+import { AUDIO_VIDEO_CALC_IDS, AudioVideoCalcStudio } from '@/src/tools/AudioVideoCalcStudio';
 import {
   calcChilledWaterGpm,
   calcCyclingTss,
@@ -8,10 +10,16 @@ import {
 } from '@/src/utils/coreBatch29Logic';
 
 interface CoreBatch29EngineProps {
+  tool?: ToolDefinition;
   presetKey?: string;
 }
 
-export const CoreBatch29Engine: React.FC<CoreBatch29EngineProps> = ({ presetKey = '' }) => {
+export const CoreBatch29Engine: React.FC<CoreBatch29EngineProps> = ({ tool, presetKey = '' }) => {
+  const activeKey = tool?.presetKey || tool?.id || presetKey;
+  if (tool && AUDIO_VIDEO_CALC_IDS.has(activeKey)) {
+    return <AudioVideoCalcStudio tool={tool} />;
+  }
+  presetKey = activeKey;
   const [valA, setValA] = useState<number>(100);
   const [valB, setValB] = useState<number>(50);
   const [valC, setValC] = useState<number>(20);

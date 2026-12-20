@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { AUDIO_VIDEO_CALC_IDS, AudioVideoCalcStudio } from '@/src/tools/AudioVideoCalcStudio';
 import {
   calcAttendance75,
   calcDewPoint,
@@ -12,6 +13,9 @@ import {
 
 export function CoreBatch11Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (AUDIO_VIDEO_CALC_IDS.has(key)) {
+    return <AudioVideoCalcStudio tool={tool} />;
+  }
   const [a, setA] = useState('50');
   const [b, setB] = useState('2.8');
   const [output, setOutput] = useState('');

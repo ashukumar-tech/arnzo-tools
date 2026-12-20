@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { AUDIO_VIDEO_INTERACTIVE_IDS, AudioVideoInteractiveStudio } from '@/src/tools/AudioVideoInteractiveStudio';
 import {
   calcHouseFlip70,
   calcLatencyPercentiles,
@@ -11,6 +12,9 @@ import {
 
 export function CoreBatch14Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (AUDIO_VIDEO_INTERACTIVE_IDS.has(key)) {
+    return <AudioVideoInteractiveStudio tool={tool} />;
+  }
   const [a, setA] = useState('25');
   const [b, setB] = useState('5');
   const [c, setC] = useState('10');
