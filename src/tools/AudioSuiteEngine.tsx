@@ -86,8 +86,8 @@ export default function AudioSuiteEngine({ tool }: ToolEngineProps) {
 
   return <section className={panel}>
     <div><h2 className="text-sm font-semibold text-white">{tool.name}</h2><p className="mt-1 text-xs text-[#A3A3A3]">Local audio decoding · No upload</p></div>
-    <label className="block text-xs text-[#A3A3A3]">Choose an audio file
-      <input className={field + ' mt-2'} type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac" onChange={analyze} />
+    <label className="block text-xs text-[#A3A3A3]">Choose an audio or video file
+      <input className={field + ' mt-2'} type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.wma,.aiff,.aif,.alac,.amr,.ac3,.webm,.weba,.caf,.mp4,.mov,.mkv,.avi,.flv,.wmv,.m4v,.3gp,.ts,.mts,.ogv" onChange={analyze} />
     </label>
     {file && <p className="text-xs text-[#A3A3A3] break-all">{file.name} · {(file.size / 1048576).toFixed(2)} MB</p>}
     {busy && <p className="text-sm text-[#F5F5F5]">Decoding…</p>}

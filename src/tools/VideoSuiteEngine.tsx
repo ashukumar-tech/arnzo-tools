@@ -95,8 +95,8 @@ export default function VideoSuiteEngine({ tool }: ToolEngineProps) {
         </div>
         {!isDimensionTool && (
           <>
-            <label className="block text-xs font-medium text-[#A3A3A3]">Choose a video file</label>
-            <input className={field} type="file" accept="video/*" onChange={handleFile} />
+            <label className="block text-xs font-medium text-[#A3A3A3]">Choose a video file (MP4, MOV, MKV, WebM, AVI, FLV, WMV, M4V, 3GP, TS, OGV)</label>
+            <input className={field} type="file" accept="video/*,.mp4,.mov,.mkv,.webm,.avi,.flv,.wmv,.m4v,.3gp,.3g2,.ts,.mts,.m2ts,.ogv,.mpg,.mpeg,.vob" onChange={handleFile} />
             {file && <p className="text-xs text-[#A3A3A3] break-all">{file.name} · {(file.size / 1024 / 1024).toFixed(2)} MB</p>}
             {sourceUrl && (
               <video

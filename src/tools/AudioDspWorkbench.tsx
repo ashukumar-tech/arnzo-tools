@@ -772,15 +772,15 @@ export function AudioDspWorkbench({ tool }: { tool: ToolDefinition }) {
       <div>
         <h2 className="text-sm font-semibold text-white">{tool.name}</h2>
         <p className="mt-1 text-xs text-[#A3A3A3]">
-          Upload MP3, WAV, M4A, OGG, or FLAC · Edit, split, process &amp; export WAV locally in your browser
+          Upload MP3, WAV, M4A, AAC, OGG, FLAC, OPUS, AIFF, WMA, or Video (MP4, MOV, MKV, WebM, AVI) · Edit, split, process &amp; export WAV locally in your browser
         </p>
       </div>
 
       <label className="block text-xs text-[#A3A3A3]">
-        Select local audio file
+        Select local audio or video file
         <input
           type="file"
-          accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm"
+          accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.wma,.aiff,.aif,.alac,.amr,.ac3,.webm,.weba,.caf,.mp4,.mov,.mkv,.avi,.flv,.wmv,.m4v,.3gp,.ts,.mts,.ogv"
           onChange={handleFileChange}
           className={FIELD + ' mt-1.5'}
         />
