@@ -40,7 +40,7 @@ export function CoreBatch7Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'ev-charging-cost-time-calculator') setOutput(JSON.stringify(calcEvCharging(nA || 40, nB || 7.2, nC || 8), null, 2));
       else if (key === 'base-n-arbitrary-radix-converter') setOutput(`Base-10: ${Math.floor(nA)}\nBase-16: ${Math.floor(nA).toString(16)}\nBase-36: ${Math.floor(nA).toString(36)}`);
       else if (key === 'git-command-builder-reference') setOutput('git rebase -i HEAD~3\ngit reset --soft HEAD~1\ngit worktree add ../hotfix main');
-      else setOutput(`${tool.name}: Computed locally for (${nA}, ${nB}, ${nC}).`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }

@@ -28,7 +28,7 @@ export function CoreBatch18Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'centrifuge-rpm-rcf-gforce-converter') setOutput(`RCF: ${rpmToRcfG(nA || 4000, nB || 10)} x g`);
       else if (key === 'collatz-conjecture-hailstone-sequence') setOutput(JSON.stringify(collatzSteps(Math.max(1, Math.floor(nA || 27))), null, 2));
       else if (key === 'rocket-tsiolkovsky-delta-v-isp-calc') setOutput(JSON.stringify(calcTsiolkovskyDeltaV(nA || 300, nC || 1000, nB || 200), null, 2));
-      else setOutput(`${tool.name}: Executed 100% locally in browser for (${a}, ${b}, ${c}).`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }

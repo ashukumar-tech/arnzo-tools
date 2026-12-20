@@ -26,7 +26,7 @@ export function CoreBatch17Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'capm-cost-of-equity-beta-alpha-calc') setOutput(JSON.stringify(calcCapmReturn(nA || 4, nB || 1.2, nC || 10), null, 2));
       else if (key === 'beer-lambert-absorbance-transmittance') setOutput(JSON.stringify(calcBeerLambert(nA || 50), null, 2));
       else if (key === 'golden-ratio-fibonacci-spiral-proportion') setOutput(JSON.stringify(calcGoldenRatio(nA || 100), null, 2));
-      else setOutput(`${tool.name}: Executed 100% locally in browser for (${a}, ${b}, ${c}).`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }

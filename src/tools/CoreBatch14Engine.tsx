@@ -31,7 +31,7 @@ export function CoreBatch14Engine({ tool }: { tool: ToolDefinition }) {
         const nums = a.split(/[\s,]+/).map(Number).filter((n) => !Number.isNaN(n));
         setOutput(JSON.stringify(calcLatencyPercentiles(nums), null, 2));
       } else {
-        setOutput(`${tool.name}: Executed 100% locally in browser for (${a}, ${b}, ${c}).`);
+        setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));

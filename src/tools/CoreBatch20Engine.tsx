@@ -26,7 +26,7 @@ export function CoreBatch20Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'gst-late-interest-section-50-net-cash') setOutput(JSON.stringify(calcGstSec50Interest(nA, nB, 18), null, 2));
       else if (key === 'steps-to-calories-distance-km-miles') setOutput(JSON.stringify(calcStepsToCalories(nA || 10000, nB || 70), null, 2));
       else if (key === 'json-canonicalization-rfc8785-jcs-fmt') setOutput(canonicalizeJsonRfc8785(a));
-      else setOutput(`${tool.name}: Executed 100% locally in browser for (${a}, ${b}, ${c}).`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }

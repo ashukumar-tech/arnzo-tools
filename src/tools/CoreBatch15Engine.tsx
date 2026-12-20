@@ -22,7 +22,7 @@ export function CoreBatch15Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'mac-address-oui-format-normalizer') setOutput(JSON.stringify(normalizeMacAddress(inputA), null, 2));
       else if (key === 'set-theory-venn-operations-calculator') setOutput(JSON.stringify(setTheoryOps(inputA, inputB), null, 2));
       else if (key === 'base64-chunked-pem-line-wrapper') setOutput(wrapBase64Pem(inputA, 64));
-      else setOutput(`${tool.name}: Executed 100% locally in browser.`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }

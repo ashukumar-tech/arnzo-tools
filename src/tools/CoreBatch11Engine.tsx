@@ -28,7 +28,7 @@ export function CoreBatch11Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'attendance-75-percent-bunk-recovery-calc') setOutput(JSON.stringify(calcAttendance75(nA || 30, nB || 40), null, 2));
       else if (key === 'fire-financial-independence-retire-early') setOutput(JSON.stringify(calcFireTarget(nA || 600000), null, 2));
       else if (key === 'localstorage-sessionstorage-quota-calc') setOutput(JSON.stringify(calcUtf16Bytes(a), null, 2));
-      else setOutput(`${tool.name}: Computed locally for (${a}, ${b}).`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
