@@ -94,6 +94,23 @@ function getEngineRuntimeInfo(engine: ToolEngineId): EngineRuntimeMeta {
         tech: (name, sub, desc) =>
           `${name} powers client-side ${sub} without external libraries. ${desc} The Canvas renderer computes exact source crop rectangles for 1:1, 16:9, 4:3, and 9:16 ratios, applies centered rotation and mirror scaling matrices, and evaluates hardware-accelerated ctx.filter strings before baking pixels into a clean downloadable Blob.`,
       };
+    case 'subtitle-studio':
+      return {
+        runtime: 'Quantized Whisper speech recognition (ONNX Runtime Web / WASM) + Canvas captureStream burn-in',
+        privacy: 'Video and audio stay in local browser memory with zero server uploads. Quantized Whisper model weights download once from Hugging Face and cache in browser storage.',
+        limitations: [
+          'First-run AI transcription downloads the selected quantized Whisper model (~40–75 MB); manual SRT/VTT import works offline anytime.',
+          'Burned-in video export requires browser Canvas captureStream and MediaRecorder support.',
+        ],
+        steps: (name) => [
+          `Upload a video or audio file into ${name}, or paste/upload an existing SRT/VTT file.`,
+          'Click Generate AI Subtitles Locally (first run caches the quantized Whisper model).',
+          'Edit timestamps, speaker labels, and caption styles (font, color, position, karaoke highlight).',
+          'Export .srt, .vtt, styled .ass, or a burned-in video file.',
+        ],
+        tech: (name, sub, desc) =>
+          `${name} belongs to ARNZO's ${sub} suite. ${desc} Audio is resampled to 16 kHz mono locally via OfflineAudioContext, transcribed on-device with quantized Whisper WASM, and rendered onto Canvas frames for MediaRecorder burn-in export.`,
+      };
     case 'tts-suite':
       return {
         runtime: 'Piper neural text-to-speech with ONNX Runtime Web and WebAssembly in the browser',

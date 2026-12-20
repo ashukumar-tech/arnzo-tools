@@ -102,6 +102,7 @@ export type ToolEngineId =
   | 'video-suite'
   | 'audio-suite'
   | 'tts-suite'
+  | 'subtitle-studio'
   | 'core-batch1'
   | 'core-batch2'
   | 'core-batch3'

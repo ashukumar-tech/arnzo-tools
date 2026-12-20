@@ -417,6 +417,19 @@ function main(): void {
     generatedCount++;
   }
 
+  // Prune oversized (>24 MiB) ONNX WASM binaries from dist/assets (loaded via jsDelivr CDN in AiSubtitleStudioEngine)
+  const assetsDir = path.join(DIST_DIR, 'assets');
+  if (fs.existsSync(assetsDir)) {
+    for (const f of fs.readdirSync(assetsDir)) {
+      if (f.endsWith('.wasm')) {
+        const full = path.join(assetsDir, f);
+        if (fs.statSync(full).size > 24 * 1024 * 1024) {
+          fs.unlinkSync(full);
+        }
+      }
+    }
+  }
+
   console.log(`Pre-rendered ${generatedCount} static HTML pages into dist/`);
 }
 

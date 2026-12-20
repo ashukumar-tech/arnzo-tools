@@ -19,6 +19,7 @@ const ENGINE_FILE_MAP: Record<ToolEngine, string> = {
   'video-suite': 'src/tools/VideoSuiteEngine.tsx',
   'audio-suite': 'src/tools/AudioSuiteEngine.tsx',
   'tts-suite': 'src/tools/LocalTtsEngine.tsx',
+  'subtitle-studio': 'src/tools/AiSubtitleStudioEngine.tsx',
   'core-batch1': 'src/tools/CoreBatch1Engine.tsx',
   'core-batch2': 'src/tools/CoreBatch2Engine.tsx',
   'core-batch3': 'src/tools/CoreBatch3Engine.tsx',

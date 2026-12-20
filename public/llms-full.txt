@@ -1,6 +1,6 @@
 # ARNZO Tools
 
-> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 3154 published tools across 9 tool families and 34 purpose categories.
+> A browser utilities platform built and maintained by [ARNZO](https://arnzo.com/), featuring 3155 published tools across 9 tool families and 34 purpose categories.
 
 ## Parent Organization & Identity
 - Parent Brand: ARNZO (ARNZO Technologies)
@@ -18,16 +18,16 @@
 - [Contact](https://tools.arnzo.com/contact)
 
 ## Processing Architecture & Privacy Audit
-- Audited Published Tools: 3154
-- Static-scan classified browser-local (registry metadata + static source scan): 3153
+- Audited Published Tools: 3155
+- Static-scan classified browser-local (registry metadata + static source scan): 3154
 - Client-side with network model download (Local Neural TTS voice-model weights over HTTPS): 1
-- Runtime network verification: performed on 2 representative tools only (json-formatter, working-capital-dso); 3152 tools have not been individually runtime-tested.
+- Runtime network verification: performed on 2 representative tools only (json-formatter, working-capital-dso); 3153 tools have not been individually runtime-tested.
 - Execution APIs: HTML5 Canvas 2D, Web Crypto API, and deterministic browser JavaScript.
 - Storage & Telemetry: Stores Favorites and up to 8 Recent tool IDs in localStorage; optional cookieless Cloudflare Web Analytics loads only when explicitly configured.
 - External Requests on Page Load: Google Fonts CSS/WOFF2 and Cloudflare Pages CDN static delivery.
 
 ## Tool Families
-- [Audio & Video (84 tools)](https://tools.arnzo.com/category/audio-and-video)
+- [Audio & Video (85 tools)](https://tools.arnzo.com/category/audio-and-video)
 - [Business & Operations (947 tools)](https://tools.arnzo.com/category/business-and-operations)
 - [Image (149 tools)](https://tools.arnzo.com/category/image)
 - [Developer & Code (433 tools)](https://tools.arnzo.com/category/developer-and-code)
@@ -61,7 +61,7 @@
 - [QR, Contacts & Sharing (9 tools)](https://tools.arnzo.com/browse/qr-sharing): QR codes, contact cards, sharing and handoff utilities.
 - [Image & Graphics (149 tools)](https://tools.arnzo.com/browse/image-graphics): Image editing, optimization, resizing, conversion and graphics tools.
 - [Audio Tools (78 tools)](https://tools.arnzo.com/browse/audio-tools): Audio recording, inspection, processing and sound utilities.
-- [Video Tools (6 tools)](https://tools.arnzo.com/browse/video-tools): Video inspection, editing, conversion and frame utilities.
+- [Video Tools (7 tools)](https://tools.arnzo.com/browse/video-tools): Video inspection, editing, conversion and frame utilities.
 - [Developer & Code (403 tools)](https://tools.arnzo.com/browse/developer-code): Code formatting, API helpers, encoders, validators and developer utilities.
 - [Text & Writing (94 tools)](https://tools.arnzo.com/browse/text-writing): Text cleanup, writing, word counts, readability and text transformation.
 - [Social Media & Creator (5 tools)](https://tools.arnzo.com/browse/social-creator): Social content, platform assets, captions, hashtags and creator workflows.
@@ -121,9 +121,9 @@
 
 ---
 
-## Complete Published Tool Directory (3154 Tools)
+## Complete Published Tool Directory (3155 Tools)
 
-### Audio & Video (84)
+### Audio & Video (85)
 - [Browser Audio Recorder](https://tools.arnzo.com/tools/browser-audio-recorder) (Audio Recording): Record microphone audio in your browser, monitor recording time, replay the result, and download a supported audio file.
 - [Video Metadata Inspector](https://tools.arnzo.com/tools/video-metadata-inspector) (Video Analysis): Inspect a local video file for duration, dimensions, aspect ratio, frame rate metadata when available, and file size.
 - [Video Frame Extractor](https://tools.arnzo.com/tools/video-frame-extractor) (Video Editing): Seek to a timestamp in a local video, preview the frame, and export it as a PNG image.
@@ -132,6 +132,7 @@
 - [Audio Waveform Visualizer](https://tools.arnzo.com/tools/audio-waveform-visualizer) (Audio Analysis): Generate a waveform preview from a local audio file and export it as a PNG image.
 - [Audio Peak & RMS Analyzer](https://tools.arnzo.com/tools/audio-level-analyzer) (Audio Analysis): Measure sample peak and approximate RMS level for a local audio file.
 - [Local Neural Text to Speech](https://tools.arnzo.com/tools/local-neural-text-to-speech) (Text to Speech): Convert text into natural-sounding speech locally in your browser with open-source Piper neural voice models.
+- [AI Subtitle Adder & Caption Studio](https://tools.arnzo.com/tools/ai-subtitle-adder-caption-studio) (Subtitles & Captions): Generate, style, edit, and burn in video subtitles locally using quantized browser Whisper speech recognition.
 - [SRT <-> VTT Subtitle Converter](https://tools.arnzo.com/tools/subtitle-srt-vtt-converter) (Subtitles): Convert SRT and WebVTT subtitles with millisecond time-shift offset.
 - [YouTube Timestamp Chapter Maker](https://tools.arnzo.com/tools/youtube-timestamp-chapter-maker) (Creator & Social): Format YouTube-compliant 00:00 video chapters locally.
 - [Audio Tone & Frequency Generator](https://tools.arnzo.com/tools/audio-tone-frequency-generator) (Audio Synthesis): Synthesize Web Audio API sine/square/triangle tones (20Hz-20kHz).

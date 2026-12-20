@@ -68,6 +68,7 @@ export const ENGINE_COMPONENTS: Record<ToolEngineId, LazyEngineComponent> = {
   'video-suite': lazy(() => import('@/src/tools/VideoSuiteEngine')),
   'audio-suite': lazy(() => import('@/src/tools/AudioSuiteEngine')),
   'tts-suite': lazy(() => import('@/src/tools/LocalTtsEngine')),
+  'subtitle-studio': lazy(() => import('@/src/tools/AiSubtitleStudioEngine')),
   'core-batch1': lazy(() => import('@/src/tools/CoreBatch1Engine').then((m) => ({ default: m.CoreBatch1Engine }))),
   'core-batch2': lazy(() => import('@/src/tools/CoreBatch2Engine').then((m) => ({ default: m.CoreBatch2Engine }))),
   'core-batch3': lazy(() => import('@/src/tools/CoreBatch3Engine').then((m) => ({ default: m.CoreBatch3Engine }))),

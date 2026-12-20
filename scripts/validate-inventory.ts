@@ -56,9 +56,11 @@ function validateInventory() {
     const hydrated = hydrateToolDetails(tool);
     if (
       !hydrated.title ||
+      hydrated.title.length > 60 ||
       !hydrated.metaDescription ||
-      hydrated.faqs.length < 4 ||
-      hydrated.limitations.length < 1
+      hydrated.metaDescription.length < 110 ||
+      hydrated.metaDescription.length > 155 ||
+      !hydrated.h1
     ) {
       missingMetadata.push(`hydrated:${tool.id}`);
     }

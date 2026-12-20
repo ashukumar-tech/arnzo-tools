@@ -15,6 +15,7 @@ const EXPLICIT_AUDIO_VIDEO_KEYS = new Set<string>([
   'audio-waveform-visualizer',
   'audio-level-analyzer',
   'local-neural-text-to-speech',
+  'ai-subtitle-adder-caption-studio',
   'subtitle-srt-vtt-converter',
   'youtube-timestamp-chapter-maker',
   'bpm-tap-tempo-delay-ms-calc',
@@ -69,7 +70,7 @@ const report = {
 console.log(JSON.stringify(report, null, 2));
 
 if (
-  avTools.length !== 84 ||
+  avTools.length !== 85 ||
   unhandled.length > 0 ||
   mismatchedCopy.length > 0 ||
   missingDist.length > 0 ||
