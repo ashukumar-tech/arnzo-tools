@@ -196,8 +196,8 @@ fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), generateSitemap(), 'utf8'
 fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), generateRobots(), 'utf8');
 fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), generateLlmsTxt(), 'utf8');
 fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), generateLlmsFullTxt(), 'utf8');
-fs.mkdirSync(path.resolve('functions'), { recursive: true });
-fs.writeFileSync(path.resolve('functions/legacyRedirects.ts'), generatePagesRedirectsModule(), 'utf8');
+// Legacy /tools/* 301s are served from public/_redirects (static). The former Pages Function that
+// re-implemented them ran on every tool page view and caused 504s / CPU-limit errors, so it was removed.
 
 console.log(
   `Generated sitemap.xml (${totalSitemapUrls} URLs), robots.txt, and llms.txt in public/`,
