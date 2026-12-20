@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { AUDIO_DSP_TOOL_IDS, AudioDspWorkbench } from '@/src/tools/AudioDspWorkbench';
 import {
   buildArticleSchemaJsonLd,
   encodeBase32,
@@ -12,6 +13,9 @@ import {
 
 export function CoreBatch8Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (AUDIO_DSP_TOOL_IDS.has(key)) {
+    return <AudioDspWorkbench tool={tool} />;
+  }
   const [inputA, setInputA] = useState('ARNZO');
   const [inputB, setInputB] = useState('KEY');
   const [output, setOutput] = useState('');

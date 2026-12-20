@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { AUDIO_DSP_TOOL_IDS, AudioDspWorkbench } from '@/src/tools/AudioDspWorkbench';
 import {
   defangUrlIoc,
   normalizeMacAddress,
@@ -10,6 +11,9 @@ import {
 
 export function CoreBatch15Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (AUDIO_DSP_TOOL_IDS.has(key)) {
+    return <AudioDspWorkbench tool={tool} />;
+  }
   const [inputA, setInputA] = useState('https://example.com/login');
   const [inputB, setInputB] = useState('1, 2, 3');
   const [output, setOutput] = useState('');

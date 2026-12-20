@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import type { ToolDefinition } from '@/src/types/tool';
+import { AUDIO_DSP_TOOL_IDS, AudioDspWorkbench } from '@/src/tools/AudioDspWorkbench';
 import {
   calcBifacialSolarGain,
   calcCommodityCostOfCarry,
@@ -8,10 +10,16 @@ import {
 } from '@/src/utils/coreBatch35Logic';
 
 interface CoreBatch35EngineProps {
+  tool?: ToolDefinition;
   presetKey?: string;
 }
 
-export const CoreBatch35Engine: React.FC<CoreBatch35EngineProps> = ({ presetKey = '' }) => {
+export const CoreBatch35Engine: React.FC<CoreBatch35EngineProps> = ({ tool, presetKey = '' }) => {
+  const activeKey = tool?.presetKey || tool?.id || presetKey;
+  if (tool && AUDIO_DSP_TOOL_IDS.has(activeKey)) {
+    return <AudioDspWorkbench tool={tool} />;
+  }
+  presetKey = activeKey;
   const [valA, setValA] = useState<number>(100);
   const [valB, setValB] = useState<number>(50);
   const [valC, setValC] = useState<number>(20);

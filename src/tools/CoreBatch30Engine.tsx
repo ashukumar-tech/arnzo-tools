@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import type { ToolDefinition } from '@/src/types/tool';
+import { AUDIO_DSP_TOOL_IDS, AudioDspWorkbench } from '@/src/tools/AudioDspWorkbench';
 import {
   calcCdsImpliedDefaultProb,
   calcIsaAtmosphere,
@@ -8,10 +10,16 @@ import {
 } from '@/src/utils/coreBatch30Logic';
 
 interface CoreBatch30EngineProps {
+  tool?: ToolDefinition;
   presetKey?: string;
 }
 
-export const CoreBatch30Engine: React.FC<CoreBatch30EngineProps> = ({ presetKey = '' }) => {
+export const CoreBatch30Engine: React.FC<CoreBatch30EngineProps> = ({ tool, presetKey = '' }) => {
+  const activeKey = tool?.presetKey || tool?.id || presetKey;
+  if (tool && AUDIO_DSP_TOOL_IDS.has(activeKey)) {
+    return <AudioDspWorkbench tool={tool} />;
+  }
+  presetKey = activeKey;
   const [valA, setValA] = useState<number>(100);
   const [valB, setValB] = useState<number>(50);
   const [valC, setValC] = useState<number>(20);

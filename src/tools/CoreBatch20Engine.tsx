@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { AUDIO_DSP_TOOL_IDS, AudioDspWorkbench } from '@/src/tools/AudioDspWorkbench';
 import {
   calcGstSec50Interest,
   calcRera70Escrow,
@@ -10,6 +11,9 @@ import {
 
 export function CoreBatch20Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (AUDIO_DSP_TOOL_IDS.has(key)) {
+    return <AudioDspWorkbench tool={tool} />;
+  }
   const [a, setA] = useState('1000000');
   const [b, setB] = useState('45');
   const [c, setC] = useState('800000');

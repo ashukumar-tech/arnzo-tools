@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import type { ToolDefinition } from '@/src/types/tool';
+import { AUDIO_DSP_TOOL_IDS, AudioDspWorkbench } from '@/src/tools/AudioDspWorkbench';
 import {
   calcAntoineVaporPressure,
   calcGratuityEligibility,
@@ -16,10 +18,16 @@ import {
 } from '@/src/utils/coreBatch21Logic';
 
 interface CoreBatch21EngineProps {
+  tool?: ToolDefinition;
   presetKey?: string;
 }
 
-export const CoreBatch21Engine: React.FC<CoreBatch21EngineProps> = ({ presetKey = '' }) => {
+export const CoreBatch21Engine: React.FC<CoreBatch21EngineProps> = ({ tool, presetKey = '' }) => {
+  const activeKey = tool?.presetKey || tool?.id || presetKey;
+  if (tool && AUDIO_DSP_TOOL_IDS.has(activeKey)) {
+    return <AudioDspWorkbench tool={tool} />;
+  }
+  presetKey = activeKey;
   const [valA, setValA] = useState<number>(100);
   const [valB, setValB] = useState<number>(50);
   const [valC, setValC] = useState<number>(20);
