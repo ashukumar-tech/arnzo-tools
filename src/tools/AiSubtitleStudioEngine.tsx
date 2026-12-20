@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { ChangeEvent } from 'react';
+import type { ChangeEvent, PointerEvent } from 'react';
 import type { ToolEngineProps } from '@/src/types/tool';
 
 interface SubtitleSegment {
@@ -22,17 +22,20 @@ interface CaptionStyle {
   shadowBlur: number;
   bgEnabled: boolean;
   bgColor: string;
-  position: 'bottom' | 'center' | 'top' | 'safe-zone';
+  position: 'bottom' | 'center' | 'top' | 'safe-zone' | 'custom';
+  yPct: number;
   maxCharsPerLine: number;
   maxLines: number;
   karaoke: boolean;
   highlightColor: string;
 }
 
+type StageId = 'idle' | 'download' | 'extract' | 'transcribe' | 'burn';
+
 const MODELS = [
-  { id: 'Xenova/whisper-tiny.en', label: 'Whisper Tiny (English, ~40 MB quantized)' },
-  { id: 'Xenova/whisper-tiny', label: 'Whisper Tiny (Multilingual Hindi/EN, ~45 MB quantized)' },
-  { id: 'Xenova/whisper-base.en', label: 'Whisper Base (English Higher Accuracy, ~75 MB quantized)' },
+  { id: 'Xenova/whisper-tiny.en', label: 'Whisper Tiny (English, ~40 MB — Fast)', slowWarning: false },
+  { id: 'Xenova/whisper-tiny', label: 'Whisper Tiny (Multilingual HI/EN, ~45 MB — Fast)', slowWarning: false },
+  { id: 'Xenova/whisper-base.en', label: 'Whisper Base (English, ~75 MB — Slower in browser)', slowWarning: true },
 ] as const;
 
 const FONT_OPTIONS = ['Inter', 'Montserrat', 'Roboto', 'Poppins', 'Space Grotesk', 'system-ui'] as const;
@@ -69,10 +72,7 @@ function fmtAss(sec: number): string {
 function hexToAssBgr(hex: string): string {
   const clean = hex.replace('#', '');
   if (clean.length !== 6) return '&H00FFFFFF';
-  const r = clean.slice(0, 2);
-  const g = clean.slice(2, 4);
-  const b = clean.slice(4, 6);
-  return `&H00${b}${g}${r}`.toUpperCase();
+  return `&H00${clean.slice(4, 6)}${clean.slice(2, 4)}${clean.slice(0, 2)}`.toUpperCase();
 }
 
 function parseTsToSec(ts: string): number {
@@ -91,10 +91,11 @@ function parseSrtOrVtt(raw: string): SubtitleSegment[] {
     const [a, b] = lines[tsIdx].split('-->').map((s) => s.trim().split(' ')[0]);
     const text = lines.slice(tsIdx + 1).join(' ').trim();
     if (!text) continue;
+    const start = parseTsToSec(a);
     out.push({
       id: `seg-${out.length + 1}-${Date.now()}`,
-      start: parseTsToSec(a),
-      end: Math.max(parseTsToSec(a) + 0.2, parseTsToSec(b)),
+      start,
+      end: Math.max(start + 0.2, parseTsToSec(b)),
       speaker: '',
       text,
     });
@@ -149,8 +150,71 @@ async function decodeMediaTo16kMono(file: File): Promise<Float32Array> {
   }
 }
 
+async function createSampleClipBlob(): Promise<Blob> {
+  const canvas = document.createElement('canvas');
+  canvas.width = 640;
+  canvas.height = 360;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D unavailable.');
+
+  const stream = canvas.captureStream(30);
+  const actx = new AudioContext();
+  const dest = actx.createMediaStreamDestination();
+  const osc = actx.createOscillator();
+  const gain = actx.createGain();
+  osc.frequency.value = 330;
+  gain.gain.value = 0.04;
+  osc.connect(gain).connect(dest);
+  dest.stream.getAudioTracks().forEach((t) => stream.addTrack(t));
+
+  const mime = MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : 'video/mp4';
+  const rec = new MediaRecorder(stream, { mimeType: mime });
+  const chunks: BlobPart[] = [];
+  rec.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+  const done = new Promise<Blob>((resolve) => {
+    rec.onstop = () => resolve(new Blob(chunks, { type: mime }));
+  });
+
+  osc.start();
+  rec.start();
+
+  const startMs = performance.now();
+  await new Promise<void>((resolve) => {
+    const draw = () => {
+      const elapsed = (performance.now() - startMs) / 1000;
+      const grad = ctx.createLinearGradient(0, 0, 640, 360);
+      grad.addColorStop(0, '#0B0D10');
+      grad.addColorStop(1, '#1E1118');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 640, 360);
+      ctx.fillStyle = '#FF0033';
+      ctx.fillRect(40 + ((elapsed * 90) % 520), 64, 40, 6);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '700 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ARNZO Sample Studio Clip', 320, 165);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 14px monospace';
+      ctx.fillText(`00:0${Math.min(5, Math.floor(elapsed))} / 00:05`, 320, 195);
+      if (elapsed < 4.5) requestAnimationFrame(draw);
+      else resolve();
+    };
+    requestAnimationFrame(draw);
+  });
+
+  rec.stop();
+  osc.stop();
+  await actx.close();
+  return done;
+}
+
 export default function AiSubtitleStudioEngine({ tool }: ToolEngineProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cancelRef = useRef(false);
+  const draggingRef = useRef(false);
+
   const [mediaFile, setMediaFile] = useState<File | null>(null);
   const [mediaUrl, setMediaUrl] = useState('');
   const [isVideo, setIsVideo] = useState(true);
@@ -159,20 +223,23 @@ export default function AiSubtitleStudioEngine({ tool }: ToolEngineProps) {
   // Model & Cache
   const [modelId, setModelId] = useState<string>(MODELS[0].id);
   const [cacheStatus, setCacheStatus] = useState<'Checking...' | 'Cached' | 'Not Downloaded'>('Checking...');
-  const [downloadProgress, setDownloadProgress] = useState<number | null>(null);
-  const [downloadLabel, setDownloadLabel] = useState('');
+  const [stage, setStage] = useState<StageId>('idle');
+  const [progressPct, setProgressPct] = useState<number>(0);
+  const [stageLabel, setStageLabel] = useState('');
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
-  const [burnProgress, setBurnProgress] = useState<number | null>(null);
+  const [cdnFailed, setCdnFailed] = useState(false);
+  const [audioTrackStatus, setAudioTrackStatus] = useState<string>('');
 
-  // Manual SRT/VTT fallback
+  // Guides & Manual SRT/VTT fallback
+  const [safeGuide, setSafeGuide] = useState<'none' | '9:16' | '16:9'>('9:16');
   const [manualText, setManualText] = useState('');
   const [showManual, setShowManual] = useState(false);
 
   // Segments & Search
   const [segments, setSegments] = useState<SubtitleSegment[]>([
-    { id: 'seg-1', start: 0.5, end: 3.5, speaker: 'Speaker 1', text: 'Upload a video or audio file to auto-generate subtitles locally.' },
-    { id: 'seg-2', start: 3.8, end: 7.0, speaker: 'Speaker 1', text: 'Or paste/upload an existing SRT or VTT file to style and burn in captions.' },
+    { id: 'seg-1', start: 0.2, end: 2.3, speaker: 'Speaker 1', text: 'Welcome to ARNZO AI Subtitle Studio.' },
+    { id: 'seg-2', start: 2.4, end: 4.5, speaker: 'Speaker 1', text: 'Drag captions, toggle karaoke, and export locally.' },
   ]);
   const [findText, setFindText] = useState('');
   const [replaceText, setReplaceText] = useState('');
@@ -191,11 +258,14 @@ export default function AiSubtitleStudioEngine({ tool }: ToolEngineProps) {
     bgEnabled: true,
     bgColor: 'rgba(11, 13, 16, 0.78)',
     position: 'bottom',
+    yPct: 86,
     maxCharsPerLine: 38,
     maxLines: 2,
     karaoke: true,
     highlightColor: '#FF0033',
   });
+
+  const selectedModel = MODELS.find((m) => m.id === modelId) ?? MODELS[0];
 
   const refreshCacheStatus = async (targetModel = modelId) => {
     if (typeof window === 'undefined' || !('caches' in window)) {
@@ -206,8 +276,7 @@ export default function AiSubtitleStudioEngine({ tool }: ToolEngineProps) {
       const cache = await caches.open('transformers-cache');
       const keys = await cache.keys();
       const short = targetModel.split('/')[1] || targetModel;
-      const hasModel = keys.some((req) => req.url.includes(short));
-      setCacheStatus(hasModel ? 'Cached' : 'Not Downloaded');
+      setCacheStatus(keys.some((req) => req.url.includes(short)) ? 'Cached' : 'Not Downloaded');
     } catch {
       setCacheStatus('Not Downloaded');
     }
@@ -217,7 +286,6 @@ export default function AiSubtitleStudioEngine({ tool }: ToolEngineProps) {
     void refreshCacheStatus(modelId);
   }, [modelId]);
 
-  // Load Google Font when user picks a web font
   useEffect(() => {
     if (style.fontFamily === 'system-ui') return;
     const id = `arnzo-gfont-${style.fontFamily.replace(/\s+/g, '-')}`;
@@ -230,11 +298,21 @@ export default function AiSubtitleStudioEngine({ tool }: ToolEngineProps) {
   }, [style.fontFamily]);
 
   const clearModelCache = async () => {
-    if ('caches' in window) {
-      await caches.delete('transformers-cache');
-    }
+    if ('caches' in window) await caches.delete('transformers-cache');
     setCacheStatus('Not Downloaded');
-    setStatus('Cleared local browser Whisper model cache.');
+    setCdnFailed(false);
+    setStatus('Cleared local Whisper model cache.');
+  };
+
+  const setPositionSnap = (pos: CaptionStyle['position']) => {
+    const yMap: Record<CaptionStyle['position'], number> = {
+      top: 14,
+      center: 50,
+      'safe-zone': 76,
+      bottom: 86,
+      custom: style.yPct,
+    };
+    setStyle((s) => ({ ...s, position: pos, yPct: yMap[pos] }));
   };
 
   const applyPreset = (preset: CaptionStyle['preset']) => {
@@ -259,18 +337,60 @@ export default function AiSubtitleStudioEngine({ tool }: ToolEngineProps) {
     setStatus(`Loaded ${f.name} (${(f.size / 1048576).toFixed(2)} MB) locally.`);
   };
 
-  const runLocalWhisper = async () => {
-    if (!mediaFile) {
-      setStatus('Please upload a video or audio file first.');
+  const loadSampleClip = async () => {
+    if (typeof MediaRecorder === 'undefined' || !('captureStream' in HTMLCanvasElement.prototype)) {
+      setStatus('Sample clip generator requires MediaRecorder + Canvas captureStream. Upload a local file or use Manual SRT/VTT.');
       return;
     }
     setBusy(true);
-    setDownloadProgress(0);
-    setDownloadLabel('Extracting 16 kHz mono audio locally...');
-    setStatus('Decoding media audio in browser memory...');
+    setStatus('Creating 4.5s local sample clip in browser memory...');
+    try {
+      const blob = await createSampleClipBlob();
+      const file = new File([blob], 'arnzo-sample-clip.webm', { type: blob.type });
+      if (mediaUrl) URL.revokeObjectURL(mediaUrl);
+      setMediaFile(file);
+      setMediaUrl(URL.createObjectURL(file));
+      setIsVideo(true);
+      setSegments([
+        { id: 'demo-1', start: 0.1, end: 2.2, speaker: 'Host', text: 'Welcome to ARNZO AI Subtitle Studio.' },
+        { id: 'demo-2', start: 2.3, end: 4.5, speaker: 'Host', text: 'Drag captions, test safe zones, and export burned-in video.' },
+      ]);
+      setStatus('Sample clip ready. Play preview, drag caption position, or click Export Burned-In Video.');
+    } catch (e) {
+      setStatus(e instanceof Error ? e.message : 'Could not create sample clip.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleCancel = () => {
+    cancelRef.current = true;
+    if (videoRef.current && stage === 'burn') {
+      videoRef.current.pause();
+    }
+    setBusy(false);
+    setStage('idle');
+    setStatus('Operation cancelled.');
+  };
+
+  const runLocalWhisper = async () => {
+    if (!mediaFile) {
+      setStatus('Upload a video/audio file or click Try Sample Clip first.');
+      return;
+    }
+    cancelRef.current = false;
+    setCdnFailed(false);
+    setBusy(true);
+    setStage('extract');
+    setProgressPct(10);
+    setStageLabel('Extracting & resampling audio to 16 kHz mono...');
     try {
       const audio16k = await decodeMediaTo16kMono(mediaFile);
-      setDownloadLabel(`Loading ${modelId} (quantized)...`);
+      if (cancelRef.current) return;
+
+      setStage('download');
+      setProgressPct(0);
+      setStageLabel(`Loading ${modelId}...`);
       const { pipeline, env } = await import('@huggingface/transformers');
       env.allowLocalModels = false;
       env.useBrowserCache = true;
@@ -283,22 +403,23 @@ export default function AiSubtitleStudioEngine({ tool }: ToolEngineProps) {
         dtype: 'q8',
         device: 'wasm',
         progress_callback: (info: { status?: string; file?: string; progress?: number }) => {
-          if (typeof info.progress === 'number') {
-            setDownloadProgress(Math.round(info.progress));
-          }
-          if (info.file) {
-            setDownloadLabel(`${info.status ?? 'Downloading'}: ${info.file}`);
-          }
+          if (cancelRef.current) return;
+          if (typeof info.progress === 'number') setProgressPct(Math.round(info.progress));
+          if (info.file) setStageLabel(`${info.status ?? 'Downloading'}: ${info.file}`);
         },
       });
+      if (cancelRef.current) return;
 
-      setDownloadLabel('Transcribing speech on-device...');
+      setStage('transcribe');
+      setProgressPct(50);
+      setStageLabel('Transcribing speech on-device (WASM)...');
       const result = (await transcriber(audio16k, {
         chunk_length_s: 30,
         stride_length_s: 5,
         return_timestamps: true,
       })) as { text?: string; chunks?: Array<{ timestamp: [number, number | null]; text: string }> };
 
+      if (cancelRef.current) return;
       const chunks = result.chunks ?? [];
       if (chunks.length > 0) {
         setSegments(
@@ -310,31 +431,32 @@ export default function AiSubtitleStudioEngine({ tool }: ToolEngineProps) {
             text: c.text.trim(),
           })),
         );
-        setStatus(`Generated ${chunks.length} timestamped subtitle segments locally.`);
+        setStatus(`Transcribed ${chunks.length} subtitle segments locally.`);
       } else if (result.text) {
         setSegments([{ id: 'wh-1', start: 0, end: 5, speaker: 'Speaker 1', text: result.text.trim() }]);
         setStatus('Generated transcript locally.');
       }
       await refreshCacheStatus(modelId);
     } catch (err) {
-      setStatus(err instanceof Error ? `${err.message} — You can use the Manual SRT/VTT import fallback anytime.` : 'Transcription failed.');
+      if (!cancelRef.current) {
+        setCdnFailed(true);
+        setStatus(err instanceof Error ? `${err.message}` : 'Model download or transcription failed.');
+      }
     } finally {
       setBusy(false);
-      setDownloadProgress(null);
-      setDownloadLabel('');
+      setStage('idle');
     }
   };
 
   const handleImportSubtitleFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
-    const txt = await f.text();
-    const parsed = parseSrtOrVtt(txt);
+    const parsed = parseSrtOrVtt(await f.text());
     if (parsed.length > 0) {
       setSegments(parsed);
-      setStatus(`Imported ${parsed.length} subtitle segments from ${f.name}.`);
+      setStatus(`Imported ${parsed.length} segments from ${f.name}.`);
     } else {
-      setStatus('Could not parse SRT/VTT timestamps from the uploaded file.');
+      setStatus('No valid SRT/VTT timestamps found in file.');
     }
   };
 
@@ -345,7 +467,7 @@ export default function AiSubtitleStudioEngine({ tool }: ToolEngineProps) {
       setShowManual(false);
       setStatus(`Loaded ${parsed.length} segments from pasted SRT/VTT.`);
     } else {
-      setStatus('No valid SRT/VTT blocks found. Expected format: 00:00:01,000 --> 00:00:04,000');
+      setStatus('No valid SRT/VTT blocks found (expected 00:00:01,000 --> 00:00:04,000).');
     }
   };
 
@@ -379,7 +501,7 @@ export default function AiSubtitleStudioEngine({ tool }: ToolEngineProps) {
 
   const exportAss = () => {
     const align = style.position === 'top' ? 8 : style.position === 'center' ? 5 : 2;
-    const marginV = style.position === 'safe-zone' ? 72 : 36;
+    const marginV = Math.round(((100 - style.yPct) / 100) * 1080 * 0.4);
     const header = `[Script Info]
 Title: ARNZO Subtitle Studio Export
 ScriptType: v4.00+
@@ -402,17 +524,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
   const exportBurnedVideo = async () => {
     const video = videoRef.current;
     if (!video || !mediaUrl || !isVideo) {
-      setStatus('Upload a video file first to burn in subtitles.');
+      setStatus('Upload a video file or click Try Sample Clip first.');
       return;
     }
-    if (typeof HTMLCanvasElement === 'undefined' || !('captureStream' in HTMLCanvasElement.prototype) || typeof MediaRecorder === 'undefined') {
-      setStatus('This browser does not support Canvas captureStream / MediaRecorder video encoding. Use SRT, VTT, or ASS export above.');
+    if (!('captureStream' in HTMLCanvasElement.prototype) || typeof MediaRecorder === 'undefined') {
+      setStatus('Canvas captureStream / MediaRecorder unsupported in this browser. Download .SRT, .VTT, or .ASS above.');
       return;
     }
 
+    cancelRef.current = false;
     setBusy(true);
-    setBurnProgress(0);
-    setStatus('Rendering burned-in subtitles onto video frames locally...');
+    setStage('burn');
+    setProgressPct(0);
+    setStageLabel('Burning styled captions onto video frames...');
 
     try {
       const w = video.videoWidth || 1280;
@@ -424,9 +548,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       if (!ctx) throw new Error('Canvas 2D context unavailable.');
 
       const stream = canvas.captureStream(30);
-      const videoStream = (video as unknown as { captureStream?: () => MediaStream }).captureStream?.();
-      if (videoStream) {
-        videoStream.getAudioTracks().forEach((track) => stream.addTrack(track));
+      const vidStream = (video as unknown as { captureStream?: () => MediaStream }).captureStream?.();
+      const audioTracks = vidStream?.getAudioTracks() ?? [];
+      if (audioTracks.length > 0) {
+        audioTracks.forEach((tr) => stream.addTrack(tr));
+        setAudioTrackStatus(`Audio track muxed (${audioTracks.length} track)`);
+      } else {
+        setAudioTrackStatus('Video-only stream (no audio track captured by browser)');
       }
 
       const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
@@ -438,7 +566,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       const chunks: BlobPart[] = [];
       const recorder = new MediaRecorder(stream, { mimeType });
       recorder.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
-
       const donePromise = new Promise<Blob>((resolve) => {
         recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }));
       });
@@ -451,6 +578,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       await video.play();
 
       const drawFrame = () => {
+        if (cancelRef.current) return;
         ctx.drawImage(video, 0, 0, w, h);
         const t = video.currentTime;
         const seg = segments.find((s) => t >= s.start && t <= s.end);
@@ -464,14 +592,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
           const lineH = fontPx * 1.28;
           const totalH = lines.length * lineH;
-          const baseY =
-            style.position === 'top'
-              ? h * 0.14
-              : style.position === 'center'
-              ? h * 0.5 - totalH / 2
-              : style.position === 'safe-zone'
-              ? h * 0.78 - totalH
-              : h * 0.88 - totalH;
+          const baseY = (style.yPct / 100) * h - totalH / 2 + lineH / 2;
 
           lines.forEach((line, idx) => {
             const y = baseY + idx * lineH;
@@ -491,15 +612,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             ctx.fillText(line, w / 2, y);
           });
         }
-        setBurnProgress(Math.min(99, Math.round((video.currentTime / Math.max(0.1, video.duration)) * 100)));
-        if (!video.ended && !video.paused) {
-          requestAnimationFrame(drawFrame);
-        }
+        setProgressPct(Math.min(99, Math.round((video.currentTime / Math.max(0.1, video.duration)) * 100)));
+        if (!video.ended && !video.paused && !cancelRef.current) requestAnimationFrame(drawFrame);
       };
 
       requestAnimationFrame(drawFrame);
       await new Promise<void>((res) => { video.onended = () => res(); });
       recorder.stop();
+      if (cancelRef.current) return;
       const outBlob = await donePromise;
       const url = URL.createObjectURL(outBlob);
       const a = document.createElement('a');
@@ -512,32 +632,51 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       setStatus(err instanceof Error ? err.message : 'Burn-in export failed; download SRT/VTT/ASS instead.');
     } finally {
       setBusy(false);
-      setBurnProgress(null);
+      setStage('idle');
     }
+  };
+
+  const handleStagePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!draggingRef.current || !stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    const rawPct = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+    const clamped = Math.max(10, Math.min(90, rawPct));
+    const snaps: Array<{ y: number; pos: CaptionStyle['position'] }> = [
+      { y: 14, pos: 'top' },
+      { y: 50, pos: 'center' },
+      { y: 76, pos: 'safe-zone' },
+      { y: 86, pos: 'bottom' },
+    ];
+    const hit = snaps.find((s) => Math.abs(s.y - clamped) <= 4);
+    setStyle((prev) => hit ? { ...prev, position: hit.pos, yPct: hit.y } : { ...prev, position: 'custom', yPct: clamped });
   };
 
   const replaceAllMatches = () => {
     if (!findText) return;
     setSegments((prev) => prev.map((s) => ({ ...s, text: s.text.split(findText).join(replaceText) })));
-    setStatus(`Replaced "${findText}" across subtitle segments.`);
+    setStatus(`Replaced "${findText}" across segments.`);
   };
-
-  const posClass =
-    style.position === 'top'
-      ? 'top-4'
-      : style.position === 'center'
-      ? 'top-1/2 -translate-y-1/2'
-      : style.position === 'safe-zone'
-      ? 'bottom-14'
-      : 'bottom-4';
 
   return (
     <div className="space-y-4">
+      {/* 3-Step Instant First-Paint Workflow Header */}
       <section className={PANEL}>
+        <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
+          <div className={`rounded-lg p-2 border ${mediaUrl ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300' : 'border-white/10 bg-[#0E1116] text-white'}`}>
+            <strong>1. Upload / Sample Video</strong>
+          </div>
+          <div className="rounded-lg p-2 border border-white/10 bg-[#0E1116] text-white">
+            <strong>2. Auto-Caption or Paste SRT</strong>
+          </div>
+          <div className="rounded-lg p-2 border border-white/10 bg-[#0E1116] text-white">
+            <strong>3. Style &amp; Export</strong>
+          </div>
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-white">{tool.name} — Local Whisper &amp; Caption Studio</h2>
-            <p className="text-xs text-[#A3A3A3]">Quantized browser speech-to-text, live caption styling, SRT/VTT/ASS &amp; burned-in video export.</p>
+            <h2 className="text-sm font-semibold text-white">{tool.name}</h2>
+            <p className="text-xs text-[#A3A3A3]">Quantized Whisper WASM · Drag/snap live captions · SRT, VTT, ASS &amp; burned-in video.</p>
           </div>
           <span className="rounded-full border border-white/10 bg-[#0E1116] px-2.5 py-1 text-[11px] text-[#CBD5E1]">
             Model Cache: <strong>{cacheStatus}</strong>
@@ -546,20 +685,26 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
         <div className="grid gap-3 md:grid-cols-2">
           <label className="text-xs text-[#A3A3A3]">
-            1. Upload Video or Audio (MP4, WebM, MOV, MKV, MP3, WAV, M4A)
+            Upload Video or Audio (MP4, WebM, MOV, MKV, MP3, WAV, M4A)
             <input type="file" accept="video/*,audio/*,.mp4,.mov,.mkv,.webm,.avi,.mp3,.wav,.m4a,.ogg,.flac,.aac" onChange={onMediaUpload} className={FIELD + ' mt-1'} />
           </label>
           <label className="text-xs text-[#A3A3A3]">
-            2. Local Whisper Model (Quantized WASM)
+            Local Whisper Model
             <select value={modelId} onChange={(e) => setModelId(e.target.value)} className={FIELD + ' mt-1'}>
               {MODELS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
             </select>
+            {selectedModel.slowWarning && (
+              <span className="mt-1 block text-[11px] text-amber-400">Warning: Base (~75 MB) is significantly slower on CPU WASM than Tiny.</span>
+            )}
           </label>
         </div>
 
         <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => void loadSampleClip()} disabled={busy} className={BTN_SECONDARY}>
+            Try Sample Clip
+          </button>
           <button type="button" onClick={() => void runLocalWhisper()} disabled={busy || !mediaFile} className={BTN_PRIMARY}>
-            {busy ? 'Generating Subtitles...' : 'Generate AI Subtitles Locally'}
+            Generate AI Subtitles Locally
           </button>
           <label className={BTN_SECONDARY + ' cursor-pointer'}>
             Upload SRT / VTT
@@ -571,32 +716,61 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           <button type="button" onClick={() => void clearModelCache()} disabled={busy} className={BTN_SECONDARY}>
             Clear Model Cache
           </button>
+          {busy && (
+            <button type="button" onClick={handleCancel} className="rounded-lg border border-[#FF0033] px-3 py-2 text-xs font-semibold text-[#FF0033]">
+              Cancel
+            </button>
+          )}
         </div>
 
-        {downloadProgress !== null && (
-          <div className="space-y-1">
+        {stage !== 'idle' && (
+          <div className="space-y-1.5 rounded-lg bg-[#0E1116] p-3 border border-white/10">
             <div className="flex justify-between text-[11px] text-[#CBD5E1]">
-              <span>{downloadLabel}</span>
-              <span>{downloadProgress}%</span>
+              <span>Stage: <strong className="uppercase">{stage}</strong> — {stageLabel}</span>
+              <span>{progressPct}%</span>
             </div>
-            <div className="h-2 w-full rounded bg-[#0E1116] overflow-hidden">
-              <div className="h-full bg-[#FF0033] transition-all" style={{ width: `${downloadProgress}%` }} />
+            <div className="h-2 w-full rounded bg-black overflow-hidden">
+              <div className="h-full bg-[#FF0033] transition-all" style={{ width: `${progressPct}%` }} />
             </div>
+          </div>
+        )}
+
+        {cdnFailed && (
+          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200">
+            <span>Model download/cache failed. Recovery options:</span>
+            <button type="button" onClick={() => void runLocalWhisper()} className={BTN_SECONDARY}>Retry Download</button>
+            <button type="button" onClick={() => void clearModelCache()} className={BTN_SECONDARY}>Clear Cache</button>
+            <button type="button" onClick={() => setShowManual(true)} className={BTN_PRIMARY}>Use Manual SRT/VTT</button>
           </div>
         )}
 
         {showManual && (
           <div className="space-y-2 rounded-lg border border-white/10 bg-[#0E1116] p-3">
-            <textarea value={manualText} onChange={(e) => setManualText(e.target.value)} rows={5} placeholder="Paste SRT or WebVTT content here..." className={FIELD + ' font-mono'} />
+            <textarea value={manualText} onChange={(e) => setManualText(e.target.value)} rows={4} placeholder="Paste SRT or WebVTT content here..." className={FIELD + ' font-mono'} />
             <button type="button" onClick={handleApplyManualPaste} className={BTN_PRIMARY}>Load Pasted Subtitles</button>
           </div>
         )}
       </section>
 
-      {/* Studio Workspace: Player + Style Controls */}
+      {/* Studio Workspace: Stage + Controls */}
       <div className="grid gap-4 lg:grid-cols-12">
         <section className={PANEL + ' lg:col-span-7'}>
-          <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black border border-white/10 flex items-center justify-center">
+          <div className="flex items-center justify-between text-xs text-[#A3A3A3]">
+            <span>Preview Stage (drag caption vertically to snap position: {style.yPct}%)</span>
+            <select value={safeGuide} onChange={(e) => setSafeGuide(e.target.value as 'none' | '9:16' | '16:9')} className={FIELD + ' w-40'}>
+              <option value="9:16">9:16 Safe-Zone Guide</option>
+              <option value="16:9">16:9 Safe-Zone Guide</option>
+              <option value="none">No Guide</option>
+            </select>
+          </div>
+
+          <div
+            ref={stageRef}
+            onPointerMove={handleStagePointerMove}
+            onPointerUp={() => { draggingRef.current = false; }}
+            onPointerLeave={() => { draggingRef.current = false; }}
+            className="relative aspect-video w-full overflow-hidden rounded-lg bg-black border border-white/10 flex items-center justify-center select-none"
+          >
             {mediaUrl ? (
               isVideo ? (
                 <video
@@ -608,21 +782,24 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                   className="h-full w-full object-contain"
                 />
               ) : (
-                <audio
-                  src={mediaUrl}
-                  controls
-                  onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-                  className="w-11/12"
-                />
+                <audio src={mediaUrl} controls onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)} className="w-11/12" />
               )
             ) : (
-              <span className="text-xs text-[#7B8598]">Video / Audio Preview Stage</span>
+              <span className="text-xs text-[#7B8598]">Upload a video or click &ldquo;Try Sample Clip&rdquo; above</span>
+            )}
+
+            {safeGuide !== 'none' && (
+              <div className={`pointer-events-none absolute inset-y-4 left-1/2 -translate-x-1/2 border border-dashed border-cyan-400/40 ${safeGuide === '9:16' ? 'w-[32%]' : 'w-[88%]'}`}>
+                <span className="absolute top-1 left-1 text-[10px] text-cyan-300/70">{safeGuide} safe</span>
+              </div>
             )}
 
             {activeSegment && (
               <div
-                className={`pointer-events-none absolute left-1/2 -translate-x-1/2 w-[90%] text-center ${posClass}`}
+                onPointerDown={() => { draggingRef.current = true; }}
                 style={{
+                  top: `${style.yPct}%`,
+                  transform: 'translate(-50%, -50%)',
                   fontFamily: `"${style.fontFamily}", sans-serif`,
                   fontSize: `${Math.max(14, Math.round(style.fontSize * 0.65))}px`,
                   fontWeight: style.fontWeight,
@@ -630,17 +807,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                   textShadow: style.shadowBlur > 0 ? `0 2px ${style.shadowBlur}px rgba(0,0,0,0.9)` : 'none',
                   WebkitTextStroke: style.strokeWidth > 0 ? `${Math.max(1, style.strokeWidth * 0.4)}px ${style.strokeColor}` : undefined,
                 }}
+                className="cursor-ns-resize absolute left-1/2 w-[90%] text-center"
+                title="Drag vertically to reposition caption"
               >
-                <span
-                  className="inline-block rounded-md px-3 py-1"
-                  style={{ backgroundColor: style.bgEnabled ? style.bgColor : 'transparent', color: style.textColor }}
-                >
+                <span className="inline-block rounded-md px-3 py-1" style={{ backgroundColor: style.bgEnabled ? style.bgColor : 'transparent', color: style.textColor }}>
                   {style.karaoke
-                    ? activeWords.map((w, i) => (
-                        <span key={i} style={{ color: w.active ? style.highlightColor : style.textColor }}>
-                          {w.word}{' '}
-                        </span>
-                      ))
+                    ? activeWords.map((w, i) => <span key={i} style={{ color: w.active ? style.highlightColor : style.textColor }}>{w.word} </span>)
                     : wrapCaptionLines(activeSegment.text, style.maxCharsPerLine, style.maxLines).join(' ')}
                 </span>
               </div>
@@ -652,9 +824,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             <button type="button" onClick={exportVtt} className={BTN_SECONDARY}>Download .VTT</button>
             <button type="button" onClick={exportAss} className={BTN_SECONDARY}>Download Styled .ASS</button>
             <button type="button" onClick={() => void exportBurnedVideo()} disabled={busy || !mediaUrl || !isVideo} className={BTN_PRIMARY}>
-              {burnProgress !== null ? `Burning In (${burnProgress}%)...` : 'Export Video with Burned-In Subtitles'}
+              Export Video with Burned-In Subtitles
             </button>
           </div>
+          {audioTrackStatus && <p className="text-[11px] text-[#94A3B8]">Export Audio Status: {audioTrackStatus}</p>}
           {status && <p role="status" className="text-xs text-[#CBD5E1]">{status}</p>}
         </section>
 
@@ -674,12 +847,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 {FONT_OPTIONS.map((f) => <option key={f} value={f}>{f}</option>)}
               </select>
             </label>
-            <label className="text-[11px] text-[#A3A3A3]">Position
-              <select value={style.position} onChange={(e) => setStyle({ ...style, position: e.target.value as CaptionStyle['position'] })} className={FIELD + ' mt-1'}>
-                <option value="bottom">Bottom</option>
-                <option value="safe-zone">Safe Zone (Shorts/Reels)</option>
-                <option value="center">Center</option>
-                <option value="top">Top</option>
+            <label className="text-[11px] text-[#A3A3A3]">Snap Position
+              <select value={style.position} onChange={(e) => setPositionSnap(e.target.value as CaptionStyle['position'])} className={FIELD + ' mt-1'}>
+                <option value="bottom">Bottom (86%)</option>
+                <option value="safe-zone">Safe Zone (76%)</option>
+                <option value="center">Center (50%)</option>
+                <option value="top">Top (14%)</option>
+                <option value="custom">Custom ({style.yPct}%)</option>
               </select>
             </label>
             <label className="text-[11px] text-[#A3A3A3]">Size ({style.fontSize}px)
@@ -706,7 +880,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             <label className="flex items-center gap-1.5">Stroke <input type="color" value={style.strokeColor} onChange={(e) => setStyle({ ...style, strokeColor: e.target.value })} /></label>
             <label className="flex items-center gap-1.5">Highlight <input type="color" value={style.highlightColor} onChange={(e) => setStyle({ ...style, highlightColor: e.target.value })} /></label>
             <label className="flex items-center gap-1.5"><input type="checkbox" checked={style.bgEnabled} onChange={(e) => setStyle({ ...style, bgEnabled: e.target.checked })} /> Pill Bg</label>
-            <label className="flex items-center gap-1.5"><input type="checkbox" checked={style.karaoke} onChange={(e) => setStyle({ ...style, karaoke: e.target.checked })} /> Karaoke Word Highlight</label>
+            <label className="flex items-center gap-1.5"><input type="checkbox" checked={style.karaoke} onChange={(e) => setStyle({ ...style, karaoke: e.target.checked })} /> Karaoke</label>
           </div>
         </section>
       </div>
