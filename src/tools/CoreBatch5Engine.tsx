@@ -87,7 +87,7 @@ export function CoreBatch5Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'mean-arterial-pressure-map-calc') setOutput(JSON.stringify(calcMap(nA || 120, nB || 80), null, 2));
       else if (key === 'creatinine-clearance-egfr-calc') setOutput(JSON.stringify(calcEgfrCockcroft(nB || 35, nA || 70, 1.0, 'male'), null, 2));
       else if (key === 'waist-to-hip-height-ratio-calc') setOutput(JSON.stringify(calcWaistRatios(nA || 85, nB || 95, nC || 175), null, 2));
-      else setOutput(`${tool.name}: Computed locally for inputs (${nA}, ${nB}, ${nC}).`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }

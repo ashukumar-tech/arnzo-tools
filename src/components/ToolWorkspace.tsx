@@ -6,6 +6,8 @@ import { ToolIcon } from '@/src/components/ToolIcon';
 import { resolveToolIcon } from '@/src/utils/resolveToolIcon';
 import { BRAND_INFO, PROCESSING_MODE_LABELS } from '@/src/data/brand';
 import { categoryToSlug, ENGINE_COMPONENTS } from '@/src/data/tools.config';
+import { FORMULA_SPECS } from '@/src/data/formulaSpecs';
+import { FormulaCalculator } from '@/src/tools/FormulaCalculator';
 import type { ToolCategory, ToolDefinition } from '@/src/types/tool';
 import { getToolUsageNote } from '@/src/utils/toolHead';
 
@@ -52,6 +54,7 @@ export function ToolWorkspace({
   onNavigatePrivacy,
   onBackToHub,
 }: ToolWorkspaceProps) {
+  const hasFormulaSpec = Boolean(FORMULA_SPECS[tool.presetKey || tool.id]);
   const LazyToolComponent = ENGINE_COMPONENTS[tool.engine];
   const usageNote = getToolUsageNote(tool);
 
@@ -128,7 +131,7 @@ export function ToolWorkspace({
       <ErrorBoundary onReset={onBackToHub}>
         <Suspense fallback={<WorkspaceSkeleton />}>
           <EngineReadyGate>
-            <LazyToolComponent tool={tool} />
+            {hasFormulaSpec ? <FormulaCalculator tool={tool} /> : <LazyToolComponent tool={tool} />}
           </EngineReadyGate>
         </Suspense>
       </ErrorBoundary>

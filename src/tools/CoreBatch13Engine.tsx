@@ -28,7 +28,7 @@ export function CoreBatch13Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'ethereum-wei-gwei-eth-unit-converter') setOutput(JSON.stringify(ethToWeiGwei(a), null, 2));
       else if (key === 'dog-cat-daily-calorie-rer-mer-calc') setOutput(JSON.stringify(calcPetRerMer(nA || 10, 1.6), null, 2));
       else if (key === 'ansi-escape-code-terminal-color-stripper') setOutput(stripAnsiCodes(a));
-      else setOutput(`${tool.name}: Computed locally for (${a}, ${b}, ${c}).`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }

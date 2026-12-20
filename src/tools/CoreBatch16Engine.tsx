@@ -28,7 +28,7 @@ export function CoreBatch16Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'kelly-criterion-position-sizing-calc') setOutput(`Full Kelly: ${calcKellyFraction(nA || 0.55, nB || 2.0)}%`);
       else if (key === 'lumber-board-feet-woodworking-cost-calc') setOutput(`Board Feet: ${calcBoardFeet(nA || 2, nB || 6, nC || 8)} bf`);
       else if (key === 'home-brewing-abv-ibu-og-fg-calculator') setOutput(`ABV: ${calcHomeBrewAbv(nA || 1.055, nB || 1.012)}%`);
-      else setOutput(`${tool.name}: Executed 100% locally in browser for (${a}, ${b}, ${c}).`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }

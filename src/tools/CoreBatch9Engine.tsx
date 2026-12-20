@@ -30,7 +30,7 @@ export function CoreBatch9Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'invoice-gst-reverse-calculator-india') setOutput(JSON.stringify(calcReverseGst(nA, nB || 18), null, 2));
       else if (key === 'advance-tax-installment-planner-india') setOutput(JSON.stringify(calcAdvanceTaxIndia(nA), null, 2));
       else if (key === 'decimal-degrees-to-dms-gps-converter') setOutput(`Lat DMS: ${decimalToDms(nA)}\nLon DMS: ${decimalToDms(nB)}`);
-      else setOutput(`${tool.name}: Computed locally for (${nA}, ${nB}, ${nC}).`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }

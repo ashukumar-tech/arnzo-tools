@@ -30,7 +30,7 @@ export function CoreBatch12Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'carnot-heat-engine-cop-efficiency') setOutput(JSON.stringify(calcCarnotEfficiency(nA || 300, nB || 25), null, 2));
       else if (key === 'henderson-hasselbalch-buffer-ph-calc') setOutput(JSON.stringify(calcHendersonHasselbalch(nA || 4.76, nB || 0.1, nC || 0.1), null, 2));
       else if (key === 'mouse-edpi-cm360-sensitivity-conv') setOutput(JSON.stringify(calcEdpi(nA || 800, nB || 0.35), null, 2));
-      else setOutput(`${tool.name}: Computed locally for (${nA}, ${nB}, ${nC}, ${nD}).`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }

@@ -32,10 +32,8 @@ export const CoreBatch32Engine: React.FC<CoreBatch32EngineProps> = ({ presetKey 
         return calcRoofShingleBundles(valA * 20, 10);
       default:
         return {
-          primaryResult: Number((valA * 1.15 + valB - valC).toFixed(4)),
-          secondaryResult: Number(((valA + valB) / Math.max(1, valD)).toFixed(4)),
-          inputLength: textInput.length,
-          mode: presetKey || 'client-side-utility',
+          status: 'not-available',
+          message: 'This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.',
         };
     }
   }, [presetKey, valA, valB, valC, valD, textInput]);

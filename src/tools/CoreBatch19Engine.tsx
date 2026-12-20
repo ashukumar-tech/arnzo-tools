@@ -28,7 +28,7 @@ export function CoreBatch19Engine({ tool }: { tool: ToolDefinition }) {
       else if (key === 'corrected-qt-interval-qtc-bazett-calc') setOutput(JSON.stringify(calcQtcBazett(nA || 400, nB || 75), null, 2));
       else if (key === 'process-capability-cp-cpk-pp-ppk-calc') setOutput(JSON.stringify(calcCpCpk(10, 2, 6, 0.5), null, 2));
       else if (key === 'spf-dns-lookup-count-flattener-audit') setOutput(JSON.stringify(countSpfLookups(a), null, 2));
-      else setOutput(`${tool.name}: Executed 100% locally in browser for (${a}, ${b}, ${c}).`);
+      else setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }

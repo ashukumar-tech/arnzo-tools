@@ -30,7 +30,7 @@ export function CoreBatch8Engine({ tool }: { tool: ToolDefinition }) {
         const bpm = Number(inputA) || 120;
         setOutput(`BPM: ${bpm}\n1/4 note: ${(60000 / bpm).toFixed(2)} ms\n1/8 note: ${(30000 / bpm).toFixed(2)} ms`);
       } else {
-        setOutput(`${tool.name}: Processed "${inputA}" locally in browser.`);
+        setOutput('This calculator is not available yet. No verified formula has been added for this tool, so no result is shown instead of a made-up number.');
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
