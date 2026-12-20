@@ -955,17 +955,32 @@ export function hydrateToolDetails(tool: ToolDefinition): HydratedToolDetails {
   const metaDescription = getToolMetaDescription(tool);
   const usageNote = getToolUsageNote(tool);
 
+  const lastReviewed = tool.lastReviewed ?? tool.editorial?.lastReviewed;
+  const hasToolSpecificQuickAnswer = Boolean(
+    converterDynamic.quickAnswer ?? tool.quickAnswer ?? tool.editorial?.summary,
+  );
+  const hasToolSpecificSteps = Boolean(tool.howToSteps && tool.howToSteps.length > 0);
+  const hasToolSpecificTechnical = Boolean(
+    tool.editorial?.formula ||
+      tool.editorial?.workedExample ||
+      (tool.editorial?.limitations && tool.editorial.limitations.length > 0) ||
+      (tool.limitations && tool.limitations.length > 0) ||
+      tool.formulaNote,
+  );
+
   const aeoQuickAnswer =
     converterDynamic.quickAnswer ??
     tool.quickAnswer ??
-    `${tool.name} is a free, browser-native ${tool.subcategory.toLowerCase()} utility on ARNZO that ${toThirdPersonSummary(tool.shortDescription)} Everything executes locally in your browser with zero server uploads.`;
+    tool.editorial?.summary ??
+    `${tool.name}: ${tool.shortDescription}`;
 
   const geoSummary =
     tool.geoSummary ??
-    `ARNZO ${tool.name} (${tool.category} · ${tool.subcategory}) executes 100% locally via ${info.runtime} with zero external APIs, zero file uploads, and zero tracking telemetry.`;
+    `Runs locally in your browser via ${info.runtime}.`;
 
-  const howToSteps = info.steps(tool.name, tool.subcategory);
-  const technicalDetails = info.tech(tool.name, tool.subcategory, tool.shortDescription);
+  const howToSteps = tool.howToSteps && tool.howToSteps.length > 0 ? tool.howToSteps : [];
+  const technicalDetails =
+    tool.editorial?.formula ?? tool.formulaNote ?? '';
 
   const examples =
     converterDynamic.examples ??
@@ -980,21 +995,29 @@ export function hydrateToolDetails(tool: ToolDefinition): HydratedToolDetails {
       ? buildDevCodecExamples(tool)
       : tool.engine === 'calculator'
       ? buildCalculatorExamples(tool)
-      : [
+      : tool.engine === 'json-formatter'
+      ? [
           { input: '{"b":2,"a":1}', output: '{\n  "a": 1,\n  "b": 2\n}', note: `${tool.name} formatted JSON` },
           { input: '{\n  "ok": true\n}', output: '{"ok":true}', note: 'Minified payload' },
           { input: '{"bad": [1, 2,]}', output: 'Syntax error at Line 1, Column 15', note: 'Trailing comma caught' },
-        ]);
+        ]
+      : []);
 
   const relatedKeywords = buildKeywords(tool.name, tool.category, tool.subcategory, tool.tags);
   const limitations =
-    tool.limitations && tool.limitations.length > 0 ? tool.limitations : info.limitations;
+    tool.editorial?.limitations && tool.editorial.limitations.length > 0
+      ? tool.editorial.limitations
+      : tool.limitations && tool.limitations.length > 0
+      ? tool.limitations
+      : [];
 
   const rawFaqs =
     converterDynamic.faqs ??
-    (tool.faqs && tool.faqs.length >= 4
+    (tool.faqs && tool.faqs.length > 0
       ? tool.faqs
-      : businessDynamic.faqs ?? imageDynamic.faqs ?? buildDomainFaqs(tool, info));
+      : businessDynamic.faqs ?? imageDynamic.faqs ?? []);
+
+  const hasToolSpecificFaqs = rawFaqs.length > 0;
 
   const faqs = rawFaqs.map((f, idx) =>
     idx === 0 && !f.question.includes(tool.name) && !f.answer.includes(tool.name)
@@ -1028,5 +1051,11 @@ export function hydrateToolDetails(tool: ToolDefinition): HydratedToolDetails {
     processingSummary: `${info.runtime}. ${info.privacy}`,
     siblingProduct,
     faqs,
+    hasToolSpecificQuickAnswer,
+    hasToolSpecificSteps,
+    hasToolSpecificTechnical,
+    hasToolSpecificFaqs,
+    lastReviewed,
+    editorial: tool.editorial,
   };
 }

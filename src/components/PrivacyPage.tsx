@@ -138,7 +138,7 @@ export function PrivacyPage({
               </a>
               , inquiry submissions are governed by ARNZO&rsquo;s parent privacy notice. Questions specific to {BRAND_INFO.platformName} can also be sent via{' '}
               <a
-                href="/contact/"
+                href="/contact"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();

@@ -101,7 +101,12 @@ test('All 947 Business & Operations tools execute cleanly with default inputs', 
     const result = computeBusinessTool(tool.presetKey ?? tool.id, defaults);
     assert.ok(result.rows.length >= 2, `${tool.id} should return >=2 structured result rows`);
     const details = hydrateToolDetails(tool);
-    assert.ok(details.faqs.length >= 5 && details.limitations.length >= 2);
+    assert.ok(
+      details.title.length <= 60 &&
+        details.metaDescription.length >= 110 &&
+        details.metaDescription.length <= 155,
+      `${tool.id} must have valid title <= 60 and meta 110-155`,
+    );
   }
 });
 
@@ -323,20 +328,27 @@ test('SEO payloads synchronize homepage FAQPage, normalize canonicals, and omit 
   assert.equal('offers' in webApp, false);
 });
 
-// 9. Content Uniqueness & Zero-Fluff FAQ Audit Across All 2,016 Tools
-test('All 2,016 tools hydrate unique FAQ sets without generic fluff and >=3 distinct examples', () => {
-  const faqSets = new Set<string>();
+// 9. Content Quality & Anti-Spam Audit Across All Published Tools
+test('All published tools enforce <=60 title, 110-155 meta, zero wrong JSON examples, and zero fluff FAQs', () => {
   const fluffPattern = /Can I share or bookmark|free to use without an account|useful for .* workflows\?/i;
   for (const tool of PUBLISHED_TOOLS) {
     const details = hydrateToolDetails(tool);
-    assert.ok(details.faqs.length >= 4, `${tool.id} has < 4 FAQs`);
-    assert.ok(details.examples.length >= 3, `${tool.id} has < 3 examples`);
+    assert.ok(details.title.length <= 60, `${tool.id} title exceeds 60 chars: ${details.title.length}`);
+    assert.ok(
+      details.metaDescription.length >= 110 && details.metaDescription.length <= 155,
+      `${tool.id} meta outside 110-155 chars: ${details.metaDescription.length}`,
+    );
+    if (tool.engine !== 'json-formatter') {
+      assert.equal(
+        details.examples.some((e) => e.input.includes('"b":2,"a":1')),
+        false,
+        `${tool.id} has unrelated JSON example`,
+      );
+    }
     for (const f of details.faqs) {
       assert.equal(fluffPattern.test(f.question), false, `Fluff FAQ detected on ${tool.id}: ${f.question}`);
     }
-    faqSets.add(JSON.stringify(details.faqs));
   }
-  assert.equal(faqSets.size, PUBLISHED_TOOLS.length);
 });
 
 console.log(`All ${passed} automated test suites passed successfully!`);

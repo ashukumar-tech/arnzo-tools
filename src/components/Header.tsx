@@ -113,7 +113,7 @@ export function Header({
           Categories
         </a>
         <a
-          href="/about/"
+          href="/about"
           onClick={(e) => {
             if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
               e.preventDefault();
@@ -145,7 +145,7 @@ export function Header({
         )}
 
         <a
-          href="/contact/"
+          href="/contact"
           onClick={(e) => {
             if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
               e.preventDefault();

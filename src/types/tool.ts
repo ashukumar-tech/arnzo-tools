@@ -161,6 +161,20 @@ export interface ToolExampleRow {
   note?: string;
 }
 
+export interface ToolEditorialSource {
+  label: string;
+  url: string;
+}
+
+export interface ToolEditorialContent {
+  summary?: string;
+  formula?: string;
+  workedExample?: string;
+  limitations?: string[];
+  sources?: ToolEditorialSource[];
+  lastReviewed?: string;
+}
+
 /**
  * Lightweight core tool definition loaded in the initial client bundle.
  * Full below-the-fold prose, reference tables, limitations, and FAQs
@@ -186,9 +200,12 @@ export interface ToolDefinition {
   quickAnswer?: string;
   geoSummary?: string;
   formulaNote?: string;
+  howToSteps?: string[];
   limitations?: string[];
   examples?: ToolExampleRow[];
   faqs?: ToolFAQ[];
+  lastReviewed?: string;
+  editorial?: ToolEditorialContent;
 }
 
 export interface HydratedToolDetails {
@@ -207,6 +224,12 @@ export interface HydratedToolDetails {
   processingSummary: string;
   siblingProduct?: ToolSiblingLink;
   faqs: ToolFAQ[];
+  hasToolSpecificQuickAnswer?: boolean;
+  hasToolSpecificSteps?: boolean;
+  hasToolSpecificTechnical?: boolean;
+  hasToolSpecificFaqs?: boolean;
+  lastReviewed?: string;
+  editorial?: ToolEditorialContent;
 }
 
 export interface PlannedToolRecord {

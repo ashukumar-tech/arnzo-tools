@@ -84,7 +84,7 @@ export function Footer({
             </li>
             <li>
               <a
-                href="/ecosystem/"
+                href="/ecosystem"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -105,7 +105,7 @@ export function Footer({
           <ul className="space-y-2 text-xs text-[#A3A3A3]">
             <li>
               <a
-                href="/about/"
+                href="/about"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -119,7 +119,7 @@ export function Footer({
             </li>
             <li>
               <a
-                href="/privacy/"
+                href="/privacy"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -133,7 +133,7 @@ export function Footer({
             </li>
             <li>
               <a
-                href="/contact/"
+                href="/contact"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();

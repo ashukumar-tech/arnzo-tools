@@ -101,7 +101,7 @@ export function EcosystemPage({ onNavigateHome, onNavigatePage }: EcosystemPageP
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="/about/"
+            href="/about"
             onClick={(e) => {
               if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                 e.preventDefault();
@@ -113,7 +113,7 @@ export function EcosystemPage({ onNavigateHome, onNavigatePage }: EcosystemPageP
             About ARNZO
           </a>
           <a
-            href="/contact/"
+            href="/contact"
             onClick={(e) => {
               if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                 e.preventDefault();

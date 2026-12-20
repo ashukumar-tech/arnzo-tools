@@ -1,83 +1,87 @@
 import type { ToolDefinition } from '@/src/types/tool';
 
 /**
- * Generates clean 140–160 character SEO meta descriptions on demand without
+ * Generates clean 110–155 character SEO meta descriptions on demand without
  * pre-materializing 1,000+ redundant strings into the initial JS bundle.
  */
+function trimAtWordBoundary(text: string, maxLen: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(' ');
+  const base = lastSpace > Math.floor(maxLen * 0.6) ? cut.slice(0, lastSpace) : cut;
+  return base.replace(/[,;:\-–\s]+$/, '');
+}
+
 export function fitMetaDescription(primary: string, toolName: string, category: string): string {
   const cleanPrimary = primary.replace(/\s+/g, ' ').trim().replace(/\.+$/, '');
   const catLower = category.toLowerCase();
 
   const completeEndings = [
-    ` Free ${catLower} tool on ARNZO with instant local results and zero uploads.`,
-    ` Run ${toolName} directly in your browser on ARNZO with zero uploads.`,
-    ` Free client-side ${catLower} utility by ARNZO with instant local output.`,
-    ` Instant browser execution on ARNZO with zero tracking or signups.`,
-    ` Free client-side browser utility by ARNZO with zero uploads.`,
-    ` Fast local execution in your browser on ARNZO.`,
-    ` Free online browser tool by ARNZO.`,
-    ` Runs locally in your browser.`,
+    ` Use ${toolName} online in your browser.`,
+    ` Free ${catLower} tool on ARNZO, runs locally.`,
+    ` Free client-side ${catLower} tool on ARNZO.`,
+    ` Runs locally in your browser on ARNZO.`,
+    ` Client-side tool on ARNZO, zero uploads.`,
+    ` Runs locally in browser.`,
   ];
 
   for (const ending of completeEndings) {
     const candidate = `${cleanPrimary}.${ending}`;
-    if (candidate.length >= 140 && candidate.length <= 160) {
+    if (candidate.length >= 110 && candidate.length <= 155) {
       return candidate;
     }
   }
 
-  const shortBase = `${cleanPrimary}. Run ${toolName} locally in your browser on ARNZO.`;
-  if (shortBase.length >= 140 && shortBase.length <= 160) {
-    return shortBase;
+  if (cleanPrimary.length >= 109 && cleanPrimary.length <= 154) {
+    return `${cleanPrimary}.`;
   }
 
-  const base = `${cleanPrimary}.`;
-  const minAdd = 140 - base.length;
-  const maxAdd = 160 - base.length;
-
-  if (maxAdd <= 0) {
-    const cut = cleanPrimary.slice(0, 159);
-    const lastSpace = cut.lastIndexOf(' ');
-    return `${(lastSpace > 135 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\s]+$/, '')}.`;
+  if (cleanPrimary.length > 154) {
+    const cut = trimAtWordBoundary(cleanPrimary, 154).replace(
+      /\b(and|or|with|for|on|in|to|of|the|a|an|zero)$/i,
+      '',
+    ).replace(/[,;:\-–\s.]+$/, '');
+    if (cut.length >= 109 && cut.length <= 154) {
+      return `${cut}.`;
+    }
+    return `${trimAtWordBoundary(cleanPrimary, 154)}.`;
   }
 
-  const dynamicClauses = [
-    ` Fast, free ${toolName} utility running client-side on ARNZO with zero file uploads.`,
-    ` Use ${toolName} free online on ARNZO with instant client-side browser execution.`,
-    ` Free ${toolName} on ARNZO: runs locally in browser with zero uploads.`,
-    ` Free client-side ${toolName} on ARNZO with zero server uploads.`,
-    ` Instant local ${toolName} on ARNZO with zero uploads.`,
-    ` Free client-side browser tool by ARNZO, zero uploads.`,
-    ` Free browser-native utility on ARNZO, zero uploads.`,
-    ` Fast client-side ARNZO utility with zero uploads.`,
-    ` Instant client-side ARNZO browser utility.`,
-    ` Free browser tool on ARNZO.`,
-  ];
-
-  for (const clause of dynamicClauses) {
-    if (clause.length >= minAdd && clause.length <= maxAdd) {
-      return `${base}${clause}`;
+  const expanded = `${cleanPrimary}. Run ${toolName} locally in your browser on ARNZO with zero uploads.`;
+  if (expanded.length >= 110 && expanded.length <= 155) {
+    return expanded;
+  }
+  if (expanded.length > 155) {
+    const cut = trimAtWordBoundary(expanded, 154).replace(
+      /\b(and|or|with|for|on|in|to|of|the|a|an|zero)$/i,
+      '',
+    ).replace(/[,;:\-–\s.]+$/, '');
+    if (cut.length >= 109 && cut.length <= 154) {
+      return `${cut}.`;
     }
   }
 
-  const fallback = ` Use ${toolName} free online on ARNZO for fast, private, client-side browser processing with zero server uploads or account signups.`;
-  const target = `${base}${fallback}`;
-  if (target.length <= 160 && target.length >= 140) {
-    return target;
+  const padded = `${cleanPrimary}. Free online ${toolName} (${catLower}) running locally in your browser on ARNZO.`;
+  if (padded.length <= 155 && padded.length >= 110) {
+    return padded;
   }
-  const cut = target.slice(0, 159);
-  const lastSpace = cut.lastIndexOf(' ');
-  const trimmed = (lastSpace > 138 ? cut.slice(0, lastSpace) : cut)
-    .replace(/\b(and|or|with|for|on|in|to|of|the|a|an|zero)$/i, '')
-    .replace(/[,;:\s.]+$/, '');
-  if (trimmed.length >= 139 && trimmed.length <= 159) {
-    return `${trimmed}.`;
-  }
-  return `${base} Free client-side ARNZO ${catLower} tool with instant browser results.`.slice(0, 160);
+  return `${trimAtWordBoundary(padded, 154)}.`;
 }
 
 export function getToolTitle(tool: ToolDefinition): string {
-  return `${tool.name} – Free Online ${tool.subcategory} Tool | ARNZO`;
+  const suffix = ' | ARNZO';
+  const maxTotal = 60;
+  const benefit = trimAtWordBoundary(tool.subcategory, 18);
+  const withBenefit = `${tool.name} - ${benefit}${suffix}`;
+  if (withBenefit.length <= maxTotal) {
+    return withBenefit;
+  }
+  const plain = `${tool.name}${suffix}`;
+  if (plain.length <= maxTotal) {
+    return plain;
+  }
+  return `${trimAtWordBoundary(tool.name, maxTotal - suffix.length)}${suffix}`;
 }
 
 export function getToolMetaDescription(tool: ToolDefinition): string {

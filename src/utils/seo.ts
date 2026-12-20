@@ -230,24 +230,31 @@ export function buildToolSeo(
   const abstractText = details?.aeoQuickAnswer ?? tool.shortDescription;
   const categorySlug = categoryToSlug(tool.category);
 
+  const lastReviewed = tool.lastReviewed ?? tool.editorial?.lastReviewed ?? details?.lastReviewed;
+  const webAppNode: Record<string, unknown> = {
+    '@type': 'WebApplication',
+    '@id': `${canonicalUrl}#app`,
+    name: tool.name,
+    url: canonicalUrl,
+    applicationCategory:
+      tool.category === 'Business & Operations' ? 'BusinessApplication' : 'UtilitiesApplication',
+    operatingSystem: 'All',
+    isAccessibleForFree: true,
+    description,
+    abstract: abstractText,
+    isPartOf: { '@id': `${origin}/#website` },
+    publisher: { '@id': BRAND_INFO.organizationId },
+    provider: { '@id': BRAND_INFO.organizationId },
+  };
+  if (lastReviewed) {
+    webAppNode.dateModified = lastReviewed;
+    webAppNode.author = { '@type': 'Organization', '@id': BRAND_INFO.organizationId };
+  }
+
   const graph: Record<string, unknown>[] = [
     buildOrganizationEntity(),
     buildWebsiteEntity(origin),
-    {
-      '@type': 'WebApplication',
-      '@id': `${canonicalUrl}#app`,
-      name: tool.name,
-      url: canonicalUrl,
-      applicationCategory:
-        tool.category === 'Business & Operations' ? 'BusinessApplication' : 'UtilitiesApplication',
-      operatingSystem: 'All',
-      isAccessibleForFree: true,
-      description,
-      abstract: abstractText,
-      isPartOf: { '@id': `${origin}/#website` },
-      publisher: { '@id': BRAND_INFO.organizationId },
-      provider: { '@id': BRAND_INFO.organizationId },
-    },
+    webAppNode,
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -287,31 +294,19 @@ export function buildToolSeo(
     });
   }
 
-  graph.push({
-    '@type': 'HowTo',
-    name: `How to use ${tool.name}`,
-    description: tool.shortDescription,
-    step: [
-      {
+  if (details && details.howToSteps.length > 0) {
+    graph.push({
+      '@type': 'HowTo',
+      name: `How to use ${tool.name}`,
+      description: tool.shortDescription,
+      step: details.howToSteps.map((stepText, idx) => ({
         '@type': 'HowToStep',
-        position: 1,
-        name: 'Enter input parameters',
-        text: `Provide your values or data in the ${tool.name} widget.`,
-      },
-      {
-        '@type': 'HowToStep',
-        position: 2,
-        name: 'Process locally in browser',
-        text: 'All calculations and transformations run 100% client-side in browser memory with zero server uploads.',
-      },
-      {
-        '@type': 'HowToStep',
-        position: 3,
-        name: 'Review and export results',
-        text: 'Inspect the computed output and copy or download your results.',
-      },
-    ],
-  });
+        position: idx + 1,
+        name: `Step ${idx + 1}`,
+        text: stepText,
+      })),
+    });
+  }
 
   return {
     title,
@@ -342,30 +337,30 @@ export function buildEditorialPageSeo(
     { path: string; title: string; description: string; breadcrumb: string; schemaType: string }
   > = {
     about: {
-      path: '/about/',
+      path: '/about',
       title: `About ARNZO & ${SITE_NAME} – Digital Utility Engineering`,
       description: `Learn how ARNZO (arnzo.com) builds practical browser utilities, focused SaaS software, and client-side web tools across ${SITE_NAME}.`,
       breadcrumb: 'About ARNZO',
       schemaType: 'AboutPage',
     },
     ecosystem: {
-      path: '/ecosystem/',
+      path: '/ecosystem',
       title: `ARNZO Ecosystem – Verified Products & Utility Subdomains`,
       description: `Explore verified web utilities and software products built by ARNZO, including ${SITE_NAME}, PDF Tools, JSON Formatter, DealNest NCR, and Typing Hacker Lab.`,
       breadcrumb: 'Ecosystem',
       schemaType: 'CollectionPage',
     },
     privacy: {
-      path: '/privacy/',
+      path: '/privacy',
       title: `Privacy Policy & Tool Processing Audit – ${SITE_NAME}`,
       description: `Transparent privacy policy and processing classification across all ${totalTools} utilities on ${SITE_NAME}, covering file handling, storage, fonts, and Cloudflare edge hosting.`,
       breadcrumb: 'Privacy Policy',
       schemaType: 'WebPage',
     },
     contact: {
-      path: '/contact/',
+      path: '/contact',
       title: `Contact ARNZO – Support, Feedback & Project Inquiries`,
-      description: `Contact the ARNZO team via contact@arnzo.com or arnzo.com/contact to report a utility bug, suggest improvements, or discuss software development.`,
+      description: `Contact the ARNZO team via ${BRAND_INFO.contactEmail} or arnzo.com/contact to report a utility bug, suggest improvements, or discuss software development.`,
       breadcrumb: 'Contact',
       schemaType: 'ContactPage',
     },

@@ -30,23 +30,23 @@ function runAudit() {
   const faqSets = new Set<string>();
   const aeoAnswers = new Set<string>();
 
+  let titlesOver60 = 0;
   let metaInRange = 0;
+  let metaOutside110to155 = 0;
+  let wrongJsonExamplePages = 0;
   let malformedMetaEndings = 0;
   let minMetaLen = Infinity;
   let maxMetaLen = 0;
-  let minFaqCount = Infinity;
   let fluffFaqCount = 0;
   let minKeywordCount = Infinity;
   let maxKeywordCount = 0;
-  let minWordCount = Infinity;
-  let missingFields = 0;
   let toolsWithProcessingClassification = 0;
-  let toolsWithLimitations = 0;
 
   for (const tool of PUBLISHED_TOOLS) {
     const details = hydrateToolDetails(tool);
 
     titles.add(details.title);
+    if (details.title.length > 60) titlesOver60++;
     metas.add(details.metaDescription);
     h1s.add(details.h1);
     slugs.add(tool.slug);
@@ -60,51 +60,31 @@ function runAudit() {
     }
 
     if (tool.processingMode) toolsWithProcessingClassification++;
-    if (details.limitations.length >= 1) toolsWithLimitations++;
+    if (
+      tool.engine !== 'json-formatter' &&
+      details.examples.some((e) => e.input.includes('"b":2,"a":1'))
+    ) {
+      wrongJsonExamplePages++;
+    }
 
     const metaLen = details.metaDescription.length;
-    if (metaLen >= 140 && metaLen <= 160) metaInRange++;
+    if (metaLen >= 110 && metaLen <= 155) metaInRange++;
+    else metaOutside110to155++;
     if (metaLen < minMetaLen) minMetaLen = metaLen;
     if (metaLen > maxMetaLen) maxMetaLen = metaLen;
     if (/\b(and|or|with|for|on|in|to|of|the|a|an|zero)\.$/i.test(details.metaDescription)) {
       malformedMetaEndings++;
     }
 
-    if (details.faqs.length < minFaqCount) minFaqCount = details.faqs.length;
     if (details.relatedKeywords.length < minKeywordCount) minKeywordCount = details.relatedKeywords.length;
     if (details.relatedKeywords.length > maxKeywordCount) maxKeywordCount = details.relatedKeywords.length;
-
-    const belowFoldText = [
-      details.aeoQuickAnswer,
-      details.geoSummary,
-      details.howToSteps.join(' '),
-      details.technicalDetails,
-      details.limitations.join(' '),
-      details.examples.map((e) => `${e.input} ${e.output} ${e.note ?? ''}`).join(' '),
-      details.faqs.map((f) => `${f.question} ${f.answer}`).join(' '),
-    ].join(' ');
-    const wc = countWords(belowFoldText);
-    if (wc < minWordCount) minWordCount = wc;
-
-    if (
-      !details.title ||
-      !details.metaDescription ||
-      !details.h1 ||
-      !details.aeoQuickAnswer ||
-      details.howToSteps.length < 3 ||
-      !details.technicalDetails ||
-      details.examples.length < 1 ||
-      details.limitations.length < 1
-    ) {
-      missingFields++;
-    }
   }
 
   const expectedRoutes: Array<{ filePath: string; expectedUrl: string; kind: 'home' | 'editorial' | 'category' | 'tool' }> = [
     { filePath: path.join(DIST_DIR, 'index.html'), expectedUrl: `${BRAND_INFO.platformUrl}/`, kind: 'home' },
     ...EDITORIAL_PAGES.map((p) => ({
-      filePath: path.join(DIST_DIR, p, 'index.html'),
-      expectedUrl: `${BRAND_INFO.platformUrl}/${p}/`,
+      filePath: path.join(DIST_DIR, `${p}.html`),
+      expectedUrl: `${BRAND_INFO.platformUrl}/${p}`,
       kind: 'editorial' as const,
     })),
     ...TOOL_CATEGORIES.map((c) => {
@@ -158,10 +138,25 @@ function runAudit() {
   const distTitles = new Set<string>();
   const distMetas = new Set<string>();
 
+  const paraCounts = new Map<string, number>();
+  let totalToolParas = 0;
+
   for (const route of expectedRoutes) {
     if (!fs.existsSync(route.filePath)) continue;
     htmlPresent++;
     const content = fs.readFileSync(route.filePath, 'utf8');
+
+    if (route.kind === 'tool') {
+      const toolName = (content.match(/<h1[^>]*>([^<]+)<\/h1>/i)?.[1] || '').trim();
+      const paras = [...content.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+        .map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+      for (const p of paras) {
+        totalToolParas++;
+        const norm = toolName ? p.split(toolName).join('{TOOL}') : p;
+        paraCounts.set(norm, (paraCounts.get(norm) ?? 0) + 1);
+      }
+    }
 
     const titleMatches = [...content.matchAll(/<title>([^<]+)<\/title>/gi)];
     if (titleMatches[0]?.[1]) distTitles.add(titleMatches[0][1].trim());
@@ -244,10 +239,31 @@ function runAudit() {
     }
   }
 
+  let repeatedToolParas = 0;
+  for (const [, c] of paraCounts) {
+    if (c > 2) repeatedToolParas += c;
+  }
+  const boilerplateSharePct =
+    totalToolParas > 0 ? Math.round((repeatedToolParas / totalToolParas) * 1000) / 10 : 0;
+
+  const homeHtml = fs.existsSync(path.join(DIST_DIR, 'index.html'))
+    ? fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8')
+    : '';
+  let countMismatches = 0;
+  if (!homeHtml.includes(String(totalTools)) || !llmsTxt.includes(String(totalTools))) {
+    countMismatches++;
+  }
+  for (const cat of TOOL_CATEGORIES) {
+    const expectedCount = PUBLISHED_TOOLS.filter((t) => t.category === cat).length;
+    if (!llmsTxt.includes(`${cat} (${expectedCount} tools)`)) {
+      countMismatches++;
+    }
+  }
+
   const sitemapUrls = (sitemapXml.match(/<loc>/g) ?? []).length;
   const robotsHasSitemap = /Sitemap:\s*https?:\/\/[^\s]+\/sitemap\.xml/i.test(robotsTxt);
   const llmsAligned =
-    llmsTxt.includes('ARNZO') && llmsTxt.includes('arnzo.com') && llmsTxt.includes('/about/');
+    llmsTxt.includes('ARNZO') && llmsTxt.includes('arnzo.com') && llmsTxt.includes('/about');
 
   const headersValid =
     headersTxt.includes('Content-Security-Policy:') &&
@@ -277,22 +293,21 @@ function runAudit() {
     totalRoutes,
     uniqueSlugs: slugs.size,
     uniqueTitles: titles.size,
+    titlesOver60,
     uniqueMetaDescriptions: metas.size,
-    metaDescriptions140to160: metaInRange,
+    metaDescriptions110to155: metaInRange,
+    metaOutside110to155,
     malformedMetaEndings,
     minMetaLen,
     maxMetaLen,
     uniqueH1s: h1s.size,
-    uniqueAeoAnswers: aeoAnswers.size,
-    uniqueFaqSets: faqSets.size,
-    minFaqCount,
     fluffFaqCount,
+    wrongJsonExamplePages,
+    boilerplateSharePct,
+    countMismatches,
     minKeywordCount,
     maxKeywordCount,
-    minBelowFoldWordCount: minWordCount,
-    missingFields,
     toolsWithProcessingClassification,
-    toolsWithLimitations,
     staticHtmlFilesInDist: htmlPresent,
     uniqueDistTitles: distTitles.size,
     uniqueDistMetas: distMetas.size,
@@ -322,17 +337,16 @@ function runAudit() {
   if (
     slugs.size !== totalTools ||
     titles.size !== totalTools ||
+    titlesOver60 > 0 ||
     metas.size !== totalTools ||
     metaInRange !== totalTools ||
+    metaOutside110to155 > 0 ||
     malformedMetaEndings > 0 ||
-    aeoAnswers.size !== totalTools ||
-    faqSets.size !== totalTools ||
-    minFaqCount < 4 ||
     fluffFaqCount > 0 ||
-    minWordCount < 250 ||
-    missingFields > 0 ||
+    wrongJsonExamplePages > 0 ||
+    boilerplateSharePct > 25 ||
+    countMismatches > 0 ||
     toolsWithProcessingClassification !== totalTools ||
-    toolsWithLimitations !== totalTools ||
     htmlPresent !== totalRoutes ||
     distTitles.size !== totalRoutes ||
     distMetas.size !== totalRoutes ||

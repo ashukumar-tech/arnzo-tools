@@ -46,7 +46,7 @@ export function ToolSeoSections({
               <span>{PROCESSING_MODE_LABELS[tool.processingMode]}</span>
             </div>
             <a
-              href="/privacy/"
+              href="/privacy"
               onClick={(e) => {
                 if (onNavigatePrivacy && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                   e.preventDefault();

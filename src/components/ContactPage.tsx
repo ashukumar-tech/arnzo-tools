@@ -94,7 +94,7 @@ export function ContactPage({ onNavigatePage }: ContactPageProps) {
         </ul>
         <div className="pt-3 border-t border-[#292929] flex flex-wrap gap-4 text-xs">
           <a
-            href="/about/"
+            href="/about"
             onClick={(e) => {
               if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                 e.preventDefault();
@@ -106,7 +106,7 @@ export function ContactPage({ onNavigatePage }: ContactPageProps) {
             About ARNZO
           </a>
           <a
-            href="/ecosystem/"
+            href="/ecosystem"
             onClick={(e) => {
               if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                 e.preventDefault();
@@ -118,7 +118,7 @@ export function ContactPage({ onNavigatePage }: ContactPageProps) {
             Product Ecosystem
           </a>
           <a
-            href="/privacy/"
+            href="/privacy"
             onClick={(e) => {
               if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                 e.preventDefault();

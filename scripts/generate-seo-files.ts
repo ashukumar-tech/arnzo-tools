@@ -7,10 +7,9 @@ import { PUBLISHED_TOOLS } from '../src/data/tools.config.ts';
 import { hydrateToolDetails } from '../src/utils/toolContent.ts';
 
 const SITE_ORIGIN = (process.env.SITE_URL || BRAND_INFO.platformUrl).replace(/\/+$/, '');
-const TODAY = new Date().toISOString().slice(0, 10);
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 
-const EDITORIAL_PATHS = ['/about/', '/ecosystem/', '/privacy/', '/contact/'] as const;
+const EDITORIAL_PATHS = ['/about', '/ecosystem', '/privacy', '/contact'] as const;
 const BROWSE_CATEGORIES = getAvailableDiscoveryCategories(PUBLISHED_TOOLS);
 const BROWSE_COUNTS = getDiscoveryCategoryCounts(PUBLISHED_TOOLS);
 
@@ -24,41 +23,38 @@ function escapeXml(str: string): string {
 }
 
 function generateSitemap(): string {
-  const urls: Array<{ loc: string; priority: string; changefreq: string }> = [
-    { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'weekly' },
+  const urls: Array<{ loc: string; lastmod?: string }> = [
+    { loc: `${SITE_ORIGIN}/` },
     ...EDITORIAL_PATHS.map((p) => ({
       loc: `${SITE_ORIGIN}${p}`,
-      priority: '0.8',
-      changefreq: 'monthly',
     })),
   ];
 
   for (const cat of TOOL_CATEGORIES) {
     urls.push({
       loc: `${SITE_ORIGIN}/category/${categoryToSlug(cat)}`,
-      priority: '0.9',
-      changefreq: 'weekly',
     });
   }
 
   for (const category of BROWSE_CATEGORIES) {
-    urls.push({ loc: `${SITE_ORIGIN}/browse/${category.slug}`, priority: '0.85', changefreq: 'weekly' });
+    urls.push({ loc: `${SITE_ORIGIN}/browse/${category.slug}` });
   }
 
   for (const tool of PUBLISHED_TOOLS) {
+    const lastmod = tool.lastReviewed ?? tool.editorial?.lastReviewed;
     urls.push({
       loc: `${SITE_ORIGIN}/tools/${tool.slug}`,
-      priority: tool.featured || tool.popular ? '0.9' : '0.8',
-      changefreq: 'monthly',
+      ...(lastmod ? { lastmod } : {}),
     });
   }
 
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map(
-      (u) =>
-        `  <url><loc>${escapeXml(u.loc)}</loc><lastmod>${TODAY}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`,
+    ...urls.map((u) =>
+      u.lastmod
+        ? `  <url><loc>${escapeXml(u.loc)}</loc><lastmod>${escapeXml(u.lastmod)}</lastmod></url>`
+        : `  <url><loc>${escapeXml(u.loc)}</loc></url>`,
     ),
     '</urlset>',
     '',
@@ -113,10 +109,10 @@ function generateLlmsTxt(): string {
     '',
     '## Platform Pages',
     `- [Home](${SITE_ORIGIN}/)`,
-    `- [About ARNZO](${SITE_ORIGIN}/about/)`,
-    `- [ARNZO Ecosystem](${SITE_ORIGIN}/ecosystem/)`,
-    `- [Privacy Policy & Processing Audit](${SITE_ORIGIN}/privacy/)`,
-    `- [Contact](${SITE_ORIGIN}/contact/)`,
+    `- [About ARNZO](${SITE_ORIGIN}/about)`,
+    `- [ARNZO Ecosystem](${SITE_ORIGIN}/ecosystem)`,
+    `- [Privacy Policy & Processing Audit](${SITE_ORIGIN}/privacy)`,
+    `- [Contact](${SITE_ORIGIN}/contact)`,
     '',
     '## Processing Architecture & Privacy Audit',
     `- Audited Published Tools: ${PUBLISHED_TOOLS.length}`,

@@ -102,7 +102,7 @@ function renderShellHeader(): string {
           <a href="/">Home</a>
           <a href="/#directory">All Tools</a>
           <a href="/#categories">Categories</a>
-          <a href="/about/">About</a>
+          <a href="/about">About</a>
         </nav>
       </header>`;
 }
@@ -111,26 +111,26 @@ function renderShellFooter(): string {
   return `
       <footer class="pt-8 mt-10 border-t border-white/10 text-xs text-[#94A3B8] grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
-          <strong class="text-[#F8FAFC]">${escapeHtml(BRAND_INFO.platformName)}</strong>
-          <p class="mt-1">${escapeHtml(BRAND_INFO.tagline)}</p>
-          <p class="mt-1 text-[#7B8598]">${escapeHtml(BRAND_INFO.privacyStatement)}</p>
-          <p class="mt-1 text-[#64748B]">${escapeHtml(BRAND_INFO.copyright)}</p>
+          <h2 class="font-semibold text-[#F8FAFC]">${escapeHtml(BRAND_INFO.platformName)}</h2>
+          <div class="mt-1">${escapeHtml(BRAND_INFO.tagline)}</div>
+          <div class="mt-1 text-[#7B8598]">${escapeHtml(BRAND_INFO.privacyStatement)}</div>
+          <div class="mt-1 text-[#64748B]">${escapeHtml(BRAND_INFO.copyright)}</div>
         </div>
         <div>
-          <strong class="text-[#F8FAFC]">Explore</strong>
+          <h3 class="font-semibold text-[#F8FAFC]">Explore</h3>
           <ul class="mt-1 space-y-1">
             <li><a href="/">Home</a></li>
             <li><a href="/#directory">All Tools</a></li>
             <li><a href="/#categories">Categories</a></li>
-            <li><a href="/ecosystem/">Ecosystem</a></li>
+            <li><a href="/ecosystem">Ecosystem</a></li>
           </ul>
         </div>
         <div>
-          <strong class="text-[#F8FAFC]">ARNZO &amp; Trust</strong>
+          <h3 class="font-semibold text-[#F8FAFC]">ARNZO &amp; Trust</h3>
           <ul class="mt-1 space-y-1">
-            <li><a href="/about/">About ARNZO</a></li>
-            <li><a href="/privacy/">Privacy Policy</a></li>
-            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/about">About ARNZO</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/contact">Contact</a></li>
             <li><a href="${escapeHtml(BRAND_INFO.parentUrl)}">arnzo.com</a></li>
           </ul>
         </div>
@@ -177,9 +177,10 @@ function renderHubBody(category: ToolCategory | null): string {
   const heading = catMeta
     ? `${catMeta.name} Utilities (${list.length})`
     : `${BRAND_INFO.platformName} (${PUBLISHED_TOOLS.length}+ Client-Side Tools)`;
+  const subcounts = Array.from(new Set(list.map((t) => t.subcategory))).slice(0, 5);
   const intro = catMeta
-    ? catMeta.description
-    : 'Focused everyday browser utilities by ARNZO with zero file uploads. Explore dedicated tool pages below:';
+    ? `${catMeta.description} This category includes ${list.length} tools covering ${subcounts.join(', ')}.`
+    : `Directory of ${PUBLISHED_TOOLS.length} browser-based utilities by ARNZO with local client-side execution. Explore dedicated tool pages below.`;
 
   const featuredLinks = list
     .slice(0, 60)
@@ -190,10 +191,10 @@ function renderHubBody(category: ToolCategory | null): string {
     .join('\n          ');
 
   const hubFaqHtml = !category
-    ? `\n        <section aria-labelledby="hub-faq-heading">\n          <h2 id="hub-faq-heading">About ARNZO Utilities Hub</h2>\n          ${getHubFaqs(PUBLISHED_TOOLS.length)
+    ? `\n        <section aria-labelledby="hub-faq-heading">\n          <h2 id="hub-faq-heading">Frequently Asked Questions</h2>\n          ${getHubFaqs(PUBLISHED_TOOLS.length)
             .map(
               (f, idx) =>
-                `<details${idx === 0 ? ' open' : ''}><summary>${escapeHtml(f.question)}</summary><p>${escapeHtml(f.answer)}</p></details>`,
+                `<details${idx === 0 ? ' open' : ''}><summary><h3 class="inline font-medium">${escapeHtml(f.question)}</h3></summary><p>${escapeHtml(f.answer)}</p></details>`,
             )
             .join('\n          ')}\n        </section>`
     : '';
@@ -205,9 +206,12 @@ function renderHubBody(category: ToolCategory | null): string {
         <nav aria-label="Categories" class="text-xs text-[#94A3B8]">${renderCategoryLinksHtml()}</nav>
         <h1 class="text-2xl font-semibold text-[#F8FAFC]">${escapeHtml(heading)}</h1>
         <p class="text-sm text-[#94A3B8]">${escapeHtml(intro)}</p>
-        <ul class="space-y-2 text-sm text-[#CBD5E1]">
-          ${featuredLinks}
-        </ul>${hubFaqHtml}
+        <section aria-labelledby="tools-list-heading">
+          <h2 id="tools-list-heading" class="text-lg font-medium text-[#F8FAFC]">Available Utilities</h2>
+          <ul class="mt-3 space-y-2 text-sm text-[#CBD5E1]">
+            ${featuredLinks}
+          </ul>
+        </section>${hubFaqHtml}
       </main>
       ${renderShellFooter()}
     </div>`;
@@ -216,27 +220,47 @@ function renderHubBody(category: ToolCategory | null): string {
 function renderToolBody(tool: ToolDefinition, related: ToolDefinition[]): string {
   const details = hydrateToolDetails(tool);
 
-  const stepsHtml = details.howToSteps
-    .map((s, idx) => `<li><strong>0${idx + 1}.</strong> ${escapeHtml(s)}</li>`)
-    .join('\n            ');
+  const quickAnswerSection = details.hasToolSpecificQuickAnswer
+    ? `\n        <section>\n          <h2>Quick Answer: What does ${escapeHtml(tool.name)} do?</h2>\n          <p>${escapeHtml(details.aeoQuickAnswer)}</p>\n        </section>`
+    : '';
 
-  const limitationsHtml = details.limitations
-    .map((l) => `<li>${escapeHtml(l)}</li>`)
-    .join('\n            ');
+  const stepsSection = details.hasToolSpecificSteps
+    ? `\n        <section>\n          <h2>How to use ${escapeHtml(tool.name)}</h2>\n          <ol>${details.howToSteps.map((s, idx) => `<li><strong>0${idx + 1}.</strong> ${escapeHtml(s)}</li>`).join('\n            ')}</ol>\n        </section>`
+    : '';
 
-  const examplesHtml = details.examples
-    .map(
-      (ex) =>
-        `<tr><td>${escapeHtml(ex.input)}</td><td>${escapeHtml(ex.output)}</td><td>${escapeHtml(ex.note ?? '')}</td></tr>`,
-    )
-    .join('\n            ');
+  const editorialParts: string[] = [];
+  if (details.editorial?.formula || details.technicalDetails) {
+    editorialParts.push(`<p><strong>Formula / Method:</strong> ${escapeHtml(details.editorial?.formula ?? details.technicalDetails)}</p>`);
+  }
+  if (details.editorial?.workedExample) {
+    editorialParts.push(`<p><strong>Worked Example:</strong> ${escapeHtml(details.editorial.workedExample)}</p>`);
+  }
+  if (details.limitations.length > 0) {
+    editorialParts.push(`<ul>${details.limitations.map((l) => `<li>${escapeHtml(l)}</li>`).join('\n            ')}</ul>`);
+  }
+  if (details.editorial?.sources && details.editorial.sources.length > 0) {
+    editorialParts.push(
+      `<h3>Sources</h3><ul>${details.editorial.sources.map((src) => `<li><a href="${escapeHtml(src.url)}" rel="noopener noreferrer">${escapeHtml(src.label)}</a></li>`).join('')}</ul>`,
+    );
+  }
+  const editorialSection =
+    editorialParts.length > 0
+      ? `\n        <section>\n          <h2>Technical Guide &amp; Limitations</h2>\n          ${editorialParts.join('\n          ')}\n        </section>`
+      : '';
 
-  const faqsHtml = details.faqs
-    .map(
-      (f, idx) =>
-        `<details${idx < 2 ? ' open' : ''}><summary>${escapeHtml(f.question)}</summary><p>${escapeHtml(f.answer)}</p></details>`,
-    )
-    .join('\n          ');
+  const examplesSection =
+    details.examples.length > 0
+      ? `\n        <section>\n          <h2>${escapeHtml(tool.name)} Examples &amp; Reference Values</h2>\n          <table>\n            <thead><tr><th>Input / Scenario</th><th>Output</th><th>Notes</th></tr></thead>\n            <tbody>${details.examples.map((ex) => `<tr><td>${escapeHtml(ex.input)}</td><td>${escapeHtml(ex.output)}</td><td>${escapeHtml(ex.note ?? '')}</td></tr>`).join('\n            ')}</tbody>\n          </table>\n        </section>`
+      : '';
+
+  const faqSection =
+    details.hasToolSpecificFaqs && details.faqs.length > 0
+      ? `\n        <section>\n          <h2>Frequently Asked Questions about ${escapeHtml(tool.name)}</h2>\n          ${details.faqs.map((f, idx) => `<details${idx < 2 ? ' open' : ''}><summary>${escapeHtml(f.question)}</summary><p>${escapeHtml(f.answer)}</p></details>`).join('\n          ')}\n        </section>`
+      : '';
+
+  const lastReviewedHtml = details.lastReviewed
+    ? `<div class="mt-1 text-xs text-[#7B8598]">Last reviewed: ${escapeHtml(details.lastReviewed)}</div>`
+    : '';
 
   const relatedHtml = related
     .map((r) => `<li><a href="/tools/${escapeHtml(r.slug)}">${escapeHtml(r.name)}</a></li>`)
@@ -251,36 +275,14 @@ function renderToolBody(tool: ToolDefinition, related: ToolDefinition[]): string
         </nav>
         <section>
           <h1 class="text-2xl font-semibold text-[#F8FAFC]">${escapeHtml(details.h1)}</h1>
-          <p class="mt-1 text-xs text-[#7B8598]">${escapeHtml(tool.category)} · ${escapeHtml(tool.subcategory)} · ${escapeHtml(PROCESSING_MODE_LABELS[tool.processingMode])}</p>
-          <p class="mt-2 text-sm text-[#94A3B8]">${escapeHtml(details.usageNote)}</p>
+          <div class="mt-1 text-xs text-[#7B8598]">${escapeHtml(tool.category)} · ${escapeHtml(tool.subcategory)} · ${escapeHtml(PROCESSING_MODE_LABELS[tool.processingMode])}</div>
+          ${lastReviewedHtml}
+          <p class="mt-2 text-sm text-[#94A3B8]">${escapeHtml(tool.shortDescription)}</p>
+          <div class="mt-2 text-xs text-[#7B8598]">Runs locally in your browser. <a href="/privacy" class="underline">Privacy policy</a>.</div>
         </section>
-        <section aria-label="Interactive workspace">
-          <p class="text-xs text-[#8A94A6]">Loading interactive ${escapeHtml(tool.name)} workspace…</p>
-        </section>
-        <section>
-          <h2>Quick Answer: What does ${escapeHtml(tool.name)} do?</h2>
-          <p>${escapeHtml(details.aeoQuickAnswer)}</p>
-          <h2>Browser Execution &amp; Privacy Architecture</h2>
-          <p>${escapeHtml(details.geoSummary)}</p>
-        </section>
-        <section>
-          <h2>How to use ${escapeHtml(tool.name)}</h2>
-          <ol>${stepsHtml}</ol>
-          <h2>Technical Guide &amp; Limitations</h2>
-          <p>${escapeHtml(details.technicalDetails)}</p>
-          <ul>${limitationsHtml}</ul>
-        </section>
-        <section>
-          <h2>${escapeHtml(tool.name)} Examples &amp; Reference Values</h2>
-          <table>
-            <thead><tr><th>Input / Scenario</th><th>Output</th><th>Notes</th></tr></thead>
-            <tbody>${examplesHtml}</tbody>
-          </table>
-        </section>
-        <section>
-          <h2>Frequently Asked Questions about ${escapeHtml(tool.name)}</h2>
-          ${faqsHtml}
-        </section>
+        <div aria-label="Interactive workspace" class="text-xs text-[#8A94A6]">
+          Interactive ${escapeHtml(tool.name)} workspace loads in browser.
+        </div>${quickAnswerSection}${stepsSection}${editorialSection}${examplesSection}${faqSection}
         <section>
           <h2>Related ${escapeHtml(tool.category)} utilities</h2>
           <ul>${relatedHtml}</ul>
@@ -300,7 +302,7 @@ function renderEditorialBody(page: EditorialPageType): string {
         <p>Based in ${escapeHtml(BRAND_INFO.location)}, ARNZO develops practical software across business websites, mobile applications, custom operational CRMs, SaaS platforms, and dedicated browser utilities.</p>
         <h2>ARNZO Tools as a product</h2>
         <p>${escapeHtml(BRAND_INFO.platformName)} brings together ${PUBLISHED_TOOLS.length} focused browser utilities across ${TOOL_CATEGORIES.length} categories under one fast, static interface. All utilities currently hosted here run locally inside your browser using HTML5 Canvas, Web Crypto, and JavaScript.</p>
-        <p><a href="/ecosystem/">Explore the ARNZO Ecosystem</a> · <a href="/privacy/">Read the Privacy Policy</a> · <a href="${escapeHtml(BRAND_INFO.parentLinks.about)}">Visit arnzo.com/about</a></p>`;
+        <p><a href="/ecosystem">Explore the ARNZO Ecosystem</a> · <a href="/privacy">Read the Privacy Policy</a> · <a href="${escapeHtml(BRAND_INFO.parentLinks.about)}">Visit arnzo.com/about</a></p>`;
   } else if (page === 'ecosystem') {
     const cards = ECOSYSTEM_PRODUCTS.map(
       (p) =>
@@ -352,14 +354,12 @@ function main(): void {
   fs.writeFileSync(indexHtmlPath, injectHeadAndBody(templateHtml, homeSeo, renderHubBody(null)), 'utf8');
   generatedCount++;
 
-  // 2. Pre-render Editorial & Trust routes (/about/, /ecosystem/, /privacy/, /contact/)
+  // 2. Pre-render Editorial & Trust routes (/about, /ecosystem, /privacy, /contact)
   const editorialPages: EditorialPageType[] = ['about', 'ecosystem', 'privacy', 'contact'];
   for (const page of editorialPages) {
     const pageSeo = buildEditorialPageSeo(page, PUBLISHED_TOOLS.length, SITE_ORIGIN);
-    const outDir = path.join(DIST_DIR, page);
-    fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(
-      path.join(outDir, 'index.html'),
+      path.join(DIST_DIR, `${page}.html`),
       injectHeadAndBody(templateHtml, pageSeo, renderEditorialBody(page)),
       'utf8',
     );

@@ -21,7 +21,7 @@ export const CORE_BATCH24_TOOLS: ToolDefinition[] = [
   b24('usa-heloc-home-equity-line-payment-calc', 'USA HELOC Draw vs Repayment Calc', 'Business & Operations', 'US Real Estate', 'Model interest-only draw-period vs P&I repayment-period HELOC EMIs.'),
   b24('usa-sales-tax-reverse-state-local-calc', 'USA State & Local Sales Tax Calc', 'Business & Operations', 'US Tax', 'Add or reverse-extract combined US state, county, and city sales tax.'),
   b24('usa-student-loan-save-idr-standard-calc', 'USA Student Loan IDR vs Standard', 'Calculators', 'US Education', 'Compare 10-year Standard vs Income-Driven Repayment monthly payments.'),
-  b24('usa-s-corp-vs-llc-reasonable-salary-tax', 'USA S-Corp vs LLC FICA Savings', 'Business & Operations', 'US Business Tax', 'Calculate FICA tax savings splitting S-Corp W-2 salary vs distributions.'),
+  b24('usa-s-corp-vs-llc-reasonable-salary-tax', 'USA S-Corp vs LLC Reasonable Salary Tax', 'Business & Operations', 'US Business Tax', 'Calculate FICA tax savings splitting S-Corp W-2 salary vs distributions.'),
   b24('usa-section-179-bonus-depreciation-calc', 'USA Sec 179 & Bonus Depreciation', 'Business & Operations', 'US Business Tax', 'Calculate first-year US equipment write-off via Sec 179 & bonus dep.'),
   b24('usa-credit-score-utilization-paydown-sim', 'USA FICO Utilization Paydown Sim', 'Calculators', 'US Credit', 'Compute exact balance paydowns to hit <30% and <10% FICO utilization.'),
   b24('usa-tipped-wage-overtime-flsa-calc', 'USA FLSA Tipped Wage & Overtime', 'Business & Operations', 'US Payroll', 'Compute US FLSA 1.5x overtime pay and tipped minimum cash wage credit.'),
