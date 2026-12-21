@@ -32,7 +32,7 @@ export const BRAND_INFO = {
   platformWebsiteId: 'https://tools.arnzo.com/#website',
   officialLogoUrl: 'https://arnzo.com/assets/aistudio/ARNZO_Technology_Logo_0cd5870e.png',
   localLogoPath: '/arnzo-logo.svg',
-  contactEmail: import.meta.env?.VITE_CONTACT_EMAIL || 'contact@arnzo.com',
+  contactEmail: import.meta.env?.VITE_CONTACT_EMAIL || 'support@arnzo.com',
   location: 'New Delhi, India',
   serviceArea: 'New Delhi, Delhi NCR, India, and remote projects',
   copyright: '© 2026 ARNZO Technologies. All rights reserved.',
