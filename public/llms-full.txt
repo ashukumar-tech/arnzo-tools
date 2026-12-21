@@ -8,7 +8,7 @@
 - Parent Website: https://arnzo.com/
 - Platform URL: https://tools.arnzo.com/
 - Location: New Delhi, India
-- Contact: contact@ranzo.com
+- Contact: contact@arnzo.com
 
 ## Platform Pages
 - [Home](https://tools.arnzo.com/)
