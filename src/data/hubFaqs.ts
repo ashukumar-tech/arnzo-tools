@@ -19,7 +19,7 @@ export function getHubFaqs(totalTools: number): ToolFAQ[] {
     },
     {
       question: 'Who builds and maintains ARNZO Tools?',
-      answer: `${BRAND_INFO.platformName} is built and operated by ${BRAND_INFO.parentName} (arnzo.com), a ${BRAND_INFO.location}-based technology and software studio delivering static edge-cached browser utilities.`,
+      answer: `${BRAND_INFO.platformName} is built and operated by ${BRAND_INFO.parentName} (arnzo.com), a ${BRAND_INFO.location}-based technology and software studio founded by Ashu Kumar, delivering static edge-cached browser utilities.`,
     },
   ];
 }
