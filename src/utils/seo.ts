@@ -26,6 +26,31 @@ function buildOrganizationEntity(): Record<string, unknown> {
     url: `${BRAND_INFO.parentUrl}/`,
     logo: BRAND_INFO.officialLogoUrl,
     email: BRAND_INFO.contactEmail,
+    founder: { '@id': 'https://arnzo.com/#founder' },
+    sameAs: [
+      'https://github.com/ashukumar-tech',
+      'https://arnzo.com/',
+      'https://gamesinfo.arnzo.com/',
+      'https://movies.arnzo.com/',
+      'https://cinema.arnzo.com/',
+      'https://json-formatter.arnzo.com/',
+    ],
+  };
+}
+
+function buildFounderEntity(): Record<string, unknown> {
+  return {
+    '@type': 'Person',
+    '@id': 'https://arnzo.com/#founder',
+    name: 'Ashu Kumar',
+    alternateName: 'Ashu Kumar Pandey',
+    jobTitle: 'Founder & Software Engineer',
+    description:
+      'Ashu Kumar is a New Delhi software engineer and founder of ARNZO Technologies, building client-side browser utilities, SaaS products, and web platforms.',
+    url: 'https://arnzo.com/about',
+    worksFor: { '@id': BRAND_INFO.organizationId },
+    knowsAbout: ['Software Engineering', 'Browser Utilities', 'Web Performance', 'Technical SEO'],
+    sameAs: ['https://github.com/ashukumar-tech'],
   };
 }
 
@@ -35,6 +60,9 @@ function buildWebsiteEntity(origin: string): Record<string, unknown> {
     '@id': `${origin}/#website`,
     url: `${origin}/`,
     name: BRAND_INFO.platformName,
+    description:
+      'Free client-side browser utilities by ARNZO for image processing, unit conversion, calculators, developer codecs, text formatting, and business math.',
+    inLanguage: 'en',
     publisher: { '@id': BRAND_INFO.organizationId },
   };
 }
@@ -149,6 +177,7 @@ export function buildHubSeo(
 
   const graph: Record<string, unknown>[] = [
     buildOrganizationEntity(),
+    buildFounderEntity(),
     buildWebsiteEntity(origin),
     {
       '@type': 'CollectionPage',
@@ -202,6 +231,7 @@ export function buildBrowseCategorySeo(category: DiscoveryCategory, toolCount: n
   const description = wrapCleanDescription(category.description + ' Browse ' + toolCount.toLocaleString() + ' related tools in ' + SITE_NAME + '.', 158);
   const graph: Record<string, unknown>[] = [
     buildOrganizationEntity(),
+    buildFounderEntity(),
     buildWebsiteEntity(origin),
     { '@type': 'CollectionPage', '@id': canonicalUrl + '#webpage', url: canonicalUrl, name: category.name + ' Tools', description, isPartOf: { '@id': origin + '/#website' }, publisher: { '@id': BRAND_INFO.organizationId } },
     { '@type': 'BreadcrumbList', itemListElement: [
@@ -253,6 +283,7 @@ export function buildToolSeo(
 
   const graph: Record<string, unknown>[] = [
     buildOrganizationEntity(),
+    buildFounderEntity(),
     buildWebsiteEntity(origin),
     webAppNode,
     {
