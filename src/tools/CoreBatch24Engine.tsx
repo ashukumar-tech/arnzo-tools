@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import type { ToolDefinition } from '@/src/types/tool';
+import { CONVERTER_STUDIO_IDS, ConvertersStudio } from '@/src/tools/ConvertersStudio';
 import {
   calcCanadaCmhc,
   calcImperialVsUsMetric,
@@ -9,10 +11,16 @@ import {
 } from '@/src/utils/coreBatch24Logic';
 
 interface CoreBatch24EngineProps {
+  tool?: ToolDefinition;
   presetKey?: string;
 }
 
-export const CoreBatch24Engine: React.FC<CoreBatch24EngineProps> = ({ presetKey = '' }) => {
+export const CoreBatch24Engine: React.FC<CoreBatch24EngineProps> = ({ tool, presetKey = '' }) => {
+  const activeKey = tool?.presetKey || tool?.id || presetKey;
+  if (tool && CONVERTER_STUDIO_IDS.has(activeKey)) {
+    return <ConvertersStudio tool={tool} />;
+  }
+  presetKey = activeKey;
   const [valA, setValA] = useState<number>(100);
   const [valB, setValB] = useState<number>(20);
   const [valC, setValC] = useState<number>(10);

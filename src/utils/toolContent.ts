@@ -958,12 +958,18 @@ function buildDomainFaqs(tool: ToolDefinition, info: EngineRuntimeMeta): ToolFAQ
 
 export function hydrateToolDetails(tool: ToolDefinition): HydratedToolDetails {
   const baseInfo = getEngineRuntimeInfo(tool.engine);
-  const isGenericCoreBatch =
+  const isGenericAudioVideoCoreBatch =
     tool.category === 'Audio & Video' &&
     tool.engine !== 'audio-suite' &&
     tool.engine !== 'video-suite' &&
     tool.engine !== 'tts-suite';
-  const info = isGenericCoreBatch
+  const isGenericConvertersCoreBatch =
+    tool.category === 'Converters' &&
+    tool.engine !== 'unit-converter';
+  const isTextWritingNonCase =
+    tool.category === 'Text & Writing' &&
+    tool.engine !== 'text-case';
+  const info = isGenericAudioVideoCoreBatch
     ? {
         ...baseInfo,
         runtime:
@@ -971,7 +977,23 @@ export function hydrateToolDetails(tool: ToolDefinition): HydratedToolDetails {
         privacy:
           'Audio, video, and acoustic parameters stay in local browser memory with zero server uploads.',
       }
-    : baseInfo;
+    : isGenericConvertersCoreBatch
+      ? {
+          ...baseInfo,
+          runtime:
+            'Deterministic unit conversion formulas, standard reference tables, and browser Intl/TypedArray APIs',
+          privacy:
+            'Conversion values and payloads stay in local browser memory with zero server uploads.',
+        }
+      : isTextWritingNonCase
+        ? {
+            ...baseInfo,
+            runtime:
+              'Deterministic text transforms, Markdown/PDF/Unicode parsers, and SVG diagramming in browser memory',
+            privacy:
+              'Documents, text inputs, and local PDF files stay in browser memory with zero server uploads.',
+          }
+        : baseInfo;
   const converterDynamic = buildConverterDynamicDetails(tool);
   const businessDynamic = buildBusinessDynamicDetails(tool);
   const imageDynamic =

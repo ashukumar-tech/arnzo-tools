@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { TEXT_WRITING_STUDIO_IDS, TextWritingStudio } from '@/src/tools/TextWritingStudio';
 import { AUDIO_DSP_TOOL_IDS, AudioDspWorkbench } from '@/src/tools/AudioDspWorkbench';
 import { AUDIO_VIDEO_CALC_IDS, AudioVideoCalcStudio } from '@/src/tools/AudioVideoCalcStudio';
 import {
@@ -13,6 +14,9 @@ import {
 
 export function CoreBatch10Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (TEXT_WRITING_STUDIO_IDS.has(key)) {
+    return <TextWritingStudio tool={tool} />;
+  }
   if (AUDIO_DSP_TOOL_IDS.has(key)) {
     return <AudioDspWorkbench tool={tool} />;
   }

@@ -23,39 +23,38 @@ function escapeXml(str: string): string {
 }
 
 function generateSitemap(): string {
-  const urls: Array<{ loc: string; lastmod?: string }> = [
-    { loc: `${SITE_ORIGIN}/` },
+  const defaultLastmod = new Date().toISOString().slice(0, 10);
+  const urls: Array<{ loc: string; lastmod: string }> = [
+    { loc: `${SITE_ORIGIN}/`, lastmod: defaultLastmod },
     ...EDITORIAL_PATHS.map((p) => ({
       loc: `${SITE_ORIGIN}${p}`,
+      lastmod: defaultLastmod,
     })),
   ];
 
   for (const cat of TOOL_CATEGORIES) {
     urls.push({
       loc: `${SITE_ORIGIN}/category/${categoryToSlug(cat)}`,
+      lastmod: defaultLastmod,
     });
   }
 
   for (const category of BROWSE_CATEGORIES) {
-    urls.push({ loc: `${SITE_ORIGIN}/browse/${category.slug}` });
+    urls.push({ loc: `${SITE_ORIGIN}/browse/${category.slug}`, lastmod: defaultLastmod });
   }
 
   for (const tool of PUBLISHED_TOOLS) {
-    const lastmod = tool.lastReviewed ?? tool.editorial?.lastReviewed;
+    const lastmod = tool.lastReviewed ?? tool.editorial?.lastReviewed ?? defaultLastmod;
     urls.push({
       loc: `${SITE_ORIGIN}/tools/${tool.slug}`,
-      ...(lastmod ? { lastmod } : {}),
+      lastmod,
     });
   }
 
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map((u) =>
-      u.lastmod
-        ? `  <url><loc>${escapeXml(u.loc)}</loc><lastmod>${escapeXml(u.lastmod)}</lastmod></url>`
-        : `  <url><loc>${escapeXml(u.loc)}</loc></url>`,
-    ),
+    ...urls.map((u) => `  <url><loc>${escapeXml(u.loc)}</loc><lastmod>${escapeXml(u.lastmod)}</lastmod></url>`),
     '</urlset>',
     '',
   ];

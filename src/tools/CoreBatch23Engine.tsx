@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import type { ToolDefinition } from '@/src/types/tool';
+import { CONVERTER_STUDIO_IDS, ConvertersStudio } from '@/src/tools/ConvertersStudio';
 import {
   calcBenfordsLaw,
   calcEulerBucklingLoad,
@@ -12,10 +14,16 @@ import {
 } from '@/src/utils/coreBatch23Logic';
 
 interface CoreBatch23EngineProps {
+  tool?: ToolDefinition;
   presetKey?: string;
 }
 
-export const CoreBatch23Engine: React.FC<CoreBatch23EngineProps> = ({ presetKey = '' }) => {
+export const CoreBatch23Engine: React.FC<CoreBatch23EngineProps> = ({ tool, presetKey = '' }) => {
+  const activeKey = tool?.presetKey || tool?.id || presetKey;
+  if (tool && CONVERTER_STUDIO_IDS.has(activeKey)) {
+    return <ConvertersStudio tool={tool} />;
+  }
+  presetKey = activeKey;
   const [valA, setValA] = useState<number>(100);
   const [valB, setValB] = useState<number>(50);
   const [valC, setValC] = useState<number>(20);

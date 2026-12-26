@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { TEXT_WRITING_STUDIO_IDS, TextWritingStudio } from '@/src/tools/TextWritingStudio';
+import { CONVERTER_STUDIO_IDS, ConvertersStudio } from '@/src/tools/ConvertersStudio';
 import {
   calcCpCpk,
   calcFriedewaldLdl,
@@ -11,6 +13,12 @@ import {
 
 export function CoreBatch19Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (TEXT_WRITING_STUDIO_IDS.has(key)) {
+    return <TextWritingStudio tool={tool} />;
+  }
+  if (CONVERTER_STUDIO_IDS.has(key)) {
+    return <ConvertersStudio tool={tool} />;
+  }
   const [a, setA] = useState('10');
   const [b, setB] = useState('4');
   const [c, setC] = useState('150');

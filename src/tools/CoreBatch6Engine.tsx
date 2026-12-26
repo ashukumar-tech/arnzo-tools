@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { TEXT_WRITING_STUDIO_IDS, TextWritingStudio } from '@/src/tools/TextWritingStudio';
+import { CONVERTER_STUDIO_IDS, ConvertersStudio } from '@/src/tools/ConvertersStudio';
 import {
   analyzeKeywordDensity,
   calcSection44Ada,
@@ -15,6 +17,12 @@ import {
 
 export function CoreBatch6Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (TEXT_WRITING_STUDIO_IDS.has(key)) {
+    return <TextWritingStudio tool={tool} />;
+  }
+  if (CONVERTER_STUDIO_IDS.has(key)) {
+    return <ConvertersStudio tool={tool} />;
+  }
   const [inputA, setInputA] = useState('');
   const [inputB, setInputB] = useState('1200000');
   const [output, setOutput] = useState('');

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { TEXT_WRITING_STUDIO_IDS, TextWritingStudio } from '@/src/tools/TextWritingStudio';
 import {
   calcBoardFeet,
   calcBsaMosteller,
@@ -11,6 +12,9 @@ import {
 
 export function CoreBatch16Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (TEXT_WRITING_STUDIO_IDS.has(key)) {
+    return <TextWritingStudio tool={tool} />;
+  }
   const [a, setA] = useState('10');
   const [b, setB] = useState('2400');
   const [c, setC] = useState('8');

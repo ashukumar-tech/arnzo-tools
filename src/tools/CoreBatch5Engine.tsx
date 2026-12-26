@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PDFDocument, rgb, degrees } from 'pdf-lib';
 import { Download, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { TEXT_WRITING_STUDIO_IDS, TextWritingStudio } from '@/src/tools/TextWritingStudio';
 import {
   calcEgfrCockcroft,
   calcIdealBodyWeight,
@@ -15,6 +16,9 @@ import {
 
 export function CoreBatch5Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (TEXT_WRITING_STUDIO_IDS.has(key)) {
+    return <TextWritingStudio tool={tool} />;
+  }
   const isPdf = key.startsWith('pdf-') || key === 'images-to-pdf-converter';
   const [files, setFiles] = useState<File[]>([]);
   const [a, setA] = useState('80');

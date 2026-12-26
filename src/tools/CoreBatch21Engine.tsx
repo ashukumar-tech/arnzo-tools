@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { TEXT_WRITING_STUDIO_IDS, TextWritingStudio } from '@/src/tools/TextWritingStudio';
 import { AUDIO_DSP_TOOL_IDS, AudioDspWorkbench } from '@/src/tools/AudioDspWorkbench';
 import { AUDIO_VIDEO_INTERACTIVE_IDS, AudioVideoInteractiveStudio } from '@/src/tools/AudioVideoInteractiveStudio';
+import { CONVERTER_STUDIO_IDS, ConvertersStudio } from '@/src/tools/ConvertersStudio';
 import {
   calcAntoineVaporPressure,
   calcGratuityEligibility,
@@ -25,11 +27,17 @@ interface CoreBatch21EngineProps {
 
 export const CoreBatch21Engine: React.FC<CoreBatch21EngineProps> = ({ tool, presetKey = '' }) => {
   const activeKey = tool?.presetKey || tool?.id || presetKey;
+  if (tool && TEXT_WRITING_STUDIO_IDS.has(activeKey)) {
+    return <TextWritingStudio tool={tool} />;
+  }
   if (tool && AUDIO_DSP_TOOL_IDS.has(activeKey)) {
     return <AudioDspWorkbench tool={tool} />;
   }
   if (tool && AUDIO_VIDEO_INTERACTIVE_IDS.has(activeKey)) {
     return <AudioVideoInteractiveStudio tool={tool} />;
+  }
+  if (tool && CONVERTER_STUDIO_IDS.has(activeKey)) {
+    return <ConvertersStudio tool={tool} />;
   }
   presetKey = activeKey;
   const [valA, setValA] = useState<number>(100);

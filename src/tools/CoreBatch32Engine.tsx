@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { TEXT_WRITING_STUDIO_IDS, TextWritingStudio } from '@/src/tools/TextWritingStudio';
 import { AUDIO_DSP_TOOL_IDS, AudioDspWorkbench } from '@/src/tools/AudioDspWorkbench';
 import { AUDIO_VIDEO_CALC_IDS, AudioVideoCalcStudio } from '@/src/tools/AudioVideoCalcStudio';
 import {
@@ -17,6 +18,9 @@ interface CoreBatch32EngineProps {
 
 export const CoreBatch32Engine: React.FC<CoreBatch32EngineProps> = ({ tool, presetKey = '' }) => {
   const activeKey = tool?.presetKey || tool?.id || presetKey;
+  if (tool && TEXT_WRITING_STUDIO_IDS.has(activeKey)) {
+    return <TextWritingStudio tool={tool} />;
+  }
   if (tool && AUDIO_DSP_TOOL_IDS.has(activeKey)) {
     return <AudioDspWorkbench tool={tool} />;
   }

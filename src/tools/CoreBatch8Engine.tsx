@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Copy, Play } from 'lucide-react';
 import type { ToolDefinition } from '@/src/types/tool';
+import { TEXT_WRITING_STUDIO_IDS, TextWritingStudio } from '@/src/tools/TextWritingStudio';
 import { AUDIO_DSP_TOOL_IDS, AudioDspWorkbench } from '@/src/tools/AudioDspWorkbench';
 import { AUDIO_VIDEO_INTERACTIVE_IDS, AudioVideoInteractiveStudio } from '@/src/tools/AudioVideoInteractiveStudio';
+import { CONVERTER_STUDIO_IDS, ConvertersStudio } from '@/src/tools/ConvertersStudio';
 import {
   buildArticleSchemaJsonLd,
   encodeBase32,
@@ -14,11 +16,17 @@ import {
 
 export function CoreBatch8Engine({ tool }: { tool: ToolDefinition }) {
   const key = tool.presetKey || tool.id;
+  if (TEXT_WRITING_STUDIO_IDS.has(key)) {
+    return <TextWritingStudio tool={tool} />;
+  }
   if (AUDIO_DSP_TOOL_IDS.has(key)) {
     return <AudioDspWorkbench tool={tool} />;
   }
   if (AUDIO_VIDEO_INTERACTIVE_IDS.has(key)) {
     return <AudioVideoInteractiveStudio tool={tool} />;
+  }
+  if (CONVERTER_STUDIO_IDS.has(key)) {
+    return <ConvertersStudio tool={tool} />;
   }
   const [inputA, setInputA] = useState('ARNZO');
   const [inputB, setInputB] = useState('KEY');
