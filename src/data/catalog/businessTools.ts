@@ -389,10 +389,10 @@ const BUSINESS_SEEDS: BusinessSeed[] = [
   },
   {
     id: 'cloud-egress-bandwidth',
-    name: 'Cloud Storage & Egress Cost Estimator',
+    name: 'Cloud Egress & Bandwidth Cost Calculator',
     sector: 'IT',
     shortDescription:
-      'Model monthly object storage vs. internet outbound egress bandwidth bills and zero-egress migration savings.',
+      'Compare AWS, GCP, and Cloudflare R2 outbound egress bandwidth bills and monthly storage savings.',
     usageNote:
       'Separate fixed storage TB fees from variable GB egress charges to forecast cloud bandwidth costs.',
     tags: ['cloud', 'egress', 'bandwidth', 'storage', 'finops'],

@@ -74,7 +74,7 @@ const DEV_ITEMS: Array<{
   { id: 'hmac-sha256-demo', name: 'HMAC-SHA256 Digest Helper', sub: 'Hashing', desc: 'Sign messages locally with a secret key using Web Crypto HMAC-SHA256.', engine: 'dev-codec', tags: ['hmac', 'sha256', 'signature'] },
 
   // Web, Regex, Cron, Timestamps, Formatters (35)
-  { id: 'jwt-decoder', name: 'JWT Token Decoder', sub: 'Web & APIs', desc: 'Inspect JWT header, claims payload, and expiration timestamp locally without sending tokens.', engine: 'dev-codec', tags: ['jwt', 'token', 'decode'], popular: true },
+  { id: 'jwt-decoder', name: 'Free JWT Decoder & Claims Inspector', sub: 'Web & APIs', desc: 'Decode JWT header, payload claims, and exp timestamps offline in your browser—zero token uploads.', engine: 'dev-codec', tags: ['jwt', 'token', 'decode'], popular: true },
   { id: 'unix-timestamp-to-date', name: 'Unix Timestamp to Date', sub: 'Timestamps', desc: 'Convert Unix epoch seconds or milliseconds into ISO 8601, UTC, and local dates.', engine: 'dev-codec', tags: ['unix', 'timestamp', 'epoch'], popular: true },
   { id: 'date-to-unix-timestamp', name: 'Date String to Unix Epoch', sub: 'Timestamps', desc: 'Convert ISO or human date strings into Unix seconds and milliseconds.', engine: 'dev-codec', tags: ['date', 'unix', 'epoch'] },
   { id: 'regex-tester', name: 'JavaScript Regex Tester', sub: 'Web & APIs', desc: 'Test regular expressions with flags and inspect every match and index.', engine: 'dev-codec', tags: ['regex', 'regexp', 'pattern'], popular: true },
