@@ -22,10 +22,25 @@
   Cache-Control: public, max-age=3600
 
 /
-  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
 
 /tools/*
-  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
 
 /browse/*
-  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+
+/category/*
+  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+
+/about
+  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+
+/ecosystem
+  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+
+/privacy
+  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+
+/contact
+  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
